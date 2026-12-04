@@ -1,0 +1,2629 @@
+[
+  {
+    "id": "TD-NEWSLETTER-001",
+    "testCaseIds": [
+      "TC-NEWSLETTER-001"
+    ],
+    "category": "valid",
+    "description": "Fully valid record (happy path)",
+    "values": [
+      {
+        "field": "email",
+        "value": "nikita.crist@example.com"
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null,
+    "formId": "newsletter-form"
+  },
+  {
+    "id": "TD-NEWSLETTER-002",
+    "testCaseIds": [],
+    "category": "valid",
+    "description": "Additional valid record for seeding",
+    "values": [
+      {
+        "field": "email",
+        "value": "werner.deckow@example.com"
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null,
+    "formId": "newsletter-form"
+  },
+  {
+    "id": "TD-NEWSLETTER-003",
+    "testCaseIds": [],
+    "category": "valid",
+    "description": "Additional valid record for seeding",
+    "values": [
+      {
+        "field": "email",
+        "value": "lola.hilll78@example.com"
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null,
+    "formId": "newsletter-form"
+  },
+  {
+    "id": "TD-NEWSLETTER-004",
+    "testCaseIds": [
+      "TC-NEWSLETTER-002",
+      "TC-NEWSLETTER-006"
+    ],
+    "category": "invalid",
+    "description": "All fields empty",
+    "values": [
+      {
+        "field": "email",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "Required-field messages",
+    "formId": "newsletter-form"
+  },
+  {
+    "id": "TD-NEWSLETTER-005",
+    "testCaseIds": [
+      "TC-NEWSLETTER-003"
+    ],
+    "category": "invalid",
+    "description": "Email missing",
+    "values": [
+      {
+        "field": "email",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "Email is required",
+    "formId": "newsletter-form"
+  },
+  {
+    "id": "TD-NEWSLETTER-006",
+    "testCaseIds": [
+      "TC-NEWSLETTER-004",
+      "TC-NEWSLETTER-007"
+    ],
+    "category": "invalid",
+    "description": "Email: missing @ and domain",
+    "values": [
+      {
+        "field": "email",
+        "value": "not-an-email"
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "Invalid Email",
+    "formId": "newsletter-form"
+  },
+  {
+    "id": "TD-SIGNUP-001",
+    "testCaseIds": [
+      "TC-SIGNUP-001"
+    ],
+    "category": "valid",
+    "description": "Fully valid record (happy path)",
+    "values": [
+      {
+        "field": "fullName",
+        "value": "Jerald Denesik DDS"
+      },
+      {
+        "field": "email",
+        "value": "loren.dietrich@example.com"
+      },
+      {
+        "field": "password",
+        "value": "Qa!gPmhx87Z"
+      },
+      {
+        "field": "confirmPassword",
+        "value": "Qa!gPmhx87Z"
+      },
+      {
+        "field": "country",
+        "value": "US"
+      },
+      {
+        "field": "zip",
+        "value": "80971"
+      },
+      {
+        "field": "dob",
+        "value": "1966-02-26"
+      },
+      {
+        "field": "terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null,
+    "formId": "signup-form"
+  },
+  {
+    "id": "TD-SIGNUP-002",
+    "testCaseIds": [],
+    "category": "valid",
+    "description": "Additional valid record for seeding",
+    "values": [
+      {
+        "field": "fullName",
+        "value": "Nestor Blanda"
+      },
+      {
+        "field": "email",
+        "value": "loyce.hahn@example.com"
+      },
+      {
+        "field": "password",
+        "value": "Qa!Tt7ILy7Z"
+      },
+      {
+        "field": "confirmPassword",
+        "value": "Qa!Tt7ILy7Z"
+      },
+      {
+        "field": "country",
+        "value": "US"
+      },
+      {
+        "field": "zip",
+        "value": "74540"
+      },
+      {
+        "field": "dob",
+        "value": "1970-05-09"
+      },
+      {
+        "field": "terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null,
+    "formId": "signup-form"
+  },
+  {
+    "id": "TD-SIGNUP-003",
+    "testCaseIds": [],
+    "category": "valid",
+    "description": "Additional valid record for seeding",
+    "values": [
+      {
+        "field": "fullName",
+        "value": "Erica Upton"
+      },
+      {
+        "field": "email",
+        "value": "daniela_crooks@example.com"
+      },
+      {
+        "field": "password",
+        "value": "Qa!SNbTxO7Z"
+      },
+      {
+        "field": "confirmPassword",
+        "value": "Qa!SNbTxO7Z"
+      },
+      {
+        "field": "country",
+        "value": "US"
+      },
+      {
+        "field": "zip",
+        "value": "83124"
+      },
+      {
+        "field": "dob",
+        "value": "1999-06-19"
+      },
+      {
+        "field": "terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null,
+    "formId": "signup-form"
+  },
+  {
+    "id": "TD-SIGNUP-004",
+    "testCaseIds": [
+      "TC-SIGNUP-014"
+    ],
+    "category": "valid",
+    "description": "Country = \"US\"",
+    "values": [
+      {
+        "field": "fullName",
+        "value": "Jaydon Fadel"
+      },
+      {
+        "field": "email",
+        "value": "francis_hettinger96@example.com"
+      },
+      {
+        "field": "password",
+        "value": "Qa!uih2Bv7Z"
+      },
+      {
+        "field": "confirmPassword",
+        "value": "Qa!uih2Bv7Z"
+      },
+      {
+        "field": "country",
+        "value": "US"
+      },
+      {
+        "field": "zip",
+        "value": "02921"
+      },
+      {
+        "field": "dob",
+        "value": "1985-12-29"
+      },
+      {
+        "field": "terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null,
+    "formId": "signup-form"
+  },
+  {
+    "id": "TD-SIGNUP-005",
+    "testCaseIds": [
+      "TC-SIGNUP-014"
+    ],
+    "category": "valid",
+    "description": "Country = \"CA\"",
+    "values": [
+      {
+        "field": "fullName",
+        "value": "Mariano Ferry"
+      },
+      {
+        "field": "email",
+        "value": "luz.smith18@example.com"
+      },
+      {
+        "field": "password",
+        "value": "Qa!AG1veE7Z"
+      },
+      {
+        "field": "confirmPassword",
+        "value": "Qa!AG1veE7Z"
+      },
+      {
+        "field": "country",
+        "value": "CA"
+      },
+      {
+        "field": "zip",
+        "value": "16391"
+      },
+      {
+        "field": "dob",
+        "value": "1979-11-29"
+      },
+      {
+        "field": "terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null,
+    "formId": "signup-form"
+  },
+  {
+    "id": "TD-SIGNUP-006",
+    "testCaseIds": [
+      "TC-SIGNUP-014"
+    ],
+    "category": "valid",
+    "description": "Country = \"UK\"",
+    "values": [
+      {
+        "field": "fullName",
+        "value": "Mrs. Ryley Okuneva"
+      },
+      {
+        "field": "email",
+        "value": "simone72@example.com"
+      },
+      {
+        "field": "password",
+        "value": "Qa!SMD5aT7Z"
+      },
+      {
+        "field": "confirmPassword",
+        "value": "Qa!SMD5aT7Z"
+      },
+      {
+        "field": "country",
+        "value": "UK"
+      },
+      {
+        "field": "zip",
+        "value": "60160"
+      },
+      {
+        "field": "dob",
+        "value": "1972-07-09"
+      },
+      {
+        "field": "terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null,
+    "formId": "signup-form"
+  },
+  {
+    "id": "TD-SIGNUP-007",
+    "testCaseIds": [
+      "TC-SIGNUP-014"
+    ],
+    "category": "valid",
+    "description": "Country = \"BD\"",
+    "values": [
+      {
+        "field": "fullName",
+        "value": "Lucas Rath"
+      },
+      {
+        "field": "email",
+        "value": "madie.mante36@example.com"
+      },
+      {
+        "field": "password",
+        "value": "Qa!fYoTDN7Z"
+      },
+      {
+        "field": "confirmPassword",
+        "value": "Qa!fYoTDN7Z"
+      },
+      {
+        "field": "country",
+        "value": "BD"
+      },
+      {
+        "field": "zip",
+        "value": "55417"
+      },
+      {
+        "field": "dob",
+        "value": "1977-06-09"
+      },
+      {
+        "field": "terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null,
+    "formId": "signup-form"
+  },
+  {
+    "id": "TD-SIGNUP-008",
+    "testCaseIds": [
+      "TC-SIGNUP-014"
+    ],
+    "category": "valid",
+    "description": "Country = \"IN\"",
+    "values": [
+      {
+        "field": "fullName",
+        "value": "Catalina Wilkinson III"
+      },
+      {
+        "field": "email",
+        "value": "jaycee.stehr-grimes85@example.com"
+      },
+      {
+        "field": "password",
+        "value": "Qa!ayWHz67Z"
+      },
+      {
+        "field": "confirmPassword",
+        "value": "Qa!ayWHz67Z"
+      },
+      {
+        "field": "country",
+        "value": "IN"
+      },
+      {
+        "field": "zip",
+        "value": "69158"
+      },
+      {
+        "field": "dob",
+        "value": "1996-04-18"
+      },
+      {
+        "field": "terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null,
+    "formId": "signup-form"
+  },
+  {
+    "id": "TD-SIGNUP-009",
+    "testCaseIds": [
+      "TC-SIGNUP-002"
+    ],
+    "category": "invalid",
+    "description": "All fields empty",
+    "values": [
+      {
+        "field": "fullName",
+        "value": null
+      },
+      {
+        "field": "email",
+        "value": null
+      },
+      {
+        "field": "password",
+        "value": null
+      },
+      {
+        "field": "confirmPassword",
+        "value": null
+      },
+      {
+        "field": "country",
+        "value": null
+      },
+      {
+        "field": "zip",
+        "value": null
+      },
+      {
+        "field": "dob",
+        "value": null
+      },
+      {
+        "field": "terms",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "Required-field messages",
+    "formId": "signup-form"
+  },
+  {
+    "id": "TD-SIGNUP-010",
+    "testCaseIds": [
+      "TC-SIGNUP-003"
+    ],
+    "category": "invalid",
+    "description": "Full name missing",
+    "values": [
+      {
+        "field": "fullName",
+        "value": null
+      },
+      {
+        "field": "email",
+        "value": "jarret_prosacco@example.com"
+      },
+      {
+        "field": "password",
+        "value": "Qa!n5z2sx7Z"
+      },
+      {
+        "field": "confirmPassword",
+        "value": "Qa!n5z2sx7Z"
+      },
+      {
+        "field": "country",
+        "value": "US"
+      },
+      {
+        "field": "zip",
+        "value": "25008"
+      },
+      {
+        "field": "dob",
+        "value": "1980-09-11"
+      },
+      {
+        "field": "terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "Full name is required",
+    "formId": "signup-form"
+  },
+  {
+    "id": "TD-SIGNUP-011",
+    "testCaseIds": [
+      "TC-SIGNUP-010",
+      "TC-SIGNUP-021"
+    ],
+    "category": "boundary",
+    "description": "Full name at max (50 chars)",
+    "values": [
+      {
+        "field": "fullName",
+        "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      {
+        "field": "email",
+        "value": "kiley32@example.com"
+      },
+      {
+        "field": "password",
+        "value": "Qa!gr41XP7Z"
+      },
+      {
+        "field": "confirmPassword",
+        "value": "Qa!gr41XP7Z"
+      },
+      {
+        "field": "country",
+        "value": "US"
+      },
+      {
+        "field": "zip",
+        "value": "64112"
+      },
+      {
+        "field": "dob",
+        "value": "1988-06-11"
+      },
+      {
+        "field": "terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null,
+    "formId": "signup-form"
+  },
+  {
+    "id": "TD-SIGNUP-012",
+    "testCaseIds": [
+      "TC-SIGNUP-010",
+      "TC-SIGNUP-021"
+    ],
+    "category": "boundary",
+    "description": "Full name at max+1 (51 chars)",
+    "values": [
+      {
+        "field": "fullName",
+        "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      {
+        "field": "email",
+        "value": "frederique4@example.com"
+      },
+      {
+        "field": "password",
+        "value": "Qa!Ht6uta7Z"
+      },
+      {
+        "field": "confirmPassword",
+        "value": "Qa!Ht6uta7Z"
+      },
+      {
+        "field": "country",
+        "value": "US"
+      },
+      {
+        "field": "zip",
+        "value": "43660"
+      },
+      {
+        "field": "dob",
+        "value": "1981-04-14"
+      },
+      {
+        "field": "terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "At most 50 characters",
+    "formId": "signup-form"
+  },
+  {
+    "id": "TD-SIGNUP-013",
+    "testCaseIds": [
+      "TC-SIGNUP-004"
+    ],
+    "category": "invalid",
+    "description": "Email missing",
+    "values": [
+      {
+        "field": "fullName",
+        "value": "Sam Cruickshank"
+      },
+      {
+        "field": "email",
+        "value": null
+      },
+      {
+        "field": "password",
+        "value": "Qa!WnXUc47Z"
+      },
+      {
+        "field": "confirmPassword",
+        "value": "Qa!WnXUc47Z"
+      },
+      {
+        "field": "country",
+        "value": "US"
+      },
+      {
+        "field": "zip",
+        "value": "10060"
+      },
+      {
+        "field": "dob",
+        "value": "1979-01-02"
+      },
+      {
+        "field": "terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "Email is required",
+    "formId": "signup-form"
+  },
+  {
+    "id": "TD-SIGNUP-014",
+    "testCaseIds": [
+      "TC-SIGNUP-011"
+    ],
+    "category": "invalid",
+    "description": "Email: missing @ and domain",
+    "values": [
+      {
+        "field": "fullName",
+        "value": "Reyes Carroll"
+      },
+      {
+        "field": "email",
+        "value": "not-an-email"
+      },
+      {
+        "field": "password",
+        "value": "Qa!pnMlVR7Z"
+      },
+      {
+        "field": "confirmPassword",
+        "value": "Qa!pnMlVR7Z"
+      },
+      {
+        "field": "country",
+        "value": "US"
+      },
+      {
+        "field": "zip",
+        "value": "47719"
+      },
+      {
+        "field": "dob",
+        "value": "1986-08-23"
+      },
+      {
+        "field": "terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "Invalid Email",
+    "formId": "signup-form"
+  },
+  {
+    "id": "TD-SIGNUP-015",
+    "testCaseIds": [
+      "TC-SIGNUP-005"
+    ],
+    "category": "invalid",
+    "description": "Password missing",
+    "values": [
+      {
+        "field": "fullName",
+        "value": "Sylvan Anderson Sr."
+      },
+      {
+        "field": "email",
+        "value": "telly32@example.com"
+      },
+      {
+        "field": "password",
+        "value": null
+      },
+      {
+        "field": "confirmPassword",
+        "value": "Qa!KNM5u37Z"
+      },
+      {
+        "field": "country",
+        "value": "US"
+      },
+      {
+        "field": "zip",
+        "value": "54831"
+      },
+      {
+        "field": "dob",
+        "value": "1971-10-16"
+      },
+      {
+        "field": "terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "Password is required",
+    "formId": "signup-form"
+  },
+  {
+    "id": "TD-SIGNUP-016",
+    "testCaseIds": [
+      "TC-SIGNUP-012"
+    ],
+    "category": "boundary",
+    "description": "Password at min-1 (7 chars)",
+    "values": [
+      {
+        "field": "fullName",
+        "value": "Braeden Prohaska"
+      },
+      {
+        "field": "email",
+        "value": "bennett94@example.com"
+      },
+      {
+        "field": "password",
+        "value": "Aa1bbbb"
+      },
+      {
+        "field": "confirmPassword",
+        "value": "Aa1bbbb"
+      },
+      {
+        "field": "country",
+        "value": "US"
+      },
+      {
+        "field": "zip",
+        "value": "91404"
+      },
+      {
+        "field": "dob",
+        "value": "1968-03-27"
+      },
+      {
+        "field": "terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "At least 8 characters",
+    "formId": "signup-form"
+  },
+  {
+    "id": "TD-SIGNUP-017",
+    "testCaseIds": [
+      "TC-SIGNUP-012"
+    ],
+    "category": "boundary",
+    "description": "Password at min (8 chars)",
+    "values": [
+      {
+        "field": "fullName",
+        "value": "Madge McCullough III"
+      },
+      {
+        "field": "email",
+        "value": "cynthia.wisozk@example.com"
+      },
+      {
+        "field": "password",
+        "value": "Aa1bbbbb"
+      },
+      {
+        "field": "confirmPassword",
+        "value": "Aa1bbbbb"
+      },
+      {
+        "field": "country",
+        "value": "US"
+      },
+      {
+        "field": "zip",
+        "value": "64659"
+      },
+      {
+        "field": "dob",
+        "value": "1967-10-17"
+      },
+      {
+        "field": "terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null,
+    "formId": "signup-form"
+  },
+  {
+    "id": "TD-SIGNUP-018",
+    "testCaseIds": [
+      "TC-SIGNUP-013"
+    ],
+    "category": "invalid",
+    "description": "Password: too short / too weak",
+    "values": [
+      {
+        "field": "fullName",
+        "value": "Sammy Mraz"
+      },
+      {
+        "field": "email",
+        "value": "frances_wiza@example.com"
+      },
+      {
+        "field": "password",
+        "value": "abc"
+      },
+      {
+        "field": "confirmPassword",
+        "value": "Qa!jOGaUO7Z"
+      },
+      {
+        "field": "country",
+        "value": "US"
+      },
+      {
+        "field": "zip",
+        "value": "97649"
+      },
+      {
+        "field": "dob",
+        "value": "2001-06-07"
+      },
+      {
+        "field": "terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "Invalid Password",
+    "formId": "signup-form"
+  },
+  {
+    "id": "TD-SIGNUP-019",
+    "testCaseIds": [
+      "TC-SIGNUP-006"
+    ],
+    "category": "invalid",
+    "description": "Confirm password missing",
+    "values": [
+      {
+        "field": "fullName",
+        "value": "Gloria Yost"
+      },
+      {
+        "field": "email",
+        "value": "werner.koss27@example.com"
+      },
+      {
+        "field": "password",
+        "value": "Qa!ROZZyL7Z"
+      },
+      {
+        "field": "confirmPassword",
+        "value": null
+      },
+      {
+        "field": "country",
+        "value": "US"
+      },
+      {
+        "field": "zip",
+        "value": "98241"
+      },
+      {
+        "field": "dob",
+        "value": "2005-01-15"
+      },
+      {
+        "field": "terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "Confirm password is required",
+    "formId": "signup-form"
+  },
+  {
+    "id": "TD-SIGNUP-020",
+    "testCaseIds": [
+      "TC-SIGNUP-007"
+    ],
+    "category": "invalid",
+    "description": "Country missing",
+    "values": [
+      {
+        "field": "fullName",
+        "value": "Mariano Herzog"
+      },
+      {
+        "field": "email",
+        "value": "pablo_lueilwitz@example.com"
+      },
+      {
+        "field": "password",
+        "value": "Qa!81KCHd7Z"
+      },
+      {
+        "field": "confirmPassword",
+        "value": "Qa!81KCHd7Z"
+      },
+      {
+        "field": "country",
+        "value": null
+      },
+      {
+        "field": "zip",
+        "value": "10353"
+      },
+      {
+        "field": "dob",
+        "value": "1983-11-12"
+      },
+      {
+        "field": "terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "Country is required",
+    "formId": "signup-form"
+  },
+  {
+    "id": "TD-SIGNUP-021",
+    "testCaseIds": [
+      "TC-SIGNUP-015"
+    ],
+    "category": "invalid",
+    "description": "ZIP / Postal code: letters instead of digits",
+    "values": [
+      {
+        "field": "fullName",
+        "value": "Jed Hyatt"
+      },
+      {
+        "field": "email",
+        "value": "burdette.gerlach@example.com"
+      },
+      {
+        "field": "password",
+        "value": "Qa!kDe4777Z"
+      },
+      {
+        "field": "confirmPassword",
+        "value": "Qa!kDe4777Z"
+      },
+      {
+        "field": "country",
+        "value": "US"
+      },
+      {
+        "field": "zip",
+        "value": "ABC"
+      },
+      {
+        "field": "dob",
+        "value": "2002-09-11"
+      },
+      {
+        "field": "terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "Invalid ZIP / Postal code",
+    "formId": "signup-form"
+  },
+  {
+    "id": "TD-SIGNUP-022",
+    "testCaseIds": [
+      "TC-SIGNUP-008"
+    ],
+    "category": "invalid",
+    "description": "Date of birth missing",
+    "values": [
+      {
+        "field": "fullName",
+        "value": "Carolyne Bauch"
+      },
+      {
+        "field": "email",
+        "value": "antonia50@example.com"
+      },
+      {
+        "field": "password",
+        "value": "Qa!2NC5SV7Z"
+      },
+      {
+        "field": "confirmPassword",
+        "value": "Qa!2NC5SV7Z"
+      },
+      {
+        "field": "country",
+        "value": "US"
+      },
+      {
+        "field": "zip",
+        "value": "02871"
+      },
+      {
+        "field": "dob",
+        "value": null
+      },
+      {
+        "field": "terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "Date of birth is required",
+    "formId": "signup-form"
+  },
+  {
+    "id": "TD-SIGNUP-023",
+    "testCaseIds": [
+      "TC-SIGNUP-016"
+    ],
+    "category": "invalid",
+    "description": "Date of birth: date in the future",
+    "values": [
+      {
+        "field": "fullName",
+        "value": "Lorine Koepp"
+      },
+      {
+        "field": "email",
+        "value": "maymie.lemke@example.com"
+      },
+      {
+        "field": "password",
+        "value": "Qa!fgn1jd7Z"
+      },
+      {
+        "field": "confirmPassword",
+        "value": "Qa!fgn1jd7Z"
+      },
+      {
+        "field": "country",
+        "value": "US"
+      },
+      {
+        "field": "zip",
+        "value": "31856"
+      },
+      {
+        "field": "dob",
+        "value": "2027-01-03"
+      },
+      {
+        "field": "terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "Invalid Date of birth",
+    "formId": "signup-form"
+  },
+  {
+    "id": "TD-SIGNUP-024",
+    "testCaseIds": [
+      "TC-SIGNUP-009"
+    ],
+    "category": "invalid",
+    "description": "I accept the terms missing",
+    "values": [
+      {
+        "field": "fullName",
+        "value": "Kenya Rodriguez"
+      },
+      {
+        "field": "email",
+        "value": "genevieve_hermiston60@example.com"
+      },
+      {
+        "field": "password",
+        "value": "Qa!69f9bh7Z"
+      },
+      {
+        "field": "confirmPassword",
+        "value": "Qa!69f9bh7Z"
+      },
+      {
+        "field": "country",
+        "value": "US"
+      },
+      {
+        "field": "zip",
+        "value": "18054"
+      },
+      {
+        "field": "dob",
+        "value": "2006-03-15"
+      },
+      {
+        "field": "terms",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "I accept the terms is required",
+    "formId": "signup-form"
+  },
+  {
+    "id": "TD-SIGNUP-025",
+    "testCaseIds": [
+      "TC-SIGNUP-017"
+    ],
+    "category": "invalid",
+    "description": "Password confirmation does not match",
+    "values": [
+      {
+        "field": "fullName",
+        "value": "Violet Schumm"
+      },
+      {
+        "field": "email",
+        "value": "thea_goyette18@example.com"
+      },
+      {
+        "field": "password",
+        "value": "Qa!qvf7Bh7Z"
+      },
+      {
+        "field": "confirmPassword",
+        "value": "Mismatch!9Z"
+      },
+      {
+        "field": "country",
+        "value": "US"
+      },
+      {
+        "field": "zip",
+        "value": "51450"
+      },
+      {
+        "field": "dob",
+        "value": "1979-09-23"
+      },
+      {
+        "field": "terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "Passwords do not match",
+    "formId": "signup-form"
+  },
+  {
+    "id": "TD-SIGNUP-026",
+    "testCaseIds": [
+      "TC-SIGNUP-018"
+    ],
+    "category": "adversarial",
+    "description": "reflected XSS payload in Full name",
+    "values": [
+      {
+        "field": "fullName",
+        "value": "<script>alert('xss')</script>"
+      },
+      {
+        "field": "email",
+        "value": "keon83@example.com"
+      },
+      {
+        "field": "password",
+        "value": "Qa!7JWb4J7Z"
+      },
+      {
+        "field": "confirmPassword",
+        "value": "Qa!7JWb4J7Z"
+      },
+      {
+        "field": "country",
+        "value": "US"
+      },
+      {
+        "field": "zip",
+        "value": "58172"
+      },
+      {
+        "field": "dob",
+        "value": "1972-08-21"
+      },
+      {
+        "field": "terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": "Stored and rendered escaped (or rejected); no script execution or DB error",
+    "formId": "signup-form"
+  },
+  {
+    "id": "TD-SIGNUP-027",
+    "testCaseIds": [
+      "TC-SIGNUP-018"
+    ],
+    "category": "adversarial",
+    "description": "SQL injection payload in Full name",
+    "values": [
+      {
+        "field": "fullName",
+        "value": "' OR '1'='1' --"
+      },
+      {
+        "field": "email",
+        "value": "gabe23@example.com"
+      },
+      {
+        "field": "password",
+        "value": "Qa!nxUC7W7Z"
+      },
+      {
+        "field": "confirmPassword",
+        "value": "Qa!nxUC7W7Z"
+      },
+      {
+        "field": "country",
+        "value": "US"
+      },
+      {
+        "field": "zip",
+        "value": "63176"
+      },
+      {
+        "field": "dob",
+        "value": "1987-10-19"
+      },
+      {
+        "field": "terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": "Stored and rendered escaped (or rejected); no script execution or DB error",
+    "formId": "signup-form"
+  },
+  {
+    "id": "TD-SIGNUP-028",
+    "testCaseIds": [
+      "TC-SIGNUP-019"
+    ],
+    "category": "adversarial",
+    "description": "Unicode, RTL and emoji in Full name",
+    "values": [
+      {
+        "field": "fullName",
+        "value": "Zoë 李 مرحبا 😀"
+      },
+      {
+        "field": "email",
+        "value": "nedra.schuster84@example.com"
+      },
+      {
+        "field": "password",
+        "value": "Qa!oN9eII7Z"
+      },
+      {
+        "field": "confirmPassword",
+        "value": "Qa!oN9eII7Z"
+      },
+      {
+        "field": "country",
+        "value": "US"
+      },
+      {
+        "field": "zip",
+        "value": "66523"
+      },
+      {
+        "field": "dob",
+        "value": "1973-05-16"
+      },
+      {
+        "field": "terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null,
+    "formId": "signup-form"
+  },
+  {
+    "id": "TD-SIGNUP-029",
+    "testCaseIds": [
+      "TC-SIGNUP-019"
+    ],
+    "category": "adversarial",
+    "description": "whitespace only in Full name",
+    "values": [
+      {
+        "field": "fullName",
+        "value": "   "
+      },
+      {
+        "field": "email",
+        "value": "korey69@example.com"
+      },
+      {
+        "field": "password",
+        "value": "Qa!H9zBqJ7Z"
+      },
+      {
+        "field": "confirmPassword",
+        "value": "Qa!H9zBqJ7Z"
+      },
+      {
+        "field": "country",
+        "value": "US"
+      },
+      {
+        "field": "zip",
+        "value": "99419"
+      },
+      {
+        "field": "dob",
+        "value": "2000-04-27"
+      },
+      {
+        "field": "terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": null,
+    "formId": "signup-form"
+  },
+  {
+    "id": "TD-CHECKOUT-001",
+    "testCaseIds": [
+      "TC-CHECKOUT-001"
+    ],
+    "category": "valid",
+    "description": "Fully valid record (happy path)",
+    "values": [
+      {
+        "field": "product",
+        "value": "tee"
+      },
+      {
+        "field": "quantity",
+        "value": "2"
+      },
+      {
+        "field": "cardName",
+        "value": "Jeffry Jacobi"
+      },
+      {
+        "field": "cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "expiry",
+        "value": "12/27"
+      },
+      {
+        "field": "cvv",
+        "value": "803"
+      },
+      {
+        "field": "coupon",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null,
+    "formId": "checkout-form"
+  },
+  {
+    "id": "TD-CHECKOUT-002",
+    "testCaseIds": [],
+    "category": "valid",
+    "description": "Additional valid record for seeding",
+    "values": [
+      {
+        "field": "product",
+        "value": "tee"
+      },
+      {
+        "field": "quantity",
+        "value": "4"
+      },
+      {
+        "field": "cardName",
+        "value": "Guadalupe Rippin"
+      },
+      {
+        "field": "cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "expiry",
+        "value": "08/27"
+      },
+      {
+        "field": "cvv",
+        "value": "411"
+      },
+      {
+        "field": "coupon",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null,
+    "formId": "checkout-form"
+  },
+  {
+    "id": "TD-CHECKOUT-003",
+    "testCaseIds": [],
+    "category": "valid",
+    "description": "Additional valid record for seeding",
+    "values": [
+      {
+        "field": "product",
+        "value": "tee"
+      },
+      {
+        "field": "quantity",
+        "value": "5"
+      },
+      {
+        "field": "cardName",
+        "value": "Haven Nader"
+      },
+      {
+        "field": "cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "expiry",
+        "value": "11/28"
+      },
+      {
+        "field": "cvv",
+        "value": "191"
+      },
+      {
+        "field": "coupon",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null,
+    "formId": "checkout-form"
+  },
+  {
+    "id": "TD-CHECKOUT-004",
+    "testCaseIds": [
+      "TC-CHECKOUT-009"
+    ],
+    "category": "valid",
+    "description": "Product = \"tee\"",
+    "values": [
+      {
+        "field": "product",
+        "value": "tee"
+      },
+      {
+        "field": "quantity",
+        "value": "5"
+      },
+      {
+        "field": "cardName",
+        "value": "Kacey Bergstrom"
+      },
+      {
+        "field": "cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "expiry",
+        "value": "07/27"
+      },
+      {
+        "field": "cvv",
+        "value": "821"
+      },
+      {
+        "field": "coupon",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null,
+    "formId": "checkout-form"
+  },
+  {
+    "id": "TD-CHECKOUT-005",
+    "testCaseIds": [
+      "TC-CHECKOUT-009"
+    ],
+    "category": "valid",
+    "description": "Product = \"mug\"",
+    "values": [
+      {
+        "field": "product",
+        "value": "mug"
+      },
+      {
+        "field": "quantity",
+        "value": "1"
+      },
+      {
+        "field": "cardName",
+        "value": "Anabel Kling"
+      },
+      {
+        "field": "cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "expiry",
+        "value": "03/28"
+      },
+      {
+        "field": "cvv",
+        "value": "451"
+      },
+      {
+        "field": "coupon",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null,
+    "formId": "checkout-form"
+  },
+  {
+    "id": "TD-CHECKOUT-006",
+    "testCaseIds": [
+      "TC-CHECKOUT-009"
+    ],
+    "category": "valid",
+    "description": "Product = \"cap\"",
+    "values": [
+      {
+        "field": "product",
+        "value": "cap"
+      },
+      {
+        "field": "quantity",
+        "value": "2"
+      },
+      {
+        "field": "cardName",
+        "value": "Hollis Nolan"
+      },
+      {
+        "field": "cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "expiry",
+        "value": "01/27"
+      },
+      {
+        "field": "cvv",
+        "value": "176"
+      },
+      {
+        "field": "coupon",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null,
+    "formId": "checkout-form"
+  },
+  {
+    "id": "TD-CHECKOUT-007",
+    "testCaseIds": [
+      "TC-CHECKOUT-002"
+    ],
+    "category": "invalid",
+    "description": "All fields empty",
+    "values": [
+      {
+        "field": "product",
+        "value": null
+      },
+      {
+        "field": "quantity",
+        "value": null
+      },
+      {
+        "field": "cardName",
+        "value": null
+      },
+      {
+        "field": "cardNumber",
+        "value": null
+      },
+      {
+        "field": "expiry",
+        "value": null
+      },
+      {
+        "field": "cvv",
+        "value": null
+      },
+      {
+        "field": "coupon",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "Required-field messages",
+    "formId": "checkout-form"
+  },
+  {
+    "id": "TD-CHECKOUT-008",
+    "testCaseIds": [
+      "TC-CHECKOUT-003"
+    ],
+    "category": "invalid",
+    "description": "Product missing",
+    "values": [
+      {
+        "field": "product",
+        "value": null
+      },
+      {
+        "field": "quantity",
+        "value": "1"
+      },
+      {
+        "field": "cardName",
+        "value": "Mrs. Margaret Braun"
+      },
+      {
+        "field": "cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "expiry",
+        "value": "08/27"
+      },
+      {
+        "field": "cvv",
+        "value": "027"
+      },
+      {
+        "field": "coupon",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "Product is required",
+    "formId": "checkout-form"
+  },
+  {
+    "id": "TD-CHECKOUT-009",
+    "testCaseIds": [
+      "TC-CHECKOUT-004"
+    ],
+    "category": "invalid",
+    "description": "Quantity missing",
+    "values": [
+      {
+        "field": "product",
+        "value": "tee"
+      },
+      {
+        "field": "quantity",
+        "value": null
+      },
+      {
+        "field": "cardName",
+        "value": "Marcellus Greenholt Jr."
+      },
+      {
+        "field": "cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "expiry",
+        "value": "03/27"
+      },
+      {
+        "field": "cvv",
+        "value": "201"
+      },
+      {
+        "field": "coupon",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "Quantity is required",
+    "formId": "checkout-form"
+  },
+  {
+    "id": "TD-CHECKOUT-010",
+    "testCaseIds": [
+      "TC-CHECKOUT-010"
+    ],
+    "category": "boundary",
+    "description": "Quantity = 0 (min-1)",
+    "values": [
+      {
+        "field": "product",
+        "value": "tee"
+      },
+      {
+        "field": "quantity",
+        "value": "0"
+      },
+      {
+        "field": "cardName",
+        "value": "Reagan Gerlach"
+      },
+      {
+        "field": "cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "expiry",
+        "value": "09/28"
+      },
+      {
+        "field": "cvv",
+        "value": "264"
+      },
+      {
+        "field": "coupon",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "Must be between 1 and 10",
+    "formId": "checkout-form"
+  },
+  {
+    "id": "TD-CHECKOUT-011",
+    "testCaseIds": [
+      "TC-CHECKOUT-010"
+    ],
+    "category": "boundary",
+    "description": "Quantity = 1 (min)",
+    "values": [
+      {
+        "field": "product",
+        "value": "tee"
+      },
+      {
+        "field": "quantity",
+        "value": "1"
+      },
+      {
+        "field": "cardName",
+        "value": "Ms. Una Connelly"
+      },
+      {
+        "field": "cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "expiry",
+        "value": "04/29"
+      },
+      {
+        "field": "cvv",
+        "value": "402"
+      },
+      {
+        "field": "coupon",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null,
+    "formId": "checkout-form"
+  },
+  {
+    "id": "TD-CHECKOUT-012",
+    "testCaseIds": [
+      "TC-CHECKOUT-010"
+    ],
+    "category": "boundary",
+    "description": "Quantity = 10 (max)",
+    "values": [
+      {
+        "field": "product",
+        "value": "tee"
+      },
+      {
+        "field": "quantity",
+        "value": "10"
+      },
+      {
+        "field": "cardName",
+        "value": "Carlo Wyman"
+      },
+      {
+        "field": "cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "expiry",
+        "value": "06/27"
+      },
+      {
+        "field": "cvv",
+        "value": "209"
+      },
+      {
+        "field": "coupon",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null,
+    "formId": "checkout-form"
+  },
+  {
+    "id": "TD-CHECKOUT-013",
+    "testCaseIds": [
+      "TC-CHECKOUT-010"
+    ],
+    "category": "boundary",
+    "description": "Quantity = 11 (max+1)",
+    "values": [
+      {
+        "field": "product",
+        "value": "tee"
+      },
+      {
+        "field": "quantity",
+        "value": "11"
+      },
+      {
+        "field": "cardName",
+        "value": "Jose Simonis"
+      },
+      {
+        "field": "cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "expiry",
+        "value": "12/26"
+      },
+      {
+        "field": "cvv",
+        "value": "198"
+      },
+      {
+        "field": "coupon",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "Must be between 1 and 10",
+    "formId": "checkout-form"
+  },
+  {
+    "id": "TD-CHECKOUT-014",
+    "testCaseIds": [],
+    "category": "invalid",
+    "description": "Quantity: non-numeric value",
+    "values": [
+      {
+        "field": "product",
+        "value": "tee"
+      },
+      {
+        "field": "quantity",
+        "value": "abc"
+      },
+      {
+        "field": "cardName",
+        "value": "Clovis Johnston"
+      },
+      {
+        "field": "cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "expiry",
+        "value": "06/28"
+      },
+      {
+        "field": "cvv",
+        "value": "017"
+      },
+      {
+        "field": "coupon",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "Invalid Quantity",
+    "formId": "checkout-form"
+  },
+  {
+    "id": "TD-CHECKOUT-015",
+    "testCaseIds": [
+      "TC-CHECKOUT-005"
+    ],
+    "category": "invalid",
+    "description": "Name on card missing",
+    "values": [
+      {
+        "field": "product",
+        "value": "tee"
+      },
+      {
+        "field": "quantity",
+        "value": "1"
+      },
+      {
+        "field": "cardName",
+        "value": null
+      },
+      {
+        "field": "cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "expiry",
+        "value": "10/27"
+      },
+      {
+        "field": "cvv",
+        "value": "546"
+      },
+      {
+        "field": "coupon",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "Name on card is required",
+    "formId": "checkout-form"
+  },
+  {
+    "id": "TD-CHECKOUT-016",
+    "testCaseIds": [
+      "TC-CHECKOUT-011"
+    ],
+    "category": "boundary",
+    "description": "Name on card at max (40 chars)",
+    "values": [
+      {
+        "field": "product",
+        "value": "tee"
+      },
+      {
+        "field": "quantity",
+        "value": "10"
+      },
+      {
+        "field": "cardName",
+        "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      {
+        "field": "cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "expiry",
+        "value": "05/28"
+      },
+      {
+        "field": "cvv",
+        "value": "537"
+      },
+      {
+        "field": "coupon",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null,
+    "formId": "checkout-form"
+  },
+  {
+    "id": "TD-CHECKOUT-017",
+    "testCaseIds": [
+      "TC-CHECKOUT-011"
+    ],
+    "category": "boundary",
+    "description": "Name on card at max+1 (41 chars)",
+    "values": [
+      {
+        "field": "product",
+        "value": "tee"
+      },
+      {
+        "field": "quantity",
+        "value": "2"
+      },
+      {
+        "field": "cardName",
+        "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      {
+        "field": "cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "expiry",
+        "value": "05/29"
+      },
+      {
+        "field": "cvv",
+        "value": "762"
+      },
+      {
+        "field": "coupon",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "At most 40 characters",
+    "formId": "checkout-form"
+  },
+  {
+    "id": "TD-CHECKOUT-018",
+    "testCaseIds": [
+      "TC-CHECKOUT-006"
+    ],
+    "category": "invalid",
+    "description": "Card number missing",
+    "values": [
+      {
+        "field": "product",
+        "value": "tee"
+      },
+      {
+        "field": "quantity",
+        "value": "6"
+      },
+      {
+        "field": "cardName",
+        "value": "Talia Wiegand"
+      },
+      {
+        "field": "cardNumber",
+        "value": null
+      },
+      {
+        "field": "expiry",
+        "value": "06/27"
+      },
+      {
+        "field": "cvv",
+        "value": "587"
+      },
+      {
+        "field": "coupon",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "Card number is required",
+    "formId": "checkout-form"
+  },
+  {
+    "id": "TD-CHECKOUT-019",
+    "testCaseIds": [
+      "TC-CHECKOUT-012"
+    ],
+    "category": "invalid",
+    "description": "Card number: fails Luhn check",
+    "values": [
+      {
+        "field": "product",
+        "value": "tee"
+      },
+      {
+        "field": "quantity",
+        "value": "9"
+      },
+      {
+        "field": "cardName",
+        "value": "Rupert Kuhn"
+      },
+      {
+        "field": "cardNumber",
+        "value": "1234567890123456"
+      },
+      {
+        "field": "expiry",
+        "value": "11/29"
+      },
+      {
+        "field": "cvv",
+        "value": "907"
+      },
+      {
+        "field": "coupon",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "Invalid Card number",
+    "formId": "checkout-form"
+  },
+  {
+    "id": "TD-CHECKOUT-020",
+    "testCaseIds": [
+      "TC-CHECKOUT-007"
+    ],
+    "category": "invalid",
+    "description": "Expiry (MM/YY) missing",
+    "values": [
+      {
+        "field": "product",
+        "value": "tee"
+      },
+      {
+        "field": "quantity",
+        "value": "10"
+      },
+      {
+        "field": "cardName",
+        "value": "Sydnie Predovic"
+      },
+      {
+        "field": "cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "expiry",
+        "value": null
+      },
+      {
+        "field": "cvv",
+        "value": "994"
+      },
+      {
+        "field": "coupon",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "Expiry (MM/YY) is required",
+    "formId": "checkout-form"
+  },
+  {
+    "id": "TD-CHECKOUT-021",
+    "testCaseIds": [
+      "TC-CHECKOUT-013"
+    ],
+    "category": "invalid",
+    "description": "Expiry (MM/YY): invalid month and past year",
+    "values": [
+      {
+        "field": "product",
+        "value": "tee"
+      },
+      {
+        "field": "quantity",
+        "value": "9"
+      },
+      {
+        "field": "cardName",
+        "value": "Rodolfo Metz"
+      },
+      {
+        "field": "cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "expiry",
+        "value": "13/20"
+      },
+      {
+        "field": "cvv",
+        "value": "063"
+      },
+      {
+        "field": "coupon",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "Invalid Expiry (MM/YY)",
+    "formId": "checkout-form"
+  },
+  {
+    "id": "TD-CHECKOUT-022",
+    "testCaseIds": [
+      "TC-CHECKOUT-008"
+    ],
+    "category": "invalid",
+    "description": "CVV missing",
+    "values": [
+      {
+        "field": "product",
+        "value": "tee"
+      },
+      {
+        "field": "quantity",
+        "value": "8"
+      },
+      {
+        "field": "cardName",
+        "value": "Kiarra Hamill"
+      },
+      {
+        "field": "cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "expiry",
+        "value": "08/29"
+      },
+      {
+        "field": "cvv",
+        "value": null
+      },
+      {
+        "field": "coupon",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "CVV is required",
+    "formId": "checkout-form"
+  },
+  {
+    "id": "TD-CHECKOUT-023",
+    "testCaseIds": [
+      "TC-CHECKOUT-014"
+    ],
+    "category": "boundary",
+    "description": "CVV at max (4 chars)",
+    "values": [
+      {
+        "field": "product",
+        "value": "tee"
+      },
+      {
+        "field": "quantity",
+        "value": "9"
+      },
+      {
+        "field": "cardName",
+        "value": "Ms. Keara Schmeler III"
+      },
+      {
+        "field": "cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "expiry",
+        "value": "05/28"
+      },
+      {
+        "field": "cvv",
+        "value": "9999"
+      },
+      {
+        "field": "coupon",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null,
+    "formId": "checkout-form"
+  },
+  {
+    "id": "TD-CHECKOUT-024",
+    "testCaseIds": [
+      "TC-CHECKOUT-014"
+    ],
+    "category": "boundary",
+    "description": "CVV at max+1 (5 chars)",
+    "values": [
+      {
+        "field": "product",
+        "value": "tee"
+      },
+      {
+        "field": "quantity",
+        "value": "8"
+      },
+      {
+        "field": "cardName",
+        "value": "Minnie Brown"
+      },
+      {
+        "field": "cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "expiry",
+        "value": "10/27"
+      },
+      {
+        "field": "cvv",
+        "value": "99999"
+      },
+      {
+        "field": "coupon",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "At most 4 characters",
+    "formId": "checkout-form"
+  },
+  {
+    "id": "TD-CHECKOUT-025",
+    "testCaseIds": [
+      "TC-CHECKOUT-015"
+    ],
+    "category": "invalid",
+    "description": "CVV: too few digits",
+    "values": [
+      {
+        "field": "product",
+        "value": "tee"
+      },
+      {
+        "field": "quantity",
+        "value": "1"
+      },
+      {
+        "field": "cardName",
+        "value": "Garrick Erdman DDS"
+      },
+      {
+        "field": "cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "expiry",
+        "value": "03/27"
+      },
+      {
+        "field": "cvv",
+        "value": "12"
+      },
+      {
+        "field": "coupon",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "Invalid CVV",
+    "formId": "checkout-form"
+  },
+  {
+    "id": "TD-CHECKOUT-026",
+    "testCaseIds": [
+      "TC-CHECKOUT-016"
+    ],
+    "category": "boundary",
+    "description": "Coupon code at max+1 (13 chars)",
+    "values": [
+      {
+        "field": "product",
+        "value": "tee"
+      },
+      {
+        "field": "quantity",
+        "value": "5"
+      },
+      {
+        "field": "cardName",
+        "value": "Xander Weissnat"
+      },
+      {
+        "field": "cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "expiry",
+        "value": "09/28"
+      },
+      {
+        "field": "cvv",
+        "value": "521"
+      },
+      {
+        "field": "coupon",
+        "value": "AAAAAAAAAAAAA"
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "At most 12 characters",
+    "formId": "checkout-form"
+  },
+  {
+    "id": "TD-CHECKOUT-027",
+    "testCaseIds": [
+      "TC-CHECKOUT-017"
+    ],
+    "category": "adversarial",
+    "description": "reflected XSS payload in Name on card",
+    "values": [
+      {
+        "field": "product",
+        "value": "tee"
+      },
+      {
+        "field": "quantity",
+        "value": "3"
+      },
+      {
+        "field": "cardName",
+        "value": "<script>alert('xss')</script>"
+      },
+      {
+        "field": "cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "expiry",
+        "value": "11/29"
+      },
+      {
+        "field": "cvv",
+        "value": "137"
+      },
+      {
+        "field": "coupon",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": "Stored and rendered escaped (or rejected); no script execution or DB error",
+    "formId": "checkout-form"
+  },
+  {
+    "id": "TD-CHECKOUT-028",
+    "testCaseIds": [
+      "TC-CHECKOUT-017"
+    ],
+    "category": "adversarial",
+    "description": "SQL injection payload in Name on card",
+    "values": [
+      {
+        "field": "product",
+        "value": "tee"
+      },
+      {
+        "field": "quantity",
+        "value": "7"
+      },
+      {
+        "field": "cardName",
+        "value": "' OR '1'='1' --"
+      },
+      {
+        "field": "cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "expiry",
+        "value": "08/28"
+      },
+      {
+        "field": "cvv",
+        "value": "082"
+      },
+      {
+        "field": "coupon",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": "Stored and rendered escaped (or rejected); no script execution or DB error",
+    "formId": "checkout-form"
+  },
+  {
+    "id": "TD-CHECKOUT-029",
+    "testCaseIds": [
+      "TC-CHECKOUT-018"
+    ],
+    "category": "adversarial",
+    "description": "Unicode, RTL and emoji in Name on card",
+    "values": [
+      {
+        "field": "product",
+        "value": "tee"
+      },
+      {
+        "field": "quantity",
+        "value": "2"
+      },
+      {
+        "field": "cardName",
+        "value": "Zoë 李 مرحبا 😀"
+      },
+      {
+        "field": "cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "expiry",
+        "value": "03/27"
+      },
+      {
+        "field": "cvv",
+        "value": "432"
+      },
+      {
+        "field": "coupon",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null,
+    "formId": "checkout-form"
+  },
+  {
+    "id": "TD-CHECKOUT-030",
+    "testCaseIds": [
+      "TC-CHECKOUT-018"
+    ],
+    "category": "adversarial",
+    "description": "whitespace only in Name on card",
+    "values": [
+      {
+        "field": "product",
+        "value": "tee"
+      },
+      {
+        "field": "quantity",
+        "value": "8"
+      },
+      {
+        "field": "cardName",
+        "value": "   "
+      },
+      {
+        "field": "cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "expiry",
+        "value": "09/28"
+      },
+      {
+        "field": "cvv",
+        "value": "836"
+      },
+      {
+        "field": "coupon",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": null,
+    "formId": "checkout-form"
+  }
+]

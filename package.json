@@ -1,0 +1,25 @@
+{
+  "name": "qa-agent-system",
+  "version": "1.0.0",
+  "description": "Multi-agent QA helper: Explorer + Test Case Generator + Test Data Factory",
+  "scripts": {
+    "qa": "tsx src/cli.ts",
+    "demo": "tsx demo-app/server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts"
+  },
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "@faker-js/faker": "^10.6.0",
+    "playwright": "1.63.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "type": "module"
+}

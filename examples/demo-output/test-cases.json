@@ -1,0 +1,1156 @@
+[
+  {
+    "id": "TC-NEWSLETTER-001",
+    "formId": "newsletter-form",
+    "preconditions": [
+      "Join our newsletter page is reachable"
+    ],
+    "title": "Join our newsletter: submit with all valid data",
+    "type": "functional",
+    "priority": "P1",
+    "steps": [
+      "Open http://localhost:4000/",
+      "Fill every field with valid data",
+      "Click the submit button"
+    ],
+    "expectedResult": "Submission succeeds and a success confirmation is shown",
+    "fieldsUnderTest": [
+      "email"
+    ],
+    "dataRequirement": "One fully valid record",
+    "tags": [
+      "smoke",
+      "happy-path"
+    ]
+  },
+  {
+    "id": "TC-NEWSLETTER-002",
+    "formId": "newsletter-form",
+    "preconditions": [
+      "Join our newsletter page is reachable"
+    ],
+    "title": "Join our newsletter: submit with all fields empty",
+    "type": "negative",
+    "priority": "P1",
+    "steps": [
+      "Open http://localhost:4000/",
+      "Leave all fields empty",
+      "Click the submit button"
+    ],
+    "expectedResult": "Submission is blocked and required messages are shown for: Email",
+    "fieldsUnderTest": [
+      "email"
+    ],
+    "dataRequirement": "A record with every field empty",
+    "tags": [
+      "validation"
+    ]
+  },
+  {
+    "id": "TC-NEWSLETTER-003",
+    "formId": "newsletter-form",
+    "preconditions": [
+      "Join our newsletter page is reachable"
+    ],
+    "title": "Email: required field left empty",
+    "type": "negative",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/",
+      "Fill all fields with valid data except leave \"Email\" empty",
+      "Click the submit button"
+    ],
+    "expectedResult": "A required-field error is shown for \"Email\" and nothing is saved",
+    "fieldsUnderTest": [
+      "email"
+    ],
+    "dataRequirement": "Valid record with email empty",
+    "tags": [
+      "validation",
+      "required"
+    ]
+  },
+  {
+    "id": "TC-NEWSLETTER-004",
+    "formId": "newsletter-form",
+    "preconditions": [
+      "Join our newsletter page is reachable"
+    ],
+    "title": "Email: invalid format is rejected",
+    "type": "negative",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/",
+      "Enter an invalid email in \"Email\"",
+      "Fill other fields validly",
+      "Click the submit button"
+    ],
+    "expectedResult": "A clear format error is shown for \"Email\"",
+    "fieldsUnderTest": [
+      "email"
+    ],
+    "dataRequirement": "Invalid email value for email",
+    "tags": [
+      "validation",
+      "format"
+    ]
+  },
+  {
+    "id": "TC-NEWSLETTER-005",
+    "formId": "newsletter-form",
+    "preconditions": [
+      "Join our newsletter page is reachable"
+    ],
+    "title": "Join our newsletter: form is usable with keyboard and screen reader",
+    "type": "accessibility",
+    "priority": "P3",
+    "steps": [
+      "Open http://localhost:4000/",
+      "Tab through every field and the submit button",
+      "Trigger a validation error",
+      "Check labels and error announcements with a screen reader"
+    ],
+    "expectedResult": "Every field has a visible label, focus order is logical, and errors are announced and linked to their fields",
+    "fieldsUnderTest": [
+      "email"
+    ],
+    "dataRequirement": "None",
+    "tags": [
+      "a11y",
+      "wcag"
+    ]
+  },
+  {
+    "id": "TC-NEWSLETTER-006",
+    "formId": "newsletter-form",
+    "preconditions": [
+      "Join our newsletter page is reachable"
+    ],
+    "title": "Exploration finding: Server accepted an empty submission (HTTP 200): server-side required checks may be missing",
+    "type": "integration",
+    "priority": "P1",
+    "steps": [
+      "Open http://localhost:4000/",
+      "Reproduce the behaviour seen during exploration (see expected result)",
+      "Compare UI validation with the API response"
+    ],
+    "expectedResult": "Client and server rules agree. Observed: Server accepted an empty submission (HTTP 200): server-side required checks may be missing",
+    "fieldsUnderTest": [],
+    "dataRequirement": "Data reproducing the finding",
+    "tags": [
+      "finding",
+      "client-server-mismatch"
+    ]
+  },
+  {
+    "id": "TC-NEWSLETTER-007",
+    "formId": "newsletter-form",
+    "preconditions": [
+      "Join our newsletter page is reachable"
+    ],
+    "title": "Exploration finding: Server accepted format-invalid values (HTTP 200): server-side format validation may be mis",
+    "type": "integration",
+    "priority": "P1",
+    "steps": [
+      "Open http://localhost:4000/",
+      "Reproduce the behaviour seen during exploration (see expected result)",
+      "Compare UI validation with the API response"
+    ],
+    "expectedResult": "Client and server rules agree. Observed: Server accepted format-invalid values (HTTP 200): server-side format validation may be missing",
+    "fieldsUnderTest": [],
+    "dataRequirement": "Data reproducing the finding",
+    "tags": [
+      "finding",
+      "client-server-mismatch"
+    ]
+  },
+  {
+    "id": "TC-SIGNUP-001",
+    "formId": "signup-form",
+    "preconditions": [
+      "Create your account page is reachable"
+    ],
+    "title": "Create your account: submit with all valid data",
+    "type": "functional",
+    "priority": "P1",
+    "steps": [
+      "Open http://localhost:4000/signup",
+      "Fill every field with valid data",
+      "Click the submit button"
+    ],
+    "expectedResult": "Submission succeeds and a success confirmation is shown",
+    "fieldsUnderTest": [
+      "fullName",
+      "email",
+      "password",
+      "confirmPassword",
+      "country",
+      "zip",
+      "dob",
+      "terms"
+    ],
+    "dataRequirement": "One fully valid record",
+    "tags": [
+      "smoke",
+      "happy-path"
+    ]
+  },
+  {
+    "id": "TC-SIGNUP-002",
+    "formId": "signup-form",
+    "preconditions": [
+      "Create your account page is reachable"
+    ],
+    "title": "Create your account: submit with all fields empty",
+    "type": "negative",
+    "priority": "P1",
+    "steps": [
+      "Open http://localhost:4000/signup",
+      "Leave all fields empty",
+      "Click the submit button"
+    ],
+    "expectedResult": "Submission is blocked and required messages are shown for: Full name, Email, Password, Confirm password, Country, Date of birth, I accept the terms",
+    "fieldsUnderTest": [
+      "fullName",
+      "email",
+      "password",
+      "confirmPassword",
+      "country",
+      "dob",
+      "terms"
+    ],
+    "dataRequirement": "A record with every field empty",
+    "tags": [
+      "validation"
+    ]
+  },
+  {
+    "id": "TC-SIGNUP-003",
+    "formId": "signup-form",
+    "preconditions": [
+      "Create your account page is reachable"
+    ],
+    "title": "Full name: required field left empty",
+    "type": "negative",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/signup",
+      "Fill all fields with valid data except leave \"Full name\" empty",
+      "Click the submit button"
+    ],
+    "expectedResult": "A required-field error is shown for \"Full name\" and nothing is saved",
+    "fieldsUnderTest": [
+      "fullName"
+    ],
+    "dataRequirement": "Valid record with fullName empty",
+    "tags": [
+      "validation",
+      "required"
+    ]
+  },
+  {
+    "id": "TC-SIGNUP-004",
+    "formId": "signup-form",
+    "preconditions": [
+      "Create your account page is reachable"
+    ],
+    "title": "Email: required field left empty",
+    "type": "negative",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/signup",
+      "Fill all fields with valid data except leave \"Email\" empty",
+      "Click the submit button"
+    ],
+    "expectedResult": "A required-field error is shown for \"Email\" and nothing is saved",
+    "fieldsUnderTest": [
+      "email"
+    ],
+    "dataRequirement": "Valid record with email empty",
+    "tags": [
+      "validation",
+      "required"
+    ]
+  },
+  {
+    "id": "TC-SIGNUP-005",
+    "formId": "signup-form",
+    "preconditions": [
+      "Create your account page is reachable"
+    ],
+    "title": "Password: required field left empty",
+    "type": "negative",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/signup",
+      "Fill all fields with valid data except leave \"Password\" empty",
+      "Click the submit button"
+    ],
+    "expectedResult": "A required-field error is shown for \"Password\" and nothing is saved",
+    "fieldsUnderTest": [
+      "password"
+    ],
+    "dataRequirement": "Valid record with password empty",
+    "tags": [
+      "validation",
+      "required"
+    ]
+  },
+  {
+    "id": "TC-SIGNUP-006",
+    "formId": "signup-form",
+    "preconditions": [
+      "Create your account page is reachable"
+    ],
+    "title": "Confirm password: required field left empty",
+    "type": "negative",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/signup",
+      "Fill all fields with valid data except leave \"Confirm password\" empty",
+      "Click the submit button"
+    ],
+    "expectedResult": "A required-field error is shown for \"Confirm password\" and nothing is saved",
+    "fieldsUnderTest": [
+      "confirmPassword"
+    ],
+    "dataRequirement": "Valid record with confirmPassword empty",
+    "tags": [
+      "validation",
+      "required"
+    ]
+  },
+  {
+    "id": "TC-SIGNUP-007",
+    "formId": "signup-form",
+    "preconditions": [
+      "Create your account page is reachable"
+    ],
+    "title": "Country: required field left empty",
+    "type": "negative",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/signup",
+      "Fill all fields with valid data except leave \"Country\" empty",
+      "Click the submit button"
+    ],
+    "expectedResult": "A required-field error is shown for \"Country\" and nothing is saved",
+    "fieldsUnderTest": [
+      "country"
+    ],
+    "dataRequirement": "Valid record with country empty",
+    "tags": [
+      "validation",
+      "required"
+    ]
+  },
+  {
+    "id": "TC-SIGNUP-008",
+    "formId": "signup-form",
+    "preconditions": [
+      "Create your account page is reachable"
+    ],
+    "title": "Date of birth: required field left empty",
+    "type": "negative",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/signup",
+      "Fill all fields with valid data except leave \"Date of birth\" empty",
+      "Click the submit button"
+    ],
+    "expectedResult": "A required-field error is shown for \"Date of birth\" and nothing is saved",
+    "fieldsUnderTest": [
+      "dob"
+    ],
+    "dataRequirement": "Valid record with dob empty",
+    "tags": [
+      "validation",
+      "required"
+    ]
+  },
+  {
+    "id": "TC-SIGNUP-009",
+    "formId": "signup-form",
+    "preconditions": [
+      "Create your account page is reachable"
+    ],
+    "title": "I accept the terms: required field left empty",
+    "type": "negative",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/signup",
+      "Fill all fields with valid data except leave \"I accept the terms\" empty",
+      "Click the submit button"
+    ],
+    "expectedResult": "A required-field error is shown for \"I accept the terms\" and nothing is saved",
+    "fieldsUnderTest": [
+      "terms"
+    ],
+    "dataRequirement": "Valid record with terms empty",
+    "tags": [
+      "validation",
+      "required"
+    ]
+  },
+  {
+    "id": "TC-SIGNUP-010",
+    "formId": "signup-form",
+    "preconditions": [
+      "Create your account page is reachable"
+    ],
+    "title": "Full name: length boundaries around maximum 50",
+    "type": "boundary",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/signup",
+      "Enter exactly 50 characters in \"Full name\" and submit",
+      "Try to enter 51 characters"
+    ],
+    "expectedResult": "50 characters is accepted end-to-end (UI and API); input beyond 50 is prevented or rejected",
+    "fieldsUnderTest": [
+      "fullName"
+    ],
+    "dataRequirement": "fullName at max and max+1 length",
+    "tags": [
+      "boundary"
+    ]
+  },
+  {
+    "id": "TC-SIGNUP-011",
+    "formId": "signup-form",
+    "preconditions": [
+      "Create your account page is reachable"
+    ],
+    "title": "Email: invalid format is rejected",
+    "type": "negative",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/signup",
+      "Enter an invalid email in \"Email\"",
+      "Fill other fields validly",
+      "Click the submit button"
+    ],
+    "expectedResult": "A clear format error is shown for \"Email\"",
+    "fieldsUnderTest": [
+      "email"
+    ],
+    "dataRequirement": "Invalid email value for email",
+    "tags": [
+      "validation",
+      "format"
+    ]
+  },
+  {
+    "id": "TC-SIGNUP-012",
+    "formId": "signup-form",
+    "preconditions": [
+      "Create your account page is reachable"
+    ],
+    "title": "Password: length boundaries around minimum 8",
+    "type": "boundary",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/signup",
+      "Enter 7 characters in \"Password\" and submit",
+      "Enter exactly 8 characters and submit"
+    ],
+    "expectedResult": "7 characters is rejected; 8 characters is accepted",
+    "fieldsUnderTest": [
+      "password"
+    ],
+    "dataRequirement": "password at min-1 and min length",
+    "tags": [
+      "boundary"
+    ]
+  },
+  {
+    "id": "TC-SIGNUP-013",
+    "formId": "signup-form",
+    "preconditions": [
+      "Create your account page is reachable"
+    ],
+    "title": "Password: invalid format is rejected",
+    "type": "negative",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/signup",
+      "Enter an invalid password in \"Password\"",
+      "Fill other fields validly",
+      "Click the submit button"
+    ],
+    "expectedResult": "A clear format error is shown for \"Password\" (At least 8 characters; Password must contain a number and an uppercase letter)",
+    "fieldsUnderTest": [
+      "password"
+    ],
+    "dataRequirement": "Invalid password value for password",
+    "tags": [
+      "validation",
+      "format"
+    ]
+  },
+  {
+    "id": "TC-SIGNUP-014",
+    "formId": "signup-form",
+    "preconditions": [
+      "Create your account page is reachable"
+    ],
+    "title": "Country: each allowed option can be submitted",
+    "type": "functional",
+    "priority": "P3",
+    "steps": [
+      "Open http://localhost:4000/signup",
+      "Submit once for each option of \"Country\": US, CA, UK, BD, IN"
+    ],
+    "expectedResult": "Every option is accepted and stored correctly",
+    "fieldsUnderTest": [
+      "country"
+    ],
+    "dataRequirement": "One valid record per country option",
+    "tags": [
+      "options"
+    ]
+  },
+  {
+    "id": "TC-SIGNUP-015",
+    "formId": "signup-form",
+    "preconditions": [
+      "Create your account page is reachable"
+    ],
+    "title": "ZIP / Postal code: invalid format is rejected",
+    "type": "negative",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/signup",
+      "Enter an invalid postal code in \"ZIP / Postal code\"",
+      "Fill other fields validly",
+      "Click the submit button"
+    ],
+    "expectedResult": "A clear format error is shown for \"ZIP / Postal code\" (Must match /[0-9]{5}/)",
+    "fieldsUnderTest": [
+      "zip"
+    ],
+    "dataRequirement": "Invalid postal_code value for zip",
+    "tags": [
+      "validation",
+      "format"
+    ]
+  },
+  {
+    "id": "TC-SIGNUP-016",
+    "formId": "signup-form",
+    "preconditions": [
+      "Create your account page is reachable"
+    ],
+    "title": "Date of birth: invalid format is rejected",
+    "type": "negative",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/signup",
+      "Enter an invalid date of birth in \"Date of birth\"",
+      "Fill other fields validly",
+      "Click the submit button"
+    ],
+    "expectedResult": "A clear format error is shown for \"Date of birth\"",
+    "fieldsUnderTest": [
+      "dob"
+    ],
+    "dataRequirement": "Invalid date_of_birth value for dob",
+    "tags": [
+      "validation",
+      "format"
+    ]
+  },
+  {
+    "id": "TC-SIGNUP-017",
+    "formId": "signup-form",
+    "preconditions": [
+      "Create your account page is reachable"
+    ],
+    "title": "Cross-field rule: Password confirmation must equal password",
+    "type": "negative",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/signup",
+      "Fill the form so that this rule is violated",
+      "Click the submit button"
+    ],
+    "expectedResult": "Submission is rejected with a message explaining: Password confirmation must equal password",
+    "fieldsUnderTest": [],
+    "dataRequirement": "Record violating \"Password confirmation must equal password\"",
+    "tags": [
+      "cross-field"
+    ]
+  },
+  {
+    "id": "TC-SIGNUP-018",
+    "formId": "signup-form",
+    "preconditions": [
+      "Create your account page is reachable"
+    ],
+    "title": "Create your account: script and SQL injection payloads are handled safely",
+    "type": "security",
+    "priority": "P1",
+    "steps": [
+      "Open http://localhost:4000/signup",
+      "Enter XSS and SQL injection payloads into: Full name",
+      "Click the submit button",
+      "Inspect the page and any page that displays the saved data"
+    ],
+    "expectedResult": "Payloads are rejected or stored and displayed escaped; no script runs and no database error is exposed",
+    "fieldsUnderTest": [
+      "fullName"
+    ],
+    "dataRequirement": "Adversarial payloads for text fields",
+    "tags": [
+      "security",
+      "owasp"
+    ]
+  },
+  {
+    "id": "TC-SIGNUP-019",
+    "formId": "signup-form",
+    "preconditions": [
+      "Create your account page is reachable"
+    ],
+    "title": "Create your account: Unicode and emoji input",
+    "type": "functional",
+    "priority": "P3",
+    "steps": [
+      "Open http://localhost:4000/signup",
+      "Enter names/text with accents, CJK, RTL script and emoji",
+      "Click the submit button"
+    ],
+    "expectedResult": "Input is accepted (or rejected with a clear message) and stored without corruption",
+    "fieldsUnderTest": [
+      "fullName"
+    ],
+    "dataRequirement": "Unicode values for text fields",
+    "tags": [
+      "i18n"
+    ]
+  },
+  {
+    "id": "TC-SIGNUP-020",
+    "formId": "signup-form",
+    "preconditions": [
+      "Create your account page is reachable"
+    ],
+    "title": "Create your account: form is usable with keyboard and screen reader",
+    "type": "accessibility",
+    "priority": "P3",
+    "steps": [
+      "Open http://localhost:4000/signup",
+      "Tab through every field and the submit button",
+      "Trigger a validation error",
+      "Check labels and error announcements with a screen reader"
+    ],
+    "expectedResult": "Every field has a visible label, focus order is logical, and errors are announced and linked to their fields",
+    "fieldsUnderTest": [
+      "fullName",
+      "email",
+      "password",
+      "confirmPassword",
+      "country",
+      "zip",
+      "dob",
+      "terms"
+    ],
+    "dataRequirement": "None",
+    "tags": [
+      "a11y",
+      "wcag"
+    ]
+  },
+  {
+    "id": "TC-SIGNUP-021",
+    "formId": "signup-form",
+    "preconditions": [
+      "Create your account page is reachable"
+    ],
+    "title": "Exploration finding: Client/server limit mismatch: the server rejected (HTTP 422) values at the client maxlengt",
+    "type": "integration",
+    "priority": "P1",
+    "steps": [
+      "Open http://localhost:4000/signup",
+      "Reproduce the behaviour seen during exploration (see expected result)",
+      "Compare UI validation with the API response"
+    ],
+    "expectedResult": "Client and server rules agree. Observed: Client/server limit mismatch: the server rejected (HTTP 422) values at the client maxlength. Response: {\"errors\":[\"Full name must be at most 40 characters.\"]}",
+    "fieldsUnderTest": [],
+    "dataRequirement": "Data reproducing the finding",
+    "tags": [
+      "finding",
+      "client-server-mismatch"
+    ]
+  },
+  {
+    "id": "TC-CHECKOUT-001",
+    "formId": "checkout-form",
+    "preconditions": [
+      "Checkout page is reachable"
+    ],
+    "title": "Checkout: submit with all valid data",
+    "type": "functional",
+    "priority": "P1",
+    "steps": [
+      "Open http://localhost:4000/checkout",
+      "Fill every field with valid data",
+      "Click the submit button"
+    ],
+    "expectedResult": "Submission succeeds and a success confirmation is shown",
+    "fieldsUnderTest": [
+      "product",
+      "quantity",
+      "cardName",
+      "cardNumber",
+      "expiry",
+      "cvv",
+      "coupon"
+    ],
+    "dataRequirement": "One fully valid record",
+    "tags": [
+      "smoke",
+      "happy-path"
+    ]
+  },
+  {
+    "id": "TC-CHECKOUT-002",
+    "formId": "checkout-form",
+    "preconditions": [
+      "Checkout page is reachable"
+    ],
+    "title": "Checkout: submit with all fields empty",
+    "type": "negative",
+    "priority": "P1",
+    "steps": [
+      "Open http://localhost:4000/checkout",
+      "Leave all fields empty",
+      "Click the submit button"
+    ],
+    "expectedResult": "Submission is blocked and required messages are shown for: Product, Quantity, Name on card, Card number, Expiry (MM/YY), CVV",
+    "fieldsUnderTest": [
+      "product",
+      "quantity",
+      "cardName",
+      "cardNumber",
+      "expiry",
+      "cvv"
+    ],
+    "dataRequirement": "A record with every field empty",
+    "tags": [
+      "validation"
+    ]
+  },
+  {
+    "id": "TC-CHECKOUT-003",
+    "formId": "checkout-form",
+    "preconditions": [
+      "Checkout page is reachable"
+    ],
+    "title": "Product: required field left empty",
+    "type": "negative",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/checkout",
+      "Fill all fields with valid data except leave \"Product\" empty",
+      "Click the submit button"
+    ],
+    "expectedResult": "A required-field error is shown for \"Product\" and nothing is saved",
+    "fieldsUnderTest": [
+      "product"
+    ],
+    "dataRequirement": "Valid record with product empty",
+    "tags": [
+      "validation",
+      "required"
+    ]
+  },
+  {
+    "id": "TC-CHECKOUT-004",
+    "formId": "checkout-form",
+    "preconditions": [
+      "Checkout page is reachable"
+    ],
+    "title": "Quantity: required field left empty",
+    "type": "negative",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/checkout",
+      "Fill all fields with valid data except leave \"Quantity\" empty",
+      "Click the submit button"
+    ],
+    "expectedResult": "A required-field error is shown for \"Quantity\" and nothing is saved",
+    "fieldsUnderTest": [
+      "quantity"
+    ],
+    "dataRequirement": "Valid record with quantity empty",
+    "tags": [
+      "validation",
+      "required"
+    ]
+  },
+  {
+    "id": "TC-CHECKOUT-005",
+    "formId": "checkout-form",
+    "preconditions": [
+      "Checkout page is reachable"
+    ],
+    "title": "Name on card: required field left empty",
+    "type": "negative",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/checkout",
+      "Fill all fields with valid data except leave \"Name on card\" empty",
+      "Click the submit button"
+    ],
+    "expectedResult": "A required-field error is shown for \"Name on card\" and nothing is saved",
+    "fieldsUnderTest": [
+      "cardName"
+    ],
+    "dataRequirement": "Valid record with cardName empty",
+    "tags": [
+      "validation",
+      "required"
+    ]
+  },
+  {
+    "id": "TC-CHECKOUT-006",
+    "formId": "checkout-form",
+    "preconditions": [
+      "Checkout page is reachable"
+    ],
+    "title": "Card number: required field left empty",
+    "type": "negative",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/checkout",
+      "Fill all fields with valid data except leave \"Card number\" empty",
+      "Click the submit button"
+    ],
+    "expectedResult": "A required-field error is shown for \"Card number\" and nothing is saved",
+    "fieldsUnderTest": [
+      "cardNumber"
+    ],
+    "dataRequirement": "Valid record with cardNumber empty",
+    "tags": [
+      "validation",
+      "required"
+    ]
+  },
+  {
+    "id": "TC-CHECKOUT-007",
+    "formId": "checkout-form",
+    "preconditions": [
+      "Checkout page is reachable"
+    ],
+    "title": "Expiry (MM/YY): required field left empty",
+    "type": "negative",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/checkout",
+      "Fill all fields with valid data except leave \"Expiry (MM/YY)\" empty",
+      "Click the submit button"
+    ],
+    "expectedResult": "A required-field error is shown for \"Expiry (MM/YY)\" and nothing is saved",
+    "fieldsUnderTest": [
+      "expiry"
+    ],
+    "dataRequirement": "Valid record with expiry empty",
+    "tags": [
+      "validation",
+      "required"
+    ]
+  },
+  {
+    "id": "TC-CHECKOUT-008",
+    "formId": "checkout-form",
+    "preconditions": [
+      "Checkout page is reachable"
+    ],
+    "title": "CVV: required field left empty",
+    "type": "negative",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/checkout",
+      "Fill all fields with valid data except leave \"CVV\" empty",
+      "Click the submit button"
+    ],
+    "expectedResult": "A required-field error is shown for \"CVV\" and nothing is saved",
+    "fieldsUnderTest": [
+      "cvv"
+    ],
+    "dataRequirement": "Valid record with cvv empty",
+    "tags": [
+      "validation",
+      "required"
+    ]
+  },
+  {
+    "id": "TC-CHECKOUT-009",
+    "formId": "checkout-form",
+    "preconditions": [
+      "Checkout page is reachable"
+    ],
+    "title": "Product: each allowed option can be submitted",
+    "type": "functional",
+    "priority": "P3",
+    "steps": [
+      "Open http://localhost:4000/checkout",
+      "Submit once for each option of \"Product\": tee, mug, cap"
+    ],
+    "expectedResult": "Every option is accepted and stored correctly",
+    "fieldsUnderTest": [
+      "product"
+    ],
+    "dataRequirement": "One valid record per product option",
+    "tags": [
+      "options"
+    ]
+  },
+  {
+    "id": "TC-CHECKOUT-010",
+    "formId": "checkout-form",
+    "preconditions": [
+      "Checkout page is reachable"
+    ],
+    "title": "Quantity: numeric range 1..10",
+    "type": "boundary",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/checkout",
+      "Enter values below, at and above the range in \"Quantity\"",
+      "Click the submit button"
+    ],
+    "expectedResult": "Only values inside the range are accepted",
+    "fieldsUnderTest": [
+      "quantity"
+    ],
+    "dataRequirement": "quantity at min-1, min, max, max+1",
+    "tags": [
+      "boundary"
+    ]
+  },
+  {
+    "id": "TC-CHECKOUT-011",
+    "formId": "checkout-form",
+    "preconditions": [
+      "Checkout page is reachable"
+    ],
+    "title": "Name on card: length boundaries around maximum 40",
+    "type": "boundary",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/checkout",
+      "Enter exactly 40 characters in \"Name on card\" and submit",
+      "Try to enter 41 characters"
+    ],
+    "expectedResult": "40 characters is accepted end-to-end (UI and API); input beyond 40 is prevented or rejected",
+    "fieldsUnderTest": [
+      "cardName"
+    ],
+    "dataRequirement": "cardName at max and max+1 length",
+    "tags": [
+      "boundary"
+    ]
+  },
+  {
+    "id": "TC-CHECKOUT-012",
+    "formId": "checkout-form",
+    "preconditions": [
+      "Checkout page is reachable"
+    ],
+    "title": "Card number: invalid format is rejected",
+    "type": "negative",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/checkout",
+      "Enter an invalid card number in \"Card number\"",
+      "Fill other fields validly",
+      "Click the submit button"
+    ],
+    "expectedResult": "A clear format error is shown for \"Card number\" (Must match /[0-9]{16}/; Card number is invalid)",
+    "fieldsUnderTest": [
+      "cardNumber"
+    ],
+    "dataRequirement": "Invalid card_number value for cardNumber",
+    "tags": [
+      "validation",
+      "format"
+    ]
+  },
+  {
+    "id": "TC-CHECKOUT-013",
+    "formId": "checkout-form",
+    "preconditions": [
+      "Checkout page is reachable"
+    ],
+    "title": "Expiry (MM/YY): invalid format is rejected",
+    "type": "negative",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/checkout",
+      "Enter an invalid card expiry in \"Expiry (MM/YY)\"",
+      "Fill other fields validly",
+      "Click the submit button"
+    ],
+    "expectedResult": "A clear format error is shown for \"Expiry (MM/YY)\" (Must match /(0[1-9]|1[0-2])/[0-9]{2}/)",
+    "fieldsUnderTest": [
+      "expiry"
+    ],
+    "dataRequirement": "Invalid card_expiry value for expiry",
+    "tags": [
+      "validation",
+      "format"
+    ]
+  },
+  {
+    "id": "TC-CHECKOUT-014",
+    "formId": "checkout-form",
+    "preconditions": [
+      "Checkout page is reachable"
+    ],
+    "title": "CVV: length boundaries around maximum 4",
+    "type": "boundary",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/checkout",
+      "Enter exactly 4 characters in \"CVV\" and submit",
+      "Try to enter 5 characters"
+    ],
+    "expectedResult": "4 characters is accepted end-to-end (UI and API); input beyond 4 is prevented or rejected",
+    "fieldsUnderTest": [
+      "cvv"
+    ],
+    "dataRequirement": "cvv at max and max+1 length",
+    "tags": [
+      "boundary"
+    ]
+  },
+  {
+    "id": "TC-CHECKOUT-015",
+    "formId": "checkout-form",
+    "preconditions": [
+      "Checkout page is reachable"
+    ],
+    "title": "CVV: invalid format is rejected",
+    "type": "negative",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/checkout",
+      "Enter an invalid card cvv in \"CVV\"",
+      "Fill other fields validly",
+      "Click the submit button"
+    ],
+    "expectedResult": "A clear format error is shown for \"CVV\" (At most 4 characters; Must match /[0-9]{3,4}/; CVV must be 3 or 4 digits)",
+    "fieldsUnderTest": [
+      "cvv"
+    ],
+    "dataRequirement": "Invalid card_cvv value for cvv",
+    "tags": [
+      "validation",
+      "format"
+    ]
+  },
+  {
+    "id": "TC-CHECKOUT-016",
+    "formId": "checkout-form",
+    "preconditions": [
+      "Checkout page is reachable"
+    ],
+    "title": "Coupon code: length boundaries around maximum 12",
+    "type": "boundary",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/checkout",
+      "Enter exactly 12 characters in \"Coupon code\" and submit",
+      "Try to enter 13 characters"
+    ],
+    "expectedResult": "12 characters is accepted end-to-end (UI and API); input beyond 12 is prevented or rejected",
+    "fieldsUnderTest": [
+      "coupon"
+    ],
+    "dataRequirement": "coupon at max and max+1 length",
+    "tags": [
+      "boundary"
+    ]
+  },
+  {
+    "id": "TC-CHECKOUT-017",
+    "formId": "checkout-form",
+    "preconditions": [
+      "Checkout page is reachable"
+    ],
+    "title": "Checkout: script and SQL injection payloads are handled safely",
+    "type": "security",
+    "priority": "P1",
+    "steps": [
+      "Open http://localhost:4000/checkout",
+      "Enter XSS and SQL injection payloads into: Name on card",
+      "Click the submit button",
+      "Inspect the page and any page that displays the saved data"
+    ],
+    "expectedResult": "Payloads are rejected or stored and displayed escaped; no script runs and no database error is exposed",
+    "fieldsUnderTest": [
+      "cardName"
+    ],
+    "dataRequirement": "Adversarial payloads for text fields",
+    "tags": [
+      "security",
+      "owasp"
+    ]
+  },
+  {
+    "id": "TC-CHECKOUT-018",
+    "formId": "checkout-form",
+    "preconditions": [
+      "Checkout page is reachable"
+    ],
+    "title": "Checkout: Unicode and emoji input",
+    "type": "functional",
+    "priority": "P3",
+    "steps": [
+      "Open http://localhost:4000/checkout",
+      "Enter names/text with accents, CJK, RTL script and emoji",
+      "Click the submit button"
+    ],
+    "expectedResult": "Input is accepted (or rejected with a clear message) and stored without corruption",
+    "fieldsUnderTest": [
+      "cardName"
+    ],
+    "dataRequirement": "Unicode values for text fields",
+    "tags": [
+      "i18n"
+    ]
+  },
+  {
+    "id": "TC-CHECKOUT-019",
+    "formId": "checkout-form",
+    "preconditions": [
+      "Checkout page is reachable"
+    ],
+    "title": "Checkout: form is usable with keyboard and screen reader",
+    "type": "accessibility",
+    "priority": "P3",
+    "steps": [
+      "Open http://localhost:4000/checkout",
+      "Tab through every field and the submit button",
+      "Trigger a validation error",
+      "Check labels and error announcements with a screen reader"
+    ],
+    "expectedResult": "Every field has a visible label, focus order is logical, and errors are announced and linked to their fields",
+    "fieldsUnderTest": [
+      "product",
+      "quantity",
+      "cardName",
+      "cardNumber",
+      "expiry",
+      "cvv",
+      "coupon"
+    ],
+    "dataRequirement": "None",
+    "tags": [
+      "a11y",
+      "wcag"
+    ]
+  }
+]

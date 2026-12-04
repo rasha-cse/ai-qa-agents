@@ -1,0 +1,7 @@
+id,category,expectedOutcome,testCaseIds,description,email
+TD-NEWSLETTER-001,valid,accept,TC-NEWSLETTER-001,Fully valid record (happy path),nikita.crist@example.com
+TD-NEWSLETTER-002,valid,accept,,Additional valid record for seeding,werner.deckow@example.com
+TD-NEWSLETTER-003,valid,accept,,Additional valid record for seeding,lola.hilll78@example.com
+TD-NEWSLETTER-004,invalid,reject,TC-NEWSLETTER-002 | TC-NEWSLETTER-006,All fields empty,
+TD-NEWSLETTER-005,invalid,reject,TC-NEWSLETTER-003,Email missing,
+TD-NEWSLETTER-006,invalid,reject,TC-NEWSLETTER-004 | TC-NEWSLETTER-007,Email: missing @ and domain,not-an-email

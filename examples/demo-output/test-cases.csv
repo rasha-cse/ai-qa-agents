@@ -1,0 +1,153 @@
+ID,Form,Title,Type,Priority,Preconditions,Steps,Expected Result,Fields,Data Requirement,Linked Test Data,Tags
+TC-NEWSLETTER-001,newsletter-form,Join our newsletter: submit with all valid data,functional,P1,Join our newsletter page is reachable,"1. Open http://localhost:4000/
+2. Fill every field with valid data
+3. Click the submit button",Submission succeeds and a success confirmation is shown,email,One fully valid record,TD-NEWSLETTER-001,smoke | happy-path
+TC-NEWSLETTER-002,newsletter-form,Join our newsletter: submit with all fields empty,negative,P1,Join our newsletter page is reachable,"1. Open http://localhost:4000/
+2. Leave all fields empty
+3. Click the submit button",Submission is blocked and required messages are shown for: Email,email,A record with every field empty,TD-NEWSLETTER-004,validation
+TC-NEWSLETTER-003,newsletter-form,Email: required field left empty,negative,P2,Join our newsletter page is reachable,"1. Open http://localhost:4000/
+2. Fill all fields with valid data except leave ""Email"" empty
+3. Click the submit button","A required-field error is shown for ""Email"" and nothing is saved",email,Valid record with email empty,TD-NEWSLETTER-005,validation | required
+TC-NEWSLETTER-004,newsletter-form,Email: invalid format is rejected,negative,P2,Join our newsletter page is reachable,"1. Open http://localhost:4000/
+2. Enter an invalid email in ""Email""
+3. Fill other fields validly
+4. Click the submit button","A clear format error is shown for ""Email""",email,Invalid email value for email,TD-NEWSLETTER-006,validation | format
+TC-NEWSLETTER-005,newsletter-form,Join our newsletter: form is usable with keyboard and screen reader,accessibility,P3,Join our newsletter page is reachable,"1. Open http://localhost:4000/
+2. Tab through every field and the submit button
+3. Trigger a validation error
+4. Check labels and error announcements with a screen reader","Every field has a visible label, focus order is logical, and errors are announced and linked to their fields",email,None,,a11y | wcag
+TC-NEWSLETTER-006,newsletter-form,Exploration finding: Server accepted an empty submission (HTTP 200): server-side required checks may be missing,integration,P1,Join our newsletter page is reachable,"1. Open http://localhost:4000/
+2. Reproduce the behaviour seen during exploration (see expected result)
+3. Compare UI validation with the API response",Client and server rules agree. Observed: Server accepted an empty submission (HTTP 200): server-side required checks may be missing,,Data reproducing the finding,TD-NEWSLETTER-004,finding | client-server-mismatch
+TC-NEWSLETTER-007,newsletter-form,Exploration finding: Server accepted format-invalid values (HTTP 200): server-side format validation may be mis,integration,P1,Join our newsletter page is reachable,"1. Open http://localhost:4000/
+2. Reproduce the behaviour seen during exploration (see expected result)
+3. Compare UI validation with the API response",Client and server rules agree. Observed: Server accepted format-invalid values (HTTP 200): server-side format validation may be missing,,Data reproducing the finding,TD-NEWSLETTER-006,finding | client-server-mismatch
+TC-SIGNUP-001,signup-form,Create your account: submit with all valid data,functional,P1,Create your account page is reachable,"1. Open http://localhost:4000/signup
+2. Fill every field with valid data
+3. Click the submit button",Submission succeeds and a success confirmation is shown,fullName | email | password | confirmPassword | country | zip | dob | terms,One fully valid record,TD-SIGNUP-001,smoke | happy-path
+TC-SIGNUP-002,signup-form,Create your account: submit with all fields empty,negative,P1,Create your account page is reachable,"1. Open http://localhost:4000/signup
+2. Leave all fields empty
+3. Click the submit button","Submission is blocked and required messages are shown for: Full name, Email, Password, Confirm password, Country, Date of birth, I accept the terms",fullName | email | password | confirmPassword | country | dob | terms,A record with every field empty,TD-SIGNUP-009,validation
+TC-SIGNUP-003,signup-form,Full name: required field left empty,negative,P2,Create your account page is reachable,"1. Open http://localhost:4000/signup
+2. Fill all fields with valid data except leave ""Full name"" empty
+3. Click the submit button","A required-field error is shown for ""Full name"" and nothing is saved",fullName,Valid record with fullName empty,TD-SIGNUP-010,validation | required
+TC-SIGNUP-004,signup-form,Email: required field left empty,negative,P2,Create your account page is reachable,"1. Open http://localhost:4000/signup
+2. Fill all fields with valid data except leave ""Email"" empty
+3. Click the submit button","A required-field error is shown for ""Email"" and nothing is saved",email,Valid record with email empty,TD-SIGNUP-013,validation | required
+TC-SIGNUP-005,signup-form,Password: required field left empty,negative,P2,Create your account page is reachable,"1. Open http://localhost:4000/signup
+2. Fill all fields with valid data except leave ""Password"" empty
+3. Click the submit button","A required-field error is shown for ""Password"" and nothing is saved",password,Valid record with password empty,TD-SIGNUP-015,validation | required
+TC-SIGNUP-006,signup-form,Confirm password: required field left empty,negative,P2,Create your account page is reachable,"1. Open http://localhost:4000/signup
+2. Fill all fields with valid data except leave ""Confirm password"" empty
+3. Click the submit button","A required-field error is shown for ""Confirm password"" and nothing is saved",confirmPassword,Valid record with confirmPassword empty,TD-SIGNUP-019,validation | required
+TC-SIGNUP-007,signup-form,Country: required field left empty,negative,P2,Create your account page is reachable,"1. Open http://localhost:4000/signup
+2. Fill all fields with valid data except leave ""Country"" empty
+3. Click the submit button","A required-field error is shown for ""Country"" and nothing is saved",country,Valid record with country empty,TD-SIGNUP-020,validation | required
+TC-SIGNUP-008,signup-form,Date of birth: required field left empty,negative,P2,Create your account page is reachable,"1. Open http://localhost:4000/signup
+2. Fill all fields with valid data except leave ""Date of birth"" empty
+3. Click the submit button","A required-field error is shown for ""Date of birth"" and nothing is saved",dob,Valid record with dob empty,TD-SIGNUP-022,validation | required
+TC-SIGNUP-009,signup-form,I accept the terms: required field left empty,negative,P2,Create your account page is reachable,"1. Open http://localhost:4000/signup
+2. Fill all fields with valid data except leave ""I accept the terms"" empty
+3. Click the submit button","A required-field error is shown for ""I accept the terms"" and nothing is saved",terms,Valid record with terms empty,TD-SIGNUP-024,validation | required
+TC-SIGNUP-010,signup-form,Full name: length boundaries around maximum 50,boundary,P2,Create your account page is reachable,"1. Open http://localhost:4000/signup
+2. Enter exactly 50 characters in ""Full name"" and submit
+3. Try to enter 51 characters",50 characters is accepted end-to-end (UI and API); input beyond 50 is prevented or rejected,fullName,fullName at max and max+1 length,TD-SIGNUP-011 | TD-SIGNUP-012,boundary
+TC-SIGNUP-011,signup-form,Email: invalid format is rejected,negative,P2,Create your account page is reachable,"1. Open http://localhost:4000/signup
+2. Enter an invalid email in ""Email""
+3. Fill other fields validly
+4. Click the submit button","A clear format error is shown for ""Email""",email,Invalid email value for email,TD-SIGNUP-014,validation | format
+TC-SIGNUP-012,signup-form,Password: length boundaries around minimum 8,boundary,P2,Create your account page is reachable,"1. Open http://localhost:4000/signup
+2. Enter 7 characters in ""Password"" and submit
+3. Enter exactly 8 characters and submit",7 characters is rejected; 8 characters is accepted,password,password at min-1 and min length,TD-SIGNUP-016 | TD-SIGNUP-017,boundary
+TC-SIGNUP-013,signup-form,Password: invalid format is rejected,negative,P2,Create your account page is reachable,"1. Open http://localhost:4000/signup
+2. Enter an invalid password in ""Password""
+3. Fill other fields validly
+4. Click the submit button","A clear format error is shown for ""Password"" (At least 8 characters; Password must contain a number and an uppercase letter)",password,Invalid password value for password,TD-SIGNUP-018,validation | format
+TC-SIGNUP-014,signup-form,Country: each allowed option can be submitted,functional,P3,Create your account page is reachable,"1. Open http://localhost:4000/signup
+2. Submit once for each option of ""Country"": US, CA, UK, BD, IN",Every option is accepted and stored correctly,country,One valid record per country option,TD-SIGNUP-004 | TD-SIGNUP-005 | TD-SIGNUP-006 | TD-SIGNUP-007 | TD-SIGNUP-008,options
+TC-SIGNUP-015,signup-form,ZIP / Postal code: invalid format is rejected,negative,P2,Create your account page is reachable,"1. Open http://localhost:4000/signup
+2. Enter an invalid postal code in ""ZIP / Postal code""
+3. Fill other fields validly
+4. Click the submit button","A clear format error is shown for ""ZIP / Postal code"" (Must match /[0-9]{5}/)",zip,Invalid postal_code value for zip,TD-SIGNUP-021,validation | format
+TC-SIGNUP-016,signup-form,Date of birth: invalid format is rejected,negative,P2,Create your account page is reachable,"1. Open http://localhost:4000/signup
+2. Enter an invalid date of birth in ""Date of birth""
+3. Fill other fields validly
+4. Click the submit button","A clear format error is shown for ""Date of birth""",dob,Invalid date_of_birth value for dob,TD-SIGNUP-023,validation | format
+TC-SIGNUP-017,signup-form,Cross-field rule: Password confirmation must equal password,negative,P2,Create your account page is reachable,"1. Open http://localhost:4000/signup
+2. Fill the form so that this rule is violated
+3. Click the submit button",Submission is rejected with a message explaining: Password confirmation must equal password,,"Record violating ""Password confirmation must equal password""",TD-SIGNUP-025,cross-field
+TC-SIGNUP-018,signup-form,Create your account: script and SQL injection payloads are handled safely,security,P1,Create your account page is reachable,"1. Open http://localhost:4000/signup
+2. Enter XSS and SQL injection payloads into: Full name
+3. Click the submit button
+4. Inspect the page and any page that displays the saved data",Payloads are rejected or stored and displayed escaped; no script runs and no database error is exposed,fullName,Adversarial payloads for text fields,TD-SIGNUP-026 | TD-SIGNUP-027,security | owasp
+TC-SIGNUP-019,signup-form,Create your account: Unicode and emoji input,functional,P3,Create your account page is reachable,"1. Open http://localhost:4000/signup
+2. Enter names/text with accents, CJK, RTL script and emoji
+3. Click the submit button",Input is accepted (or rejected with a clear message) and stored without corruption,fullName,Unicode values for text fields,TD-SIGNUP-028 | TD-SIGNUP-029,i18n
+TC-SIGNUP-020,signup-form,Create your account: form is usable with keyboard and screen reader,accessibility,P3,Create your account page is reachable,"1. Open http://localhost:4000/signup
+2. Tab through every field and the submit button
+3. Trigger a validation error
+4. Check labels and error announcements with a screen reader","Every field has a visible label, focus order is logical, and errors are announced and linked to their fields",fullName | email | password | confirmPassword | country | zip | dob | terms,None,,a11y | wcag
+TC-SIGNUP-021,signup-form,Exploration finding: Client/server limit mismatch: the server rejected (HTTP 422) values at the client maxlengt,integration,P1,Create your account page is reachable,"1. Open http://localhost:4000/signup
+2. Reproduce the behaviour seen during exploration (see expected result)
+3. Compare UI validation with the API response","Client and server rules agree. Observed: Client/server limit mismatch: the server rejected (HTTP 422) values at the client maxlength. Response: {""errors"":[""Full name must be at most 40 characters.""]}",,Data reproducing the finding,TD-SIGNUP-011 | TD-SIGNUP-012,finding | client-server-mismatch
+TC-CHECKOUT-001,checkout-form,Checkout: submit with all valid data,functional,P1,Checkout page is reachable,"1. Open http://localhost:4000/checkout
+2. Fill every field with valid data
+3. Click the submit button",Submission succeeds and a success confirmation is shown,product | quantity | cardName | cardNumber | expiry | cvv | coupon,One fully valid record,TD-CHECKOUT-001,smoke | happy-path
+TC-CHECKOUT-002,checkout-form,Checkout: submit with all fields empty,negative,P1,Checkout page is reachable,"1. Open http://localhost:4000/checkout
+2. Leave all fields empty
+3. Click the submit button","Submission is blocked and required messages are shown for: Product, Quantity, Name on card, Card number, Expiry (MM/YY), CVV",product | quantity | cardName | cardNumber | expiry | cvv,A record with every field empty,TD-CHECKOUT-007,validation
+TC-CHECKOUT-003,checkout-form,Product: required field left empty,negative,P2,Checkout page is reachable,"1. Open http://localhost:4000/checkout
+2. Fill all fields with valid data except leave ""Product"" empty
+3. Click the submit button","A required-field error is shown for ""Product"" and nothing is saved",product,Valid record with product empty,TD-CHECKOUT-008,validation | required
+TC-CHECKOUT-004,checkout-form,Quantity: required field left empty,negative,P2,Checkout page is reachable,"1. Open http://localhost:4000/checkout
+2. Fill all fields with valid data except leave ""Quantity"" empty
+3. Click the submit button","A required-field error is shown for ""Quantity"" and nothing is saved",quantity,Valid record with quantity empty,TD-CHECKOUT-009,validation | required
+TC-CHECKOUT-005,checkout-form,Name on card: required field left empty,negative,P2,Checkout page is reachable,"1. Open http://localhost:4000/checkout
+2. Fill all fields with valid data except leave ""Name on card"" empty
+3. Click the submit button","A required-field error is shown for ""Name on card"" and nothing is saved",cardName,Valid record with cardName empty,TD-CHECKOUT-015,validation | required
+TC-CHECKOUT-006,checkout-form,Card number: required field left empty,negative,P2,Checkout page is reachable,"1. Open http://localhost:4000/checkout
+2. Fill all fields with valid data except leave ""Card number"" empty
+3. Click the submit button","A required-field error is shown for ""Card number"" and nothing is saved",cardNumber,Valid record with cardNumber empty,TD-CHECKOUT-018,validation | required
+TC-CHECKOUT-007,checkout-form,Expiry (MM/YY): required field left empty,negative,P2,Checkout page is reachable,"1. Open http://localhost:4000/checkout
+2. Fill all fields with valid data except leave ""Expiry (MM/YY)"" empty
+3. Click the submit button","A required-field error is shown for ""Expiry (MM/YY)"" and nothing is saved",expiry,Valid record with expiry empty,TD-CHECKOUT-020,validation | required
+TC-CHECKOUT-008,checkout-form,CVV: required field left empty,negative,P2,Checkout page is reachable,"1. Open http://localhost:4000/checkout
+2. Fill all fields with valid data except leave ""CVV"" empty
+3. Click the submit button","A required-field error is shown for ""CVV"" and nothing is saved",cvv,Valid record with cvv empty,TD-CHECKOUT-022,validation | required
+TC-CHECKOUT-009,checkout-form,Product: each allowed option can be submitted,functional,P3,Checkout page is reachable,"1. Open http://localhost:4000/checkout
+2. Submit once for each option of ""Product"": tee, mug, cap",Every option is accepted and stored correctly,product,One valid record per product option,TD-CHECKOUT-004 | TD-CHECKOUT-005 | TD-CHECKOUT-006,options
+TC-CHECKOUT-010,checkout-form,Quantity: numeric range 1..10,boundary,P2,Checkout page is reachable,"1. Open http://localhost:4000/checkout
+2. Enter values below, at and above the range in ""Quantity""
+3. Click the submit button",Only values inside the range are accepted,quantity,"quantity at min-1, min, max, max+1",TD-CHECKOUT-010 | TD-CHECKOUT-011 | TD-CHECKOUT-012 | TD-CHECKOUT-013,boundary
+TC-CHECKOUT-011,checkout-form,Name on card: length boundaries around maximum 40,boundary,P2,Checkout page is reachable,"1. Open http://localhost:4000/checkout
+2. Enter exactly 40 characters in ""Name on card"" and submit
+3. Try to enter 41 characters",40 characters is accepted end-to-end (UI and API); input beyond 40 is prevented or rejected,cardName,cardName at max and max+1 length,TD-CHECKOUT-016 | TD-CHECKOUT-017,boundary
+TC-CHECKOUT-012,checkout-form,Card number: invalid format is rejected,negative,P2,Checkout page is reachable,"1. Open http://localhost:4000/checkout
+2. Enter an invalid card number in ""Card number""
+3. Fill other fields validly
+4. Click the submit button","A clear format error is shown for ""Card number"" (Must match /[0-9]{16}/; Card number is invalid)",cardNumber,Invalid card_number value for cardNumber,TD-CHECKOUT-019,validation | format
+TC-CHECKOUT-013,checkout-form,Expiry (MM/YY): invalid format is rejected,negative,P2,Checkout page is reachable,"1. Open http://localhost:4000/checkout
+2. Enter an invalid card expiry in ""Expiry (MM/YY)""
+3. Fill other fields validly
+4. Click the submit button","A clear format error is shown for ""Expiry (MM/YY)"" (Must match /(0[1-9]|1[0-2])/[0-9]{2}/)",expiry,Invalid card_expiry value for expiry,TD-CHECKOUT-021,validation | format
+TC-CHECKOUT-014,checkout-form,CVV: length boundaries around maximum 4,boundary,P2,Checkout page is reachable,"1. Open http://localhost:4000/checkout
+2. Enter exactly 4 characters in ""CVV"" and submit
+3. Try to enter 5 characters",4 characters is accepted end-to-end (UI and API); input beyond 4 is prevented or rejected,cvv,cvv at max and max+1 length,TD-CHECKOUT-023 | TD-CHECKOUT-024,boundary
+TC-CHECKOUT-015,checkout-form,CVV: invalid format is rejected,negative,P2,Checkout page is reachable,"1. Open http://localhost:4000/checkout
+2. Enter an invalid card cvv in ""CVV""
+3. Fill other fields validly
+4. Click the submit button","A clear format error is shown for ""CVV"" (At most 4 characters; Must match /[0-9]{3,4}/; CVV must be 3 or 4 digits)",cvv,Invalid card_cvv value for cvv,TD-CHECKOUT-025,validation | format
+TC-CHECKOUT-016,checkout-form,Coupon code: length boundaries around maximum 12,boundary,P2,Checkout page is reachable,"1. Open http://localhost:4000/checkout
+2. Enter exactly 12 characters in ""Coupon code"" and submit
+3. Try to enter 13 characters",12 characters is accepted end-to-end (UI and API); input beyond 12 is prevented or rejected,coupon,coupon at max and max+1 length,TD-CHECKOUT-026,boundary
+TC-CHECKOUT-017,checkout-form,Checkout: script and SQL injection payloads are handled safely,security,P1,Checkout page is reachable,"1. Open http://localhost:4000/checkout
+2. Enter XSS and SQL injection payloads into: Name on card
+3. Click the submit button
+4. Inspect the page and any page that displays the saved data",Payloads are rejected or stored and displayed escaped; no script runs and no database error is exposed,cardName,Adversarial payloads for text fields,TD-CHECKOUT-027 | TD-CHECKOUT-028,security | owasp
+TC-CHECKOUT-018,checkout-form,Checkout: Unicode and emoji input,functional,P3,Checkout page is reachable,"1. Open http://localhost:4000/checkout
+2. Enter names/text with accents, CJK, RTL script and emoji
+3. Click the submit button",Input is accepted (or rejected with a clear message) and stored without corruption,cardName,Unicode values for text fields,TD-CHECKOUT-029 | TD-CHECKOUT-030,i18n
+TC-CHECKOUT-019,checkout-form,Checkout: form is usable with keyboard and screen reader,accessibility,P3,Checkout page is reachable,"1. Open http://localhost:4000/checkout
+2. Tab through every field and the submit button
+3. Trigger a validation error
+4. Check labels and error announcements with a screen reader","Every field has a visible label, focus order is logical, and errors are announced and linked to their fields",product | quantity | cardName | cardNumber | expiry | cvv | coupon,None,,a11y | wcag

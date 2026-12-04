@@ -1,0 +1,1289 @@
+{
+  "startUrl": "http://localhost:4000",
+  "exploredAt": "2026-12-04T13:01:26.651Z",
+  "pages": [
+    {
+      "url": "http://localhost:4000/",
+      "title": "Home · ShopDemo",
+      "headings": [
+        "ShopDemo",
+        "Join our newsletter"
+      ],
+      "links": [
+        "http://localhost:4000/",
+        "http://localhost:4000/signup",
+        "http://localhost:4000/checkout"
+      ],
+      "formIds": [
+        "newsletter-form"
+      ]
+    },
+    {
+      "url": "http://localhost:4000/signup",
+      "title": "Sign up · ShopDemo",
+      "headings": [
+        "Create your account"
+      ],
+      "links": [
+        "http://localhost:4000/",
+        "http://localhost:4000/signup",
+        "http://localhost:4000/checkout"
+      ],
+      "formIds": [
+        "signup-form"
+      ]
+    },
+    {
+      "url": "http://localhost:4000/checkout",
+      "title": "Checkout · ShopDemo",
+      "headings": [
+        "Checkout"
+      ],
+      "links": [
+        "http://localhost:4000/",
+        "http://localhost:4000/signup",
+        "http://localhost:4000/checkout"
+      ],
+      "formIds": [
+        "checkout-form"
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "formId": "newsletter-form",
+      "pageUrl": "http://localhost:4000/",
+      "pageTitle": "Home · ShopDemo",
+      "heading": "Join our newsletter",
+      "submitLabel": "Subscribe",
+      "fields": [
+        {
+          "name": "email",
+          "tag": "input",
+          "type": "email",
+          "label": "Email",
+          "placeholder": "you@example.com",
+          "required": true,
+          "minLength": null,
+          "maxLength": null,
+          "min": null,
+          "max": null,
+          "pattern": null,
+          "options": [],
+          "autocomplete": ""
+        }
+      ],
+      "probes": [
+        {
+          "probe": "empty",
+          "description": "Submit with every field empty",
+          "inputs": [
+            {
+              "field": "email",
+              "value": ""
+            }
+          ],
+          "html5Messages": [
+            {
+              "field": "email",
+              "message": "Please fill out this field."
+            }
+          ],
+          "visibleMessages": [
+            "Subscribed!"
+          ],
+          "network": [
+            {
+              "method": "POST",
+              "url": "http://localhost:4000/api/newsletter",
+              "status": 200,
+              "requestBody": "{\"email\":\"\"}",
+              "responseBody": "{\"message\":\"Subscribed!\"}"
+            }
+          ],
+          "urlAfter": "http://localhost:4000/"
+        },
+        {
+          "probe": "invalid-format",
+          "description": "Submit with format-violating values",
+          "inputs": [
+            {
+              "field": "email",
+              "value": "not-an-email"
+            }
+          ],
+          "html5Messages": [
+            {
+              "field": "email",
+              "message": "Please include an '@' in the email address. 'not-an-email' is missing an '@'."
+            }
+          ],
+          "visibleMessages": [
+            "Subscribed!"
+          ],
+          "network": [
+            {
+              "method": "POST",
+              "url": "http://localhost:4000/api/newsletter",
+              "status": 200,
+              "requestBody": "{\"email\":\"not-an-email\"}",
+              "responseBody": "{\"message\":\"Subscribed!\"}"
+            }
+          ],
+          "urlAfter": "http://localhost:4000/"
+        },
+        {
+          "probe": "valid-guess",
+          "description": "Submit with realistic values that should pass",
+          "inputs": [
+            {
+              "field": "email",
+              "value": "maritza_conroy@example.com"
+            }
+          ],
+          "html5Messages": [],
+          "visibleMessages": [
+            "Subscribed!"
+          ],
+          "network": [
+            {
+              "method": "POST",
+              "url": "http://localhost:4000/api/newsletter",
+              "status": 200,
+              "requestBody": "{\"email\":\"maritza_conroy@example.com\"}",
+              "responseBody": "{\"message\":\"Subscribed!\"}"
+            }
+          ],
+          "urlAfter": "http://localhost:4000/"
+        }
+      ]
+    },
+    {
+      "formId": "signup-form",
+      "pageUrl": "http://localhost:4000/signup",
+      "pageTitle": "Sign up · ShopDemo",
+      "heading": "Create your account",
+      "submitLabel": "Create account",
+      "fields": [
+        {
+          "name": "fullName",
+          "tag": "input",
+          "type": "text",
+          "label": "Full name",
+          "placeholder": "",
+          "required": true,
+          "minLength": null,
+          "maxLength": 50,
+          "min": null,
+          "max": null,
+          "pattern": null,
+          "options": [],
+          "autocomplete": "name"
+        },
+        {
+          "name": "email",
+          "tag": "input",
+          "type": "email",
+          "label": "Email",
+          "placeholder": "",
+          "required": true,
+          "minLength": null,
+          "maxLength": null,
+          "min": null,
+          "max": null,
+          "pattern": null,
+          "options": [],
+          "autocomplete": "email"
+        },
+        {
+          "name": "password",
+          "tag": "input",
+          "type": "password",
+          "label": "Password",
+          "placeholder": "",
+          "required": true,
+          "minLength": 8,
+          "maxLength": null,
+          "min": null,
+          "max": null,
+          "pattern": null,
+          "options": [],
+          "autocomplete": ""
+        },
+        {
+          "name": "confirmPassword",
+          "tag": "input",
+          "type": "password",
+          "label": "Confirm password",
+          "placeholder": "",
+          "required": true,
+          "minLength": null,
+          "maxLength": null,
+          "min": null,
+          "max": null,
+          "pattern": null,
+          "options": [],
+          "autocomplete": ""
+        },
+        {
+          "name": "country",
+          "tag": "select",
+          "type": "select",
+          "label": "Country",
+          "placeholder": "",
+          "required": true,
+          "minLength": null,
+          "maxLength": null,
+          "min": null,
+          "max": null,
+          "pattern": null,
+          "options": [
+            "",
+            "US",
+            "CA",
+            "UK",
+            "BD",
+            "IN"
+          ],
+          "autocomplete": ""
+        },
+        {
+          "name": "zip",
+          "tag": "input",
+          "type": "text",
+          "label": "ZIP / Postal code",
+          "placeholder": "12345",
+          "required": false,
+          "minLength": null,
+          "maxLength": null,
+          "min": null,
+          "max": null,
+          "pattern": "[0-9]{5}",
+          "options": [],
+          "autocomplete": ""
+        },
+        {
+          "name": "dob",
+          "tag": "input",
+          "type": "date",
+          "label": "Date of birth",
+          "placeholder": "",
+          "required": true,
+          "minLength": null,
+          "maxLength": null,
+          "min": null,
+          "max": null,
+          "pattern": null,
+          "options": [],
+          "autocomplete": ""
+        },
+        {
+          "name": "terms",
+          "tag": "input",
+          "type": "checkbox",
+          "label": "I accept the terms",
+          "placeholder": "",
+          "required": true,
+          "minLength": null,
+          "maxLength": null,
+          "min": null,
+          "max": null,
+          "pattern": null,
+          "options": [],
+          "autocomplete": ""
+        }
+      ],
+      "probes": [
+        {
+          "probe": "empty",
+          "description": "Submit with every field empty",
+          "inputs": [
+            {
+              "field": "fullName",
+              "value": ""
+            },
+            {
+              "field": "email",
+              "value": ""
+            },
+            {
+              "field": "password",
+              "value": ""
+            },
+            {
+              "field": "confirmPassword",
+              "value": ""
+            },
+            {
+              "field": "country",
+              "value": ""
+            },
+            {
+              "field": "zip",
+              "value": ""
+            },
+            {
+              "field": "dob",
+              "value": ""
+            },
+            {
+              "field": "terms",
+              "value": ""
+            }
+          ],
+          "html5Messages": [
+            {
+              "field": "fullName",
+              "message": "Please fill out this field."
+            },
+            {
+              "field": "email",
+              "message": "Please fill out this field."
+            },
+            {
+              "field": "password",
+              "message": "Please fill out this field."
+            },
+            {
+              "field": "confirmPassword",
+              "message": "Please fill out this field."
+            },
+            {
+              "field": "country",
+              "message": "Please select an item in the list."
+            },
+            {
+              "field": "dob",
+              "message": "Please fill out this field."
+            },
+            {
+              "field": "terms",
+              "message": "Please check this box if you want to proceed."
+            }
+          ],
+          "visibleMessages": [
+            "Password must contain a number and an uppercase letter."
+          ],
+          "network": [],
+          "urlAfter": "http://localhost:4000/signup"
+        },
+        {
+          "probe": "invalid-format",
+          "description": "Submit with format-violating values",
+          "inputs": [
+            {
+              "field": "fullName",
+              "value": "Zander Schiller V"
+            },
+            {
+              "field": "email",
+              "value": "not-an-email"
+            },
+            {
+              "field": "password",
+              "value": "abc"
+            },
+            {
+              "field": "confirmPassword",
+              "value": "DoesNotMatch1!"
+            },
+            {
+              "field": "country",
+              "value": "US"
+            },
+            {
+              "field": "zip",
+              "value": "ABC"
+            },
+            {
+              "field": "dob",
+              "value": "2027-01-03"
+            },
+            {
+              "field": "terms",
+              "value": "true"
+            }
+          ],
+          "html5Messages": [
+            {
+              "field": "email",
+              "message": "Please include an '@' in the email address. 'not-an-email' is missing an '@'."
+            },
+            {
+              "field": "zip",
+              "message": "Please match the requested format."
+            }
+          ],
+          "visibleMessages": [
+            "Password must contain a number and an uppercase letter."
+          ],
+          "network": [],
+          "urlAfter": "http://localhost:4000/signup"
+        },
+        {
+          "probe": "valid-guess",
+          "description": "Submit with realistic values that should pass",
+          "inputs": [
+            {
+              "field": "fullName",
+              "value": "Zander Schiller V"
+            },
+            {
+              "field": "email",
+              "value": "demarco37@example.com"
+            },
+            {
+              "field": "password",
+              "value": "Qa!2w0H1j7Z"
+            },
+            {
+              "field": "confirmPassword",
+              "value": "Qa!2w0H1j7Z"
+            },
+            {
+              "field": "country",
+              "value": "US"
+            },
+            {
+              "field": "zip",
+              "value": "63068"
+            },
+            {
+              "field": "dob",
+              "value": "1990-05-18"
+            },
+            {
+              "field": "terms",
+              "value": "true"
+            }
+          ],
+          "html5Messages": [],
+          "visibleMessages": [
+            "Welcome, Zander Schiller V!"
+          ],
+          "network": [
+            {
+              "method": "POST",
+              "url": "http://localhost:4000/api/users",
+              "status": 201,
+              "requestBody": "{\"fullName\":\"Zander Schiller V\",\"email\":\"demarco37@example.com\",\"password\":\"Qa!2w0H1j7Z\",\"confirmPassword\":\"Qa!2w0H1j7Z\",\"country\":\"US\",\"zip\":\"63068\",\"dob\":\"1990-05-18\",\"terms\":true}",
+              "responseBody": "{\"message\":\"Welcome, Zander Schiller V!\"}"
+            }
+          ],
+          "urlAfter": "http://localhost:4000/signup"
+        },
+        {
+          "probe": "at-max-length",
+          "description": "Valid values, text fields filled to exactly their maxlength",
+          "inputs": [
+            {
+              "field": "fullName",
+              "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+            },
+            {
+              "field": "email",
+              "value": "demarco37@example.com"
+            },
+            {
+              "field": "password",
+              "value": "Qa!2w0H1j7Z"
+            },
+            {
+              "field": "confirmPassword",
+              "value": "Qa!2w0H1j7Z"
+            },
+            {
+              "field": "country",
+              "value": "US"
+            },
+            {
+              "field": "zip",
+              "value": "63068"
+            },
+            {
+              "field": "dob",
+              "value": "1990-05-18"
+            },
+            {
+              "field": "terms",
+              "value": "true"
+            }
+          ],
+          "html5Messages": [],
+          "visibleMessages": [
+            "Full name must be at most 40 characters."
+          ],
+          "network": [
+            {
+              "method": "POST",
+              "url": "http://localhost:4000/api/users",
+              "status": 422,
+              "requestBody": "{\"fullName\":\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"email\":\"demarco37@example.com\",\"password\":\"Qa!2w0H1j7Z\",\"confirmPassword\":\"Qa!2w0H1j7Z\",\"country\":\"US\",\"zip\":\"63068\",\"dob\":\"1990-05-18\",\"terms\":true}",
+              "responseBody": "{\"errors\":[\"Full name must be at most 40 characters.\"]}"
+            }
+          ],
+          "urlAfter": "http://localhost:4000/signup"
+        }
+      ]
+    },
+    {
+      "formId": "checkout-form",
+      "pageUrl": "http://localhost:4000/checkout",
+      "pageTitle": "Checkout · ShopDemo",
+      "heading": "Checkout",
+      "submitLabel": "Pay now",
+      "fields": [
+        {
+          "name": "product",
+          "tag": "select",
+          "type": "select",
+          "label": "Product",
+          "placeholder": "",
+          "required": true,
+          "minLength": null,
+          "maxLength": null,
+          "min": null,
+          "max": null,
+          "pattern": null,
+          "options": [
+            "tee",
+            "mug",
+            "cap"
+          ],
+          "autocomplete": ""
+        },
+        {
+          "name": "quantity",
+          "tag": "input",
+          "type": "number",
+          "label": "Quantity",
+          "placeholder": "",
+          "required": true,
+          "minLength": null,
+          "maxLength": null,
+          "min": "1",
+          "max": "10",
+          "pattern": null,
+          "options": [],
+          "autocomplete": ""
+        },
+        {
+          "name": "cardName",
+          "tag": "input",
+          "type": "text",
+          "label": "Name on card",
+          "placeholder": "",
+          "required": true,
+          "minLength": null,
+          "maxLength": 40,
+          "min": null,
+          "max": null,
+          "pattern": null,
+          "options": [],
+          "autocomplete": ""
+        },
+        {
+          "name": "cardNumber",
+          "tag": "input",
+          "type": "text",
+          "label": "Card number",
+          "placeholder": "",
+          "required": true,
+          "minLength": null,
+          "maxLength": null,
+          "min": null,
+          "max": null,
+          "pattern": "[0-9]{16}",
+          "options": [],
+          "autocomplete": ""
+        },
+        {
+          "name": "expiry",
+          "tag": "input",
+          "type": "text",
+          "label": "Expiry (MM/YY)",
+          "placeholder": "MM/YY",
+          "required": true,
+          "minLength": null,
+          "maxLength": null,
+          "min": null,
+          "max": null,
+          "pattern": "(0[1-9]|1[0-2])/[0-9]{2}",
+          "options": [],
+          "autocomplete": ""
+        },
+        {
+          "name": "cvv",
+          "tag": "input",
+          "type": "text",
+          "label": "CVV",
+          "placeholder": "",
+          "required": true,
+          "minLength": null,
+          "maxLength": 4,
+          "min": null,
+          "max": null,
+          "pattern": "[0-9]{3,4}",
+          "options": [],
+          "autocomplete": ""
+        },
+        {
+          "name": "coupon",
+          "tag": "input",
+          "type": "text",
+          "label": "Coupon code",
+          "placeholder": "",
+          "required": false,
+          "minLength": null,
+          "maxLength": 12,
+          "min": null,
+          "max": null,
+          "pattern": null,
+          "options": [],
+          "autocomplete": ""
+        }
+      ],
+      "probes": [
+        {
+          "probe": "empty",
+          "description": "Submit with every field empty",
+          "inputs": [
+            {
+              "field": "product",
+              "value": ""
+            },
+            {
+              "field": "quantity",
+              "value": ""
+            },
+            {
+              "field": "cardName",
+              "value": ""
+            },
+            {
+              "field": "cardNumber",
+              "value": ""
+            },
+            {
+              "field": "expiry",
+              "value": ""
+            },
+            {
+              "field": "cvv",
+              "value": ""
+            },
+            {
+              "field": "coupon",
+              "value": ""
+            }
+          ],
+          "html5Messages": [
+            {
+              "field": "quantity",
+              "message": "Please fill out this field."
+            },
+            {
+              "field": "cardName",
+              "message": "Please fill out this field."
+            },
+            {
+              "field": "cardNumber",
+              "message": "Please fill out this field."
+            },
+            {
+              "field": "expiry",
+              "message": "Please fill out this field."
+            },
+            {
+              "field": "cvv",
+              "message": "Please fill out this field."
+            }
+          ],
+          "visibleMessages": [
+            "Quantity must be between 1 and 10. Name on card is required. Card number is invalid. Card has expired or expiry is invalid. CVV must be 3 or 4 digits."
+          ],
+          "network": [
+            {
+              "method": "POST",
+              "url": "http://localhost:4000/api/orders",
+              "status": 422,
+              "requestBody": "{\"product\":\"tee\",\"quantity\":\"\",\"cardName\":\"\",\"cardNumber\":\"\",\"expiry\":\"\",\"cvv\":\"\",\"coupon\":\"\"}",
+              "responseBody": "{\"errors\":[\"Quantity must be between 1 and 10.\",\"Name on card is required.\",\"Card number is invalid.\",\"Card has expired or expiry is invalid.\",\"CVV must be 3 or 4 digits.\"]}"
+            }
+          ],
+          "urlAfter": "http://localhost:4000/checkout"
+        },
+        {
+          "probe": "invalid-format",
+          "description": "Submit with format-violating values",
+          "inputs": [
+            {
+              "field": "product",
+              "value": "tee"
+            },
+            {
+              "field": "quantity",
+              "value": "abc"
+            },
+            {
+              "field": "cardName",
+              "value": "Camryn Kuvalis"
+            },
+            {
+              "field": "cardNumber",
+              "value": "1234567890123456"
+            },
+            {
+              "field": "expiry",
+              "value": "13/20"
+            },
+            {
+              "field": "cvv",
+              "value": "12"
+            },
+            {
+              "field": "coupon",
+              "value": ""
+            }
+          ],
+          "html5Messages": [
+            {
+              "field": "quantity",
+              "message": "Please fill out this field."
+            },
+            {
+              "field": "expiry",
+              "message": "Please match the requested format."
+            },
+            {
+              "field": "cvv",
+              "message": "Please match the requested format."
+            }
+          ],
+          "visibleMessages": [
+            "Quantity must be between 1 and 10. Card number is invalid. Card has expired or expiry is invalid. CVV must be 3 or 4 digits."
+          ],
+          "network": [
+            {
+              "method": "POST",
+              "url": "http://localhost:4000/api/orders",
+              "status": 422,
+              "requestBody": "{\"product\":\"tee\",\"quantity\":\"\",\"cardName\":\"Camryn Kuvalis\",\"cardNumber\":\"1234567890123456\",\"expiry\":\"13/20\",\"cvv\":\"12\",\"coupon\":\"\"}",
+              "responseBody": "{\"errors\":[\"Quantity must be between 1 and 10.\",\"Card number is invalid.\",\"Card has expired or expiry is invalid.\",\"CVV must be 3 or 4 digits.\"]}"
+            }
+          ],
+          "urlAfter": "http://localhost:4000/checkout"
+        },
+        {
+          "probe": "valid-guess",
+          "description": "Submit with realistic values that should pass",
+          "inputs": [
+            {
+              "field": "product",
+              "value": "tee"
+            },
+            {
+              "field": "quantity",
+              "value": "7"
+            },
+            {
+              "field": "cardName",
+              "value": "Camryn Kuvalis"
+            },
+            {
+              "field": "cardNumber",
+              "value": "4111111111111111"
+            },
+            {
+              "field": "expiry",
+              "value": "02/29"
+            },
+            {
+              "field": "cvv",
+              "value": "190"
+            },
+            {
+              "field": "coupon",
+              "value": ""
+            }
+          ],
+          "html5Messages": [],
+          "visibleMessages": [
+            "Order placed!"
+          ],
+          "network": [
+            {
+              "method": "POST",
+              "url": "http://localhost:4000/api/orders",
+              "status": 201,
+              "requestBody": "{\"product\":\"tee\",\"quantity\":\"7\",\"cardName\":\"Camryn Kuvalis\",\"cardNumber\":\"4111111111111111\",\"expiry\":\"02/29\",\"cvv\":\"190\",\"coupon\":\"\"}",
+              "responseBody": "{\"message\":\"Order placed!\"}"
+            }
+          ],
+          "urlAfter": "http://localhost:4000/checkout"
+        },
+        {
+          "probe": "at-max-length",
+          "description": "Valid values, text fields filled to exactly their maxlength",
+          "inputs": [
+            {
+              "field": "product",
+              "value": "tee"
+            },
+            {
+              "field": "quantity",
+              "value": "7"
+            },
+            {
+              "field": "cardName",
+              "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+            },
+            {
+              "field": "cardNumber",
+              "value": "4111111111111111"
+            },
+            {
+              "field": "expiry",
+              "value": "02/29"
+            },
+            {
+              "field": "cvv",
+              "value": "190"
+            },
+            {
+              "field": "coupon",
+              "value": ""
+            }
+          ],
+          "html5Messages": [],
+          "visibleMessages": [
+            "Order placed!"
+          ],
+          "network": [
+            {
+              "method": "POST",
+              "url": "http://localhost:4000/api/orders",
+              "status": 201,
+              "requestBody": "{\"product\":\"tee\",\"quantity\":\"7\",\"cardName\":\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"cardNumber\":\"4111111111111111\",\"expiry\":\"02/29\",\"cvv\":\"190\",\"coupon\":\"\"}",
+              "responseBody": "{\"message\":\"Order placed!\"}"
+            }
+          ],
+          "urlAfter": "http://localhost:4000/checkout"
+        }
+      ]
+    }
+  ],
+  "contracts": [
+    {
+      "formId": "newsletter-form",
+      "feature": "Join our newsletter",
+      "pageUrl": "http://localhost:4000/",
+      "endpoint": "POST /api/newsletter",
+      "fields": [
+        {
+          "field": "email",
+          "label": "Email",
+          "semanticType": "email",
+          "dataType": "string",
+          "required": true,
+          "minLength": null,
+          "maxLength": null,
+          "min": null,
+          "max": null,
+          "pattern": null,
+          "enumValues": [],
+          "rules": [],
+          "evidence": [
+            "HTML `required` attribute",
+            "input type=email",
+            "browser: \"Please fill out this field.\" (empty)",
+            "browser: \"Please include an '@' in the email address. 'not-an-email' is missing an '@'.\" (invalid-format)"
+          ],
+          "confidence": 0.7
+        }
+      ],
+      "crossFieldRules": [],
+      "findings": [
+        "Server accepted an empty submission (HTTP 200): server-side required checks may be missing",
+        "Server accepted format-invalid values (HTTP 200): server-side format validation may be missing"
+      ]
+    },
+    {
+      "formId": "signup-form",
+      "feature": "Create your account",
+      "pageUrl": "http://localhost:4000/signup",
+      "endpoint": "POST /api/users",
+      "fields": [
+        {
+          "field": "fullName",
+          "label": "Full name",
+          "semanticType": "full_name",
+          "dataType": "string",
+          "required": true,
+          "minLength": null,
+          "maxLength": 50,
+          "min": null,
+          "max": null,
+          "pattern": null,
+          "enumValues": [],
+          "rules": [
+            "At most 50 characters",
+            "Full name must be at most 40 characters"
+          ],
+          "evidence": [
+            "HTML `required` attribute",
+            "maxlength=50",
+            "input type=text",
+            "browser: \"Please fill out this field.\" (empty)",
+            "message during at-max-length probe"
+          ],
+          "confidence": 0.7999999999999999
+        },
+        {
+          "field": "email",
+          "label": "Email",
+          "semanticType": "email",
+          "dataType": "string",
+          "required": true,
+          "minLength": null,
+          "maxLength": null,
+          "min": null,
+          "max": null,
+          "pattern": null,
+          "enumValues": [],
+          "rules": [],
+          "evidence": [
+            "HTML `required` attribute",
+            "input type=email",
+            "browser: \"Please fill out this field.\" (empty)",
+            "browser: \"Please include an '@' in the email address. 'not-an-email' is missing an '@'.\" (invalid-format)"
+          ],
+          "confidence": 0.7
+        },
+        {
+          "field": "password",
+          "label": "Password",
+          "semanticType": "password",
+          "dataType": "string",
+          "required": true,
+          "minLength": 8,
+          "maxLength": null,
+          "min": null,
+          "max": null,
+          "pattern": null,
+          "enumValues": [],
+          "rules": [
+            "At least 8 characters",
+            "Password must contain a number and an uppercase letter"
+          ],
+          "evidence": [
+            "HTML `required` attribute",
+            "minlength=8",
+            "input type=password",
+            "browser: \"Please fill out this field.\" (empty)",
+            "message during empty probe"
+          ],
+          "confidence": 0.7999999999999999
+        },
+        {
+          "field": "confirmPassword",
+          "label": "Confirm password",
+          "semanticType": "password_confirmation",
+          "dataType": "string",
+          "required": true,
+          "minLength": null,
+          "maxLength": null,
+          "min": null,
+          "max": null,
+          "pattern": null,
+          "enumValues": [],
+          "rules": [],
+          "evidence": [
+            "HTML `required` attribute",
+            "input type=password",
+            "browser: \"Please fill out this field.\" (empty)"
+          ],
+          "confidence": 0.7
+        },
+        {
+          "field": "country",
+          "label": "Country",
+          "semanticType": "country",
+          "dataType": "string",
+          "required": true,
+          "minLength": null,
+          "maxLength": null,
+          "min": null,
+          "max": null,
+          "pattern": null,
+          "enumValues": [
+            "US",
+            "CA",
+            "UK",
+            "BD",
+            "IN"
+          ],
+          "rules": [],
+          "evidence": [
+            "HTML `required` attribute",
+            "6 options in <select>/radio group",
+            "input type=select",
+            "browser: \"Please select an item in the list.\" (empty)"
+          ],
+          "confidence": 0.7
+        },
+        {
+          "field": "zip",
+          "label": "ZIP / Postal code",
+          "semanticType": "postal_code",
+          "dataType": "string",
+          "required": false,
+          "minLength": null,
+          "maxLength": null,
+          "min": null,
+          "max": null,
+          "pattern": "[0-9]{5}",
+          "enumValues": [],
+          "rules": [
+            "Must match /[0-9]{5}/"
+          ],
+          "evidence": [
+            "pattern=[0-9]{5}",
+            "input type=text",
+            "browser: \"Please match the requested format.\" (invalid-format)"
+          ],
+          "confidence": 0.7
+        },
+        {
+          "field": "dob",
+          "label": "Date of birth",
+          "semanticType": "date_of_birth",
+          "dataType": "date",
+          "required": true,
+          "minLength": null,
+          "maxLength": null,
+          "min": null,
+          "max": null,
+          "pattern": null,
+          "enumValues": [],
+          "rules": [],
+          "evidence": [
+            "HTML `required` attribute",
+            "input type=date",
+            "browser: \"Please fill out this field.\" (empty)"
+          ],
+          "confidence": 0.7
+        },
+        {
+          "field": "terms",
+          "label": "I accept the terms",
+          "semanticType": "boolean_consent",
+          "dataType": "boolean",
+          "required": true,
+          "minLength": null,
+          "maxLength": null,
+          "min": null,
+          "max": null,
+          "pattern": null,
+          "enumValues": [],
+          "rules": [],
+          "evidence": [
+            "HTML `required` attribute",
+            "input type=checkbox",
+            "browser: \"Please check this box if you want to proceed.\" (empty)"
+          ],
+          "confidence": 0.7
+        }
+      ],
+      "crossFieldRules": [
+        "Password confirmation must equal password"
+      ],
+      "findings": [
+        "Client/server limit mismatch: the server rejected (HTTP 422) values at the client maxlength. Response: {\"errors\":[\"Full name must be at most 40 characters.\"]}"
+      ]
+    },
+    {
+      "formId": "checkout-form",
+      "feature": "Checkout",
+      "pageUrl": "http://localhost:4000/checkout",
+      "endpoint": "POST /api/orders",
+      "fields": [
+        {
+          "field": "product",
+          "label": "Product",
+          "semanticType": "enum",
+          "dataType": "string",
+          "required": true,
+          "minLength": null,
+          "maxLength": null,
+          "min": null,
+          "max": null,
+          "pattern": null,
+          "enumValues": [
+            "tee",
+            "mug",
+            "cap"
+          ],
+          "rules": [],
+          "evidence": [
+            "HTML `required` attribute",
+            "3 options in <select>/radio group",
+            "input type=select"
+          ],
+          "confidence": 0.7
+        },
+        {
+          "field": "quantity",
+          "label": "Quantity",
+          "semanticType": "quantity",
+          "dataType": "number",
+          "required": true,
+          "minLength": null,
+          "maxLength": null,
+          "min": "1",
+          "max": "10",
+          "pattern": null,
+          "enumValues": [],
+          "rules": [
+            "Quantity must be between 1 and 10"
+          ],
+          "evidence": [
+            "HTML `required` attribute",
+            "min=1",
+            "max=10",
+            "input type=number",
+            "browser: \"Please fill out this field.\" (empty)",
+            "message during empty probe",
+            "browser: \"Please fill out this field.\" (invalid-format)"
+          ],
+          "confidence": 0.7999999999999999
+        },
+        {
+          "field": "cardName",
+          "label": "Name on card",
+          "semanticType": "full_name",
+          "dataType": "string",
+          "required": true,
+          "minLength": null,
+          "maxLength": 40,
+          "min": null,
+          "max": null,
+          "pattern": null,
+          "enumValues": [],
+          "rules": [
+            "At most 40 characters",
+            "Name on card is required"
+          ],
+          "evidence": [
+            "HTML `required` attribute",
+            "maxlength=40",
+            "input type=text",
+            "browser: \"Please fill out this field.\" (empty)",
+            "message during empty probe"
+          ],
+          "confidence": 0.7999999999999999
+        },
+        {
+          "field": "cardNumber",
+          "label": "Card number",
+          "semanticType": "card_number",
+          "dataType": "string",
+          "required": true,
+          "minLength": null,
+          "maxLength": null,
+          "min": null,
+          "max": null,
+          "pattern": "[0-9]{16}",
+          "enumValues": [],
+          "rules": [
+            "Must match /[0-9]{16}/",
+            "Card number is invalid"
+          ],
+          "evidence": [
+            "HTML `required` attribute",
+            "pattern=[0-9]{16}",
+            "input type=text",
+            "browser: \"Please fill out this field.\" (empty)",
+            "message during empty probe"
+          ],
+          "confidence": 0.7999999999999999
+        },
+        {
+          "field": "expiry",
+          "label": "Expiry (MM/YY)",
+          "semanticType": "card_expiry",
+          "dataType": "string",
+          "required": true,
+          "minLength": null,
+          "maxLength": null,
+          "min": null,
+          "max": null,
+          "pattern": "(0[1-9]|1[0-2])/[0-9]{2}",
+          "enumValues": [],
+          "rules": [
+            "Must match /(0[1-9]|1[0-2])/[0-9]{2}/"
+          ],
+          "evidence": [
+            "HTML `required` attribute",
+            "pattern=(0[1-9]|1[0-2])/[0-9]{2}",
+            "input type=text",
+            "browser: \"Please fill out this field.\" (empty)",
+            "browser: \"Please match the requested format.\" (invalid-format)"
+          ],
+          "confidence": 0.7
+        },
+        {
+          "field": "cvv",
+          "label": "CVV",
+          "semanticType": "card_cvv",
+          "dataType": "string",
+          "required": true,
+          "minLength": null,
+          "maxLength": 4,
+          "min": null,
+          "max": null,
+          "pattern": "[0-9]{3,4}",
+          "enumValues": [],
+          "rules": [
+            "At most 4 characters",
+            "Must match /[0-9]{3,4}/",
+            "CVV must be 3 or 4 digits"
+          ],
+          "evidence": [
+            "HTML `required` attribute",
+            "maxlength=4",
+            "pattern=[0-9]{3,4}",
+            "input type=text",
+            "browser: \"Please fill out this field.\" (empty)",
+            "message during empty probe",
+            "browser: \"Please match the requested format.\" (invalid-format)"
+          ],
+          "confidence": 0.7999999999999999
+        },
+        {
+          "field": "coupon",
+          "label": "Coupon code",
+          "semanticType": "coupon_code",
+          "dataType": "string",
+          "required": false,
+          "minLength": null,
+          "maxLength": 12,
+          "min": null,
+          "max": null,
+          "pattern": null,
+          "enumValues": [],
+          "rules": [
+            "At most 12 characters"
+          ],
+          "evidence": [
+            "maxlength=12",
+            "input type=text"
+          ],
+          "confidence": 0.7
+        }
+      ],
+      "crossFieldRules": [],
+      "findings": []
+    }
+  ]
+}
