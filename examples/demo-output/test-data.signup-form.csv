@@ -1,30 +1,30 @@
 id,category,expectedOutcome,testCaseIds,description,fullName,email,password,confirmPassword,country,zip,dob,terms
-TD-SIGNUP-001,valid,accept,TC-SIGNUP-001,Fully valid record (happy path),Jerald Denesik DDS,loren.dietrich@example.com,Qa!gPmhx87Z,Qa!gPmhx87Z,US,80971,1966-02-26,true
+TD-SIGNUP-001,valid,accept,TC-SIGNUP-001,Fully valid record (happy path),Jerald Denesik DDS,loren.dietrich@example.com,Qa!gPmhx87Z,Qa!gPmhx87Z,US,80971,1966-02-27,true
 TD-SIGNUP-002,valid,accept,,Additional valid record for seeding,Nestor Blanda,loyce.hahn@example.com,Qa!Tt7ILy7Z,Qa!Tt7ILy7Z,US,74540,1970-05-09,true
-TD-SIGNUP-003,valid,accept,,Additional valid record for seeding,Erica Upton,daniela_crooks@example.com,Qa!SNbTxO7Z,Qa!SNbTxO7Z,US,83124,1999-06-19,true
-TD-SIGNUP-004,valid,accept,TC-SIGNUP-014,"Country = ""US""",Jaydon Fadel,francis_hettinger96@example.com,Qa!uih2Bv7Z,Qa!uih2Bv7Z,US,02921,1985-12-29,true
-TD-SIGNUP-005,valid,accept,TC-SIGNUP-014,"Country = ""CA""",Mariano Ferry,luz.smith18@example.com,Qa!AG1veE7Z,Qa!AG1veE7Z,CA,16391,1979-11-29,true
-TD-SIGNUP-006,valid,accept,TC-SIGNUP-014,"Country = ""UK""",Mrs. Ryley Okuneva,simone72@example.com,Qa!SMD5aT7Z,Qa!SMD5aT7Z,UK,60160,1972-07-09,true
-TD-SIGNUP-007,valid,accept,TC-SIGNUP-014,"Country = ""BD""",Lucas Rath,madie.mante36@example.com,Qa!fYoTDN7Z,Qa!fYoTDN7Z,BD,55417,1977-06-09,true
-TD-SIGNUP-008,valid,accept,TC-SIGNUP-014,"Country = ""IN""",Catalina Wilkinson III,jaycee.stehr-grimes85@example.com,Qa!ayWHz67Z,Qa!ayWHz67Z,IN,69158,1996-04-18,true
+TD-SIGNUP-003,valid,accept,,Additional valid record for seeding,Erica Upton,daniela_crooks@example.com,Qa!SNbTxO7Z,Qa!SNbTxO7Z,US,83124,1999-06-20,true
+TD-SIGNUP-004,valid,accept,TC-SIGNUP-014,"Country = ""US""",Jaydon Fadel,francis_hettinger96@example.com,Qa!uih2Bv7Z,Qa!uih2Bv7Z,US,02921,1985-12-30,true
+TD-SIGNUP-005,valid,accept,TC-SIGNUP-014,"Country = ""CA""",Mariano Ferry,luz.smith18@example.com,Qa!AG1veE7Z,Qa!AG1veE7Z,CA,16391,1979-11-30,true
+TD-SIGNUP-006,valid,accept,TC-SIGNUP-014,"Country = ""UK""",Mrs. Ryley Okuneva,simone72@example.com,Qa!SMD5aT7Z,Qa!SMD5aT7Z,UK,60160,1972-07-10,true
+TD-SIGNUP-007,valid,accept,TC-SIGNUP-014,"Country = ""BD""",Lucas Rath,madie.mante36@example.com,Qa!fYoTDN7Z,Qa!fYoTDN7Z,BD,55417,1977-06-10,true
+TD-SIGNUP-008,valid,accept,TC-SIGNUP-014,"Country = ""IN""",Catalina Wilkinson III,jaycee.stehr-grimes85@example.com,Qa!ayWHz67Z,Qa!ayWHz67Z,IN,69158,1996-04-19,true
 TD-SIGNUP-009,invalid,reject,TC-SIGNUP-002,All fields empty,,,,,,,,
 TD-SIGNUP-010,invalid,reject,TC-SIGNUP-003,Full name missing,,jarret_prosacco@example.com,Qa!n5z2sx7Z,Qa!n5z2sx7Z,US,25008,1980-09-11,true
-TD-SIGNUP-011,boundary,accept,TC-SIGNUP-010 | TC-SIGNUP-021,Full name at max (50 chars),AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,kiley32@example.com,Qa!gr41XP7Z,Qa!gr41XP7Z,US,64112,1988-06-11,true
-TD-SIGNUP-012,boundary,reject,TC-SIGNUP-010 | TC-SIGNUP-021,Full name at max+1 (51 chars),AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,frederique4@example.com,Qa!Ht6uta7Z,Qa!Ht6uta7Z,US,43660,1981-04-14,true
-TD-SIGNUP-013,invalid,reject,TC-SIGNUP-004,Email missing,Sam Cruickshank,,Qa!WnXUc47Z,Qa!WnXUc47Z,US,10060,1979-01-02,true
-TD-SIGNUP-014,invalid,reject,TC-SIGNUP-011,Email: missing @ and domain,Reyes Carroll,not-an-email,Qa!pnMlVR7Z,Qa!pnMlVR7Z,US,47719,1986-08-23,true
-TD-SIGNUP-015,invalid,reject,TC-SIGNUP-005,Password missing,Sylvan Anderson Sr.,telly32@example.com,,Qa!KNM5u37Z,US,54831,1971-10-16,true
-TD-SIGNUP-016,boundary,reject,TC-SIGNUP-012,Password at min-1 (7 chars),Braeden Prohaska,bennett94@example.com,Aa1bbbb,Aa1bbbb,US,91404,1968-03-27,true
+TD-SIGNUP-011,boundary,accept,TC-SIGNUP-010 | TC-SIGNUP-021,Full name at max (50 chars),AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,kiley32@example.com,Qa!gr41XP7Z,Qa!gr41XP7Z,US,64112,1988-06-12,true
+TD-SIGNUP-012,boundary,reject,TC-SIGNUP-010 | TC-SIGNUP-021,Full name at max+1 (51 chars),AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,frederique4@example.com,Qa!Ht6uta7Z,Qa!Ht6uta7Z,US,43660,1981-04-15,true
+TD-SIGNUP-013,invalid,reject,TC-SIGNUP-004,Email missing,Sam Cruickshank,,Qa!WnXUc47Z,Qa!WnXUc47Z,US,10060,1979-01-03,true
+TD-SIGNUP-014,invalid,reject,TC-SIGNUP-011,Email: missing @ and domain,Reyes Carroll,not-an-email,Qa!pnMlVR7Z,Qa!pnMlVR7Z,US,47719,1986-08-24,true
+TD-SIGNUP-015,invalid,reject,TC-SIGNUP-005,Password missing,Sylvan Anderson Sr.,telly32@example.com,,Qa!KNM5u37Z,US,54831,1971-10-17,true
+TD-SIGNUP-016,boundary,reject,TC-SIGNUP-012,Password at min-1 (7 chars),Braeden Prohaska,bennett94@example.com,Aa1bbbb,Aa1bbbb,US,91404,1968-03-28,true
 TD-SIGNUP-017,boundary,accept,TC-SIGNUP-012,Password at min (8 chars),Madge McCullough III,cynthia.wisozk@example.com,Aa1bbbbb,Aa1bbbbb,US,64659,1967-10-17,true
-TD-SIGNUP-018,invalid,reject,TC-SIGNUP-013,Password: too short / too weak,Sammy Mraz,frances_wiza@example.com,abc,Qa!jOGaUO7Z,US,97649,2001-06-07,true
-TD-SIGNUP-019,invalid,reject,TC-SIGNUP-006,Confirm password missing,Gloria Yost,werner.koss27@example.com,Qa!ROZZyL7Z,,US,98241,2005-01-15,true
-TD-SIGNUP-020,invalid,reject,TC-SIGNUP-007,Country missing,Mariano Herzog,pablo_lueilwitz@example.com,Qa!81KCHd7Z,Qa!81KCHd7Z,,10353,1983-11-12,true
+TD-SIGNUP-018,invalid,reject,TC-SIGNUP-013,Password: too short / too weak,Sammy Mraz,frances_wiza@example.com,abc,Qa!jOGaUO7Z,US,97649,2001-06-08,true
+TD-SIGNUP-019,invalid,reject,TC-SIGNUP-006,Confirm password missing,Gloria Yost,werner.koss27@example.com,Qa!ROZZyL7Z,,US,98241,2005-01-16,true
+TD-SIGNUP-020,invalid,reject,TC-SIGNUP-007,Country missing,Mariano Herzog,pablo_lueilwitz@example.com,Qa!81KCHd7Z,Qa!81KCHd7Z,,10353,1983-11-13,true
 TD-SIGNUP-021,invalid,reject,TC-SIGNUP-015,ZIP / Postal code: letters instead of digits,Jed Hyatt,burdette.gerlach@example.com,Qa!kDe4777Z,Qa!kDe4777Z,US,ABC,2002-09-11,true
 TD-SIGNUP-022,invalid,reject,TC-SIGNUP-008,Date of birth missing,Carolyne Bauch,antonia50@example.com,Qa!2NC5SV7Z,Qa!2NC5SV7Z,US,02871,,true
-TD-SIGNUP-023,invalid,reject,TC-SIGNUP-016,Date of birth: date in the future,Lorine Koepp,maymie.lemke@example.com,Qa!fgn1jd7Z,Qa!fgn1jd7Z,US,31856,2027-01-03,true
-TD-SIGNUP-024,invalid,reject,TC-SIGNUP-009,I accept the terms missing,Kenya Rodriguez,genevieve_hermiston60@example.com,Qa!69f9bh7Z,Qa!69f9bh7Z,US,18054,2006-03-15,
-TD-SIGNUP-025,invalid,reject,TC-SIGNUP-017,Password confirmation does not match,Violet Schumm,thea_goyette18@example.com,Qa!qvf7Bh7Z,Mismatch!9Z,US,51450,1979-09-23,true
+TD-SIGNUP-023,invalid,reject,TC-SIGNUP-016,Date of birth: date in the future,Lorine Koepp,maymie.lemke@example.com,Qa!fgn1jd7Z,Qa!fgn1jd7Z,US,31856,2027-01-04,true
+TD-SIGNUP-024,invalid,reject,TC-SIGNUP-009,I accept the terms missing,Kenya Rodriguez,genevieve_hermiston60@example.com,Qa!69f9bh7Z,Qa!69f9bh7Z,US,18054,2006-03-16,
+TD-SIGNUP-025,invalid,reject,TC-SIGNUP-017,Password confirmation does not match,Violet Schumm,thea_goyette18@example.com,Qa!qvf7Bh7Z,Mismatch!9Z,US,51450,1979-09-24,true
 TD-SIGNUP-026,adversarial,accept,TC-SIGNUP-018,reflected XSS payload in Full name,<script>alert('xss')</script>,keon83@example.com,Qa!7JWb4J7Z,Qa!7JWb4J7Z,US,58172,1972-08-21,true
-TD-SIGNUP-027,adversarial,accept,TC-SIGNUP-018,SQL injection payload in Full name,' OR '1'='1' --,gabe23@example.com,Qa!nxUC7W7Z,Qa!nxUC7W7Z,US,63176,1987-10-19,true
-TD-SIGNUP-028,adversarial,accept,TC-SIGNUP-019,"Unicode, RTL and emoji in Full name",Zoë 李 مرحبا 😀,nedra.schuster84@example.com,Qa!oN9eII7Z,Qa!oN9eII7Z,US,66523,1973-05-16,true
-TD-SIGNUP-029,adversarial,reject,TC-SIGNUP-019,whitespace only in Full name,   ,korey69@example.com,Qa!H9zBqJ7Z,Qa!H9zBqJ7Z,US,99419,2000-04-27,true
+TD-SIGNUP-027,adversarial,accept,TC-SIGNUP-018,SQL injection payload in Full name,' OR '1'='1' --,gabe23@example.com,Qa!nxUC7W7Z,Qa!nxUC7W7Z,US,63176,1987-10-20,true
+TD-SIGNUP-028,adversarial,accept,TC-SIGNUP-019,"Unicode, RTL and emoji in Full name",Zoë 李 مرحبا 😀,nedra.schuster84@example.com,Qa!oN9eII7Z,Qa!oN9eII7Z,US,66523,1973-05-17,true
+TD-SIGNUP-029,adversarial,reject,TC-SIGNUP-019,whitespace only in Full name,   ,korey69@example.com,Qa!H9zBqJ7Z,Qa!H9zBqJ7Z,US,99419,2000-04-28,true

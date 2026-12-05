@@ -5,6 +5,7 @@ import {
   TestDataSetSchema,
   type AppKnowledge,
   type FieldContract,
+  type FlowContract,
   type FormContract,
   type TestCase,
   type TestDataRecord,
@@ -48,7 +49,48 @@ export class TestDataFactoryAgent {
       this.log(`  ${records.length} records`);
       all.push(...records);
     }
+    for (const flow of knowledge.flowContracts) {
+      const cases = testCases.filter((tc) => tc.formId === flow.flowId);
+      this.log(`generating journey data for multi-page flow "${flow.name}" (${cases.length ? `${cases.length} test cases` : "from the flow contract only"})`);
+      let records = this.opts.useLlm
+        ? await this.generateFlowWithLlm(flow, cases)
+        : generateFlowData(flow, cases, this.opts.validCount);
+      if (this.opts.categories?.length) records = records.filter((r) => this.opts.categories!.includes(r.category));
+      this.log(`  ${records.length} records`);
+      all.push(...records);
+    }
     return all;
+  }
+
+  private async generateFlowWithLlm(flow: FlowContract, cases: TestCase[]): Promise<TestDataRecord[]> {
+    const prefix = flowDataPrefix(flow.flowId);
+    const keys = flowFieldKeys(flow);
+    const result = await structuredCall({
+      schema: TestDataSetSchema,
+      options: this.opts.llm,
+      system:
+        "You are the Test Data Factory Agent in a multi-agent QA system, producing data for a multi-page flow " +
+        "(a module such as a checkout wizard). The flow contract was inferred by an Exploratory Testing Agent " +
+        "from the live app; there is no database schema. Each record is ONE JOURNEY through the flow: give a " +
+        "value for every key 'stepN.field' listed. For a record meant to fail at step N, steps before N hold " +
+        "valid values, step N holds the value under test, and later steps are null (never reached). Data must " +
+        "stay consistent across steps (e.g. the name on the card may match the shipping name). Cover: valid " +
+        "journeys, a required-fields-only journey, and per step: missing required fields, boundaries, formats, " +
+        "adversarial input in free-text fields. Reference the test case ids each record serves (empty list " +
+        "when none are given). Use test-safe values only: example.com emails, card 4111111111111111.",
+      user:
+        `Use ids ${prefix}-001, ${prefix}-002, ... and formId "${flow.flowId}".\n` +
+        `Keys: ${keys.join(", ")}\nAlso add ${this.opts.validCount} diverse valid journeys for seeding.\n` +
+        (this.opts.categories?.length ? `Only produce records in these categories: ${this.opts.categories.join(", ")}.\n` : "") +
+        "\nFlow contract:\n```json\n" + JSON.stringify(flow, null, 1) + "\n```\n\n" +
+        (cases.length
+          ? "Test cases:\n```json\n" + JSON.stringify(cases.map(({ id, title, type, dataRequirement, fieldsUnderTest }) => ({ id, title, type, dataRequirement, fieldsUnderTest })), null, 1) + "\n```"
+          : "No test cases were generated for this run: produce data from the flow contract alone."),
+    });
+    return result.records.map((r) => {
+      const map = new Map(r.values.map((v) => [v.field, v.value]));
+      return { ...r, formId: flow.flowId, values: keys.map((k) => ({ field: k, value: map.get(k) ?? null })) };
+    });
   }
 
   private async generateWithLlm(contract: FormContract, cases: TestCase[]): Promise<TestDataRecord[]> {
@@ -89,6 +131,104 @@ export class TestDataFactoryAgent {
 function completeValues(contract: FormContract, values: TestDataRecord["values"]): TestDataRecord["values"] {
   const map = new Map(values.map((v) => [v.field, v.value]));
   return contract.fields.map((f) => ({ field: f.field, value: map.has(f.field) ? map.get(f.field)! : null }));
+}
+
+/* ===================== multi-page flows (modules) ===================== */
+
+export const flowDataPrefix = (flowId: string) => "TD-FLOW-" + flowId.replace(/[^a-z0-9]+/gi, "-").toUpperCase();
+
+/** Column keys for a flow: step1.fullName, step1.city, ..., step3.cardNumber */
+export const flowFieldKeys = (flow: FlowContract) =>
+  flow.steps.flatMap((s) => s.contract.fields.map((f) => `step${s.step}.${f.field}`));
+
+/** Deterministic journey data for a flow (offline mode). */
+export function generateFlowData(flow: FlowContract, cases: TestCase[], validCount = 3): TestDataRecord[] {
+  const keys = flowFieldKeys(flow);
+  const records: Omit<TestDataRecord, "id">[] = [];
+  const casesWhere = (pred: (tc: TestCase) => boolean) => cases.filter(pred).map((tc) => tc.id);
+
+  const stepValues = (c: FormContract, requiredOnly = false): Record<string, string | null> => {
+    const ctx: Record<string, string | null> = {};
+    const ordered = [...c.fields].sort((a, b) => Number(a.semanticType === "password_confirmation") - Number(b.semanticType === "password_confirmation"));
+    for (const f of ordered) ctx[f.field] = requiredOnly && !f.required && !f.enumValues.length ? null : validValue(f, ctx) || null;
+    return ctx;
+  };
+  const journey = (requiredOnly = false) => {
+    const out: Record<string, string | null> = {};
+    // Keep the shopper's name consistent across steps (shipping name = name on card)
+    let person: string | null = null;
+    for (const s of flow.steps) {
+      const v = stepValues(s.contract, requiredOnly);
+      for (const f of s.contract.fields) {
+        if (f.semanticType === "full_name") {
+          if (person && (f.maxLength == null || person.length <= f.maxLength)) v[f.field] = person;
+          person ??= v[f.field] ?? null;
+        }
+        out[`step${s.step}.${f.field}`] = v[f.field] ?? null;
+      }
+    }
+    return out;
+  };
+  const toValues = (rec: Record<string, string | null>) => keys.map((k) => ({ field: k, value: rec[k] ?? null }));
+
+  // Valid journeys
+  const happy = casesWhere((tc) => tc.tags.includes("happy-path") && tc.tags.includes("e2e"));
+  const journeyCases = casesWhere((tc) => !tc.tags.some((t) => t.startsWith("step:")) && !tc.tags.includes("minimal") && !tc.tags.includes("happy-path") && tc.dataRequirement !== "None" && !tc.tags.includes("finding"));
+  for (let i = 0; i < Math.max(1, validCount); i++) {
+    records.push({
+      formId: flow.flowId, testCaseIds: i === 0 ? [...happy, ...journeyCases] : [], category: "valid",
+      description: i === 0 ? "Complete valid journey through every step" : "Additional valid journey for seeding",
+      values: toValues(journey()), expectedOutcome: "accept", expectedMessage: null,
+    });
+  }
+  if (flow.steps.some((s) => s.contract.fields.some((f) => !f.required))) {
+    records.push({
+      formId: flow.flowId, testCaseIds: casesWhere((tc) => tc.tags.includes("minimal")), category: "valid",
+      description: "Journey with required fields only", values: toValues(journey(true)), expectedOutcome: "accept", expectedMessage: null,
+    });
+  }
+
+  // Per-step variations: earlier steps valid, the step under test varied, later steps only if it passes
+  for (const step of flow.steps) {
+    const stepCases = cases
+      .filter((tc) => tc.tags.includes(`step:${step.step}`))
+      .map((tc) => ({ ...tc, formId: step.contract.formId, fieldsUnderTest: tc.fieldsUnderTest.map((f) => f.replace(/^step\d+\./, "")) }));
+    const variants = generateHeuristicData({ ...step.contract, findings: [] }, stepCases, 1);
+    for (const v of variants) {
+      const base = journey();
+      const rec: Record<string, string | null> = {};
+      for (const k of keys) {
+        const n = Number(/^step(\d+)\./.exec(k)![1]);
+        rec[k] = n < step.step ? base[k]! : n > step.step ? (v.expectedOutcome === "accept" ? base[k]! : null) : null;
+      }
+      for (const fv of v.values) rec[`step${step.step}.${fv.field}`] = fv.value;
+      records.push({
+        formId: flow.flowId, testCaseIds: v.testCaseIds, category: v.category,
+        description: `[Step ${step.step}: ${step.name}] ${v.description}`,
+        values: toValues(rec), expectedOutcome: v.expectedOutcome,
+        expectedMessage: v.expectedOutcome === "reject" ? `${v.expectedMessage ?? "Validation error"} (user stays on step ${step.step})` : v.expectedMessage,
+      });
+    }
+  }
+
+  // Link exploration findings to the records that reproduce them
+  for (const tc of cases.filter((t) => t.tags.includes("finding"))) {
+    const stepNo = /Step (\d+)/.exec(tc.title + " " + tc.expectedResult)?.[1];
+    const t = tc.title + " " + tc.expectedResult;
+    for (const r of records) {
+      const sameStep = stepNo && r.description.startsWith(`[Step ${stepNo}:`);
+      const hit =
+        (/limit mismatch/i.test(t) && sameStep && /at max \(/.test(r.description)) ||
+        (/length check missing/i.test(t) && sameStep && /at max\+1/.test(r.description)) ||
+        (/rejected data that passes/i.test(t) && sameStep && r.category === "boundary" && r.expectedOutcome === "accept") ||
+        (/format-invalid|format validation/i.test(t) && sameStep && r.category === "invalid") ||
+        (/empty submission/i.test(t) && sameStep && /All fields empty/.test(r.description));
+      if (hit && !r.testCaseIds.includes(tc.id)) r.testCaseIds.push(tc.id);
+    }
+  }
+
+  const prefix = flowDataPrefix(flow.flowId);
+  return records.map((r, i) => ({ id: `${prefix}-${String(i + 1).padStart(3, "0")}`, ...r }));
 }
 
 /* ======================== offline generator ======================== */
@@ -199,7 +339,8 @@ export function generateHeuristicData(c: FormContract, cases: TestCase[], validC
     const match = (r: Omit<TestDataRecord, "id">) =>
       (/empty submission/i.test(t) && r.description === "All fields empty") ||
       (/format-invalid|format validation/i.test(t) && r.category === "invalid" && r.description.includes(":")) ||
-      (/limit mismatch|maxlength/i.test(t) && r.category === "boundary" && /at max \(/.test(r.description));
+      (/limit mismatch/i.test(t) && r.category === "boundary" && /at max \(/.test(r.description)) ||
+      (/length check missing/i.test(t) && r.category === "boundary" && /at max\+1/.test(r.description));
     for (const r of records) if (match(r) && !r.testCaseIds.includes(tc.id)) r.testCaseIds.push(tc.id);
   }
 

@@ -104,7 +104,7 @@ export function validValue(c: FieldContract, ctx: Record<string, string | null> 
     case "coupon_code": return "";
     case "url": return faker.internet.url();
     case "boolean_consent": return "true";
-    case "free_text": return fitLength(faker.lorem.sentence(), c);
+    case "free_text": return fitLength(faker.lorem.sentence({ min: 3, max: 6 }), c); // typical, not limit-testing
     default: return fitLength(c.pattern ? sampleFromPattern(c.pattern) : faker.lorem.word(), c);
   }
 }

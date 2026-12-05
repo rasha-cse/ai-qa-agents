@@ -38,7 +38,8 @@ describe("pipeline against the demo app (offline mode)", () => {
   after(async () => server?.close());
 
   it("explores every page and form", () => {
-    assert.equal(result.knowledge.pages.length, 3);
+    assert.equal(result.knowledge.pages.length, 4);
+    // shipping-form is step 1 of the order flow, so it is not listed as a single form
     assert.deepEqual(result.knowledge.forms.map((f) => f.formId).sort(), ["checkout-form", "newsletter-form", "signup-form"]);
   });
 
@@ -46,7 +47,8 @@ describe("pipeline against the demo app (offline mode)", () => {
     const findings = (id: string) => result.knowledge.contracts.find((c) => c.formId === id)!.findings.join(" ");
     assert.match(findings("signup-form"), /limit mismatch/i);
     assert.match(findings("newsletter-form"), /accepted an empty submission/i);
-    assert.equal(findings("checkout-form"), "", "no false positives on checkout");
+    assert.match(findings("checkout-form"), /length check missing.*cardName/);
+    assert.doesNotMatch(findings("checkout-form"), /mismatch|accepted an empty/, "no false positives on checkout");
   });
 
   it("learns the API endpoint without a schema", () => {
@@ -80,5 +82,67 @@ describe("pipeline against the demo app (offline mode)", () => {
       const res = await fetch(`${server.url}/api/users`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
       assert.equal(res.status, 201, `${r.id}: ${await res.text()}`);
     }
+  });
+
+  /* ------------------------- multi-page flows ------------------------- */
+
+  const flow = () => result.knowledge.flowContracts.find((f) => f.flowId === "order")!;
+
+  it("auto-detects the order wizard as one 4-step module", () => {
+    assert.ok(flow(), "order flow detected");
+    assert.deepEqual(flow().steps.map((s) => s.contract.formId), ["shipping-form", "delivery-form", "payment-form", "review-form"]);
+    const obs = result.knowledge.flows.find((f) => f.flowId === "order")!;
+    assert.equal(obs.completed, true);
+    assert.match(obs.finalHeading, /thank you/i);
+  });
+
+  it("finds the flow's bugs: missing step guard, limit mismatch, missing length checks", () => {
+    const f = flow().findings.join("\n");
+    assert.match(f, /Step guard missing: step 4/);
+    assert.doesNotMatch(f, /Step guard missing: step [23]/, "steps 2 and 3 are guarded");
+    assert.match(f, /Step 2.*limit mismatch.*60 characters/);
+    assert.match(f, /Step 1.*length check missing.*address, city/);
+    assert.ok(flow().crossStepRules.some((r) => /step 1 .*shown again on step 4/i.test(r)), "carry-over to the review page");
+  });
+
+  it("writes module-level test cases", () => {
+    const cases = result.testCases.filter((t) => t.formId === "order");
+    assert.ok(cases.every((t) => t.id.startsWith("TC-FLOW-ORDER-")));
+    assert.ok(cases.some((t) => t.tags.includes("e2e") && t.tags.includes("happy-path")));
+    for (const n of [1, 2, 3, 4]) assert.ok(cases.some((t) => t.tags.includes(`step:${n}`)), `cases for step ${n}`);
+    assert.equal(cases.filter((t) => t.tags.includes("guard")).length, 3, "guard case for steps 2-4");
+  });
+
+  it("produces valid journeys the real server accepts end to end", async () => {
+    const journeys = result.testData.filter((d) => d.formId === "order" && d.category === "valid" && !d.description.startsWith("[Step"));
+    assert.ok(journeys.length >= 3);
+    for (const r of journeys) {
+      const values = Object.fromEntries(r.values.map((v) => [v.field, v.value]));
+      let cookie = "";
+      let last = 0;
+      for (const [i, step] of ["shipping", "delivery", "payment", "review"].entries()) {
+        const body = new URLSearchParams();
+        for (const [k, v] of Object.entries(values)) {
+          if (!k.startsWith(`step${i + 1}.`) || v == null) continue;
+          const field = k.split(".")[1]!;
+          body.set(field, field === "terms" ? (v === "true" ? "yes" : "") : v);
+        }
+        const res = await fetch(`${server.url}/order/${step}`, { method: "POST", body, redirect: "manual", headers: { cookie } });
+        cookie = res.headers.get("set-cookie")?.split(";")[0] ?? cookie;
+        last = res.status;
+        assert.ok(res.status < 400, `${r.id} rejected at step ${i + 1}`);
+      }
+      assert.equal(last, 200, `${r.id} reaches the confirmation`);
+    }
+  });
+
+  it("can generate data for just one module", async () => {
+    const only = await runPipeline({
+      url: server.url, maxPages: 0, probe: true, useLlm: false, validCount: 1, log: () => {},
+      knowledge: result.knowledge, agents: ["test-data"], flows: ["order"],
+    });
+    assert.equal(only.knowledge.contracts.length, 0, "single forms skipped");
+    assert.ok(only.testData.length > 0 && only.testData.every((d) => d.formId === "order"));
+    assert.ok(only.testData[0]!.values.some((v) => v.field === "step3.cardNumber"));
   });
 });

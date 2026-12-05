@@ -24,7 +24,13 @@ Options:
                            test-data             test data only, from the inferred data contract
                            test-cases            test cases only
                            explore               only explore and save knowledge.json
-  --forms <ids>          Only these forms, comma-separated (e.g. signup-form)
+  --flow "<Name>=<url>"  Explore a multi-page flow (module) starting at <url>; repeatable.
+                         e.g. --flow "Checkout=/order/shipping". The name is optional.
+  --flows <ids>          Only these flows, comma-separated (e.g. checkout)
+  --forms <ids>          Only these single forms, comma-separated (e.g. signup-form)
+                         (--flows alone skips single forms; --forms alone skips flows)
+  --max-steps <n>        Maximum steps per flow (default 8)
+  --no-auto-flows        Don't detect multi-page flows automatically while crawling
   --categories <list>    Only these data categories: valid,boundary,invalid,adversarial
   --no-probe             Only read forms; do not submit probe data
   --focus "<text>"       Extra instructions for the Test Case Generator
@@ -55,6 +61,10 @@ async function main() {
       knowledge: { type: "string" },
       only: { type: "string", default: "test-cases,test-data" },
       forms: { type: "string" },
+      flow: { type: "string", multiple: true },
+      flows: { type: "string" },
+      "max-steps": { type: "string", default: "8" },
+      "no-auto-flows": { type: "boolean", default: false },
       categories: { type: "string" },
       out: { type: "string" },
       headed: { type: "boolean", default: false },
@@ -99,16 +109,24 @@ async function main() {
     knowledge,
     agents,
     forms: list(values.forms),
+    flows: list(values.flows),
+    declaredFlows: (values.flow ?? []).map((spec) => {
+      const eq = spec.indexOf("=");
+      // "Name=url" or just "url" (an "=" inside a query string after "http" is not a name separator)
+      return eq > 0 && !spec.slice(0, eq).includes("/") ? { name: spec.slice(0, eq).trim(), startUrl: spec.slice(eq + 1).trim() } : { startUrl: spec.trim() };
+    }),
+    autoDetectFlows: !values["no-auto-flows"],
+    maxSteps: Number(values["max-steps"]),
     categories,
   });
 
   const outDir = resolve(values.out ?? join("output", new Date().toISOString().replace(/[:.]/g, "-")));
   const files = writeOutputs(outDir, result);
-  const summary = [`${result.knowledge.forms.length} form(s) explored`];
+  const summary = [`${result.knowledge.forms.length} form(s)`, `${result.knowledge.flowContracts.length} multi-page flow(s) explored`];
   if (result.ran.testCases) summary.push(`${result.testCases.length} test cases`);
   if (result.ran.testData) summary.push(`${result.testData.length} test data records`);
   console.log(`\n✔ ${summary.join(", ")}`);
-  const findings = result.knowledge.contracts.flatMap((c) => c.findings);
+  const findings = [...result.knowledge.contracts.flatMap((c) => c.findings), ...result.knowledge.flowContracts.flatMap((c) => c.findings)];
   if (findings.length) console.log(`⚠ ${findings.length} exploration finding(s), see REPORT.md`);
   console.log(`Output: ${outDir}`);
   for (const f of files) console.log(`  - ${f.slice(outDir.length + 1)}`);

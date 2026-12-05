@@ -675,7 +675,7 @@
       "Reproduce the behaviour seen during exploration (see expected result)",
       "Compare UI validation with the API response"
     ],
-    "expectedResult": "Client and server rules agree. Observed: Client/server limit mismatch: the server rejected (HTTP 422) values at the client maxlength. Response: {\"errors\":[\"Full name must be at most 40 characters.\"]}",
+    "expectedResult": "Client and server rules agree. Observed: Client/server limit mismatch: the server rejected (HTTP 422) values at the client maxlength. Message: Full name must be at most 40 characters.",
     "fieldsUnderTest": [],
     "dataRequirement": "Data reproducing the finding",
     "tags": [
@@ -1151,6 +1151,1432 @@
     "tags": [
       "a11y",
       "wcag"
+    ]
+  },
+  {
+    "id": "TC-CHECKOUT-020",
+    "formId": "checkout-form",
+    "preconditions": [
+      "Checkout page is reachable"
+    ],
+    "title": "Exploration finding: Server-side length check missing: the server accepted values longer than the browser's max",
+    "type": "integration",
+    "priority": "P1",
+    "steps": [
+      "Open http://localhost:4000/checkout",
+      "Reproduce the behaviour seen during exploration (see expected result)",
+      "Compare UI validation with the API response"
+    ],
+    "expectedResult": "Client and server rules agree. Observed: Server-side length check missing: the server accepted values longer than the browser's maxlength for: cardName. Anything that bypasses the browser (API calls, scripts) can store over-long data",
+    "fieldsUnderTest": [],
+    "dataRequirement": "Data reproducing the finding",
+    "tags": [
+      "finding",
+      "client-server-mismatch"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-001",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")"
+    ],
+    "title": "Order: complete the whole flow with valid data",
+    "type": "functional",
+    "priority": "P1",
+    "steps": [
+      "Open http://localhost:4000/order/shipping",
+      "Step 1 – Shipping address: fill every field with valid data, then continue",
+      "Step 2 – Delivery options: fill every field with valid data, then continue",
+      "Step 3 – Payment: fill every field with valid data, then continue",
+      "Step 4 – Review your order: fill every field with valid data, then continue"
+    ],
+    "expectedResult": "Each step moves to the next and the flow ends on: Thank you for your order! (/order/review)",
+    "fieldsUnderTest": [
+      "step1.fullName",
+      "step1.address",
+      "step1.city",
+      "step1.zip",
+      "step1.country",
+      "step2.deliveryMethod",
+      "step2.deliveryDate",
+      "step2.giftMessage",
+      "step3.cardName",
+      "step3.cardNumber",
+      "step3.expiry",
+      "step3.cvv",
+      "step4.terms"
+    ],
+    "dataRequirement": "One valid journey covering every step",
+    "tags": [
+      "e2e",
+      "happy-path",
+      "smoke"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-002",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")"
+    ],
+    "title": "Order: complete the flow with required fields only",
+    "type": "functional",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/order/shipping",
+      "Step 1 – Shipping address: fill only the required fields, then continue",
+      "Step 2 – Delivery options: fill only the required fields, then continue",
+      "Step 3 – Payment: fill only the required fields, then continue",
+      "Step 4 – Review your order: fill only the required fields, then continue"
+    ],
+    "expectedResult": "The flow completes without optional data and ends on: Thank you for your order! (/order/review)",
+    "fieldsUnderTest": [
+      "step1.fullName",
+      "step1.address",
+      "step1.city",
+      "step1.zip",
+      "step1.country",
+      "step2.deliveryMethod",
+      "step2.deliveryDate",
+      "step3.cardName",
+      "step3.cardNumber",
+      "step3.expiry",
+      "step3.cvv",
+      "step4.terms"
+    ],
+    "dataRequirement": "One journey with only required fields",
+    "tags": [
+      "e2e",
+      "minimal"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-003",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")"
+    ],
+    "title": "[Step 1: Shipping address] Submit with all valid data",
+    "type": "functional",
+    "priority": "P1",
+    "steps": [
+      "Open http://localhost:4000/order/shipping",
+      "Fill every field with valid data",
+      "Click the submit button"
+    ],
+    "expectedResult": "Submission succeeds and a success confirmation is shown",
+    "fieldsUnderTest": [
+      "step1.fullName",
+      "step1.address",
+      "step1.city",
+      "step1.zip",
+      "step1.country"
+    ],
+    "dataRequirement": "One fully valid record",
+    "tags": [
+      "smoke",
+      "happy-path",
+      "step:1"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-004",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")"
+    ],
+    "title": "[Step 1: Shipping address] Submit with all fields empty",
+    "type": "negative",
+    "priority": "P1",
+    "steps": [
+      "Open http://localhost:4000/order/shipping",
+      "Leave all fields empty",
+      "Click the submit button"
+    ],
+    "expectedResult": "Submission is blocked and required messages are shown for: Full name, Street address, City, ZIP code, Country; the user stays on step 1",
+    "fieldsUnderTest": [
+      "step1.fullName",
+      "step1.address",
+      "step1.city",
+      "step1.zip",
+      "step1.country"
+    ],
+    "dataRequirement": "A record with every field empty",
+    "tags": [
+      "validation",
+      "step:1"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-005",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")"
+    ],
+    "title": "[Step 1: Shipping address] Full name: required field left empty",
+    "type": "negative",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/order/shipping",
+      "Fill all fields with valid data except leave \"Full name\" empty",
+      "Click the submit button"
+    ],
+    "expectedResult": "A required-field error is shown for \"Full name\" and nothing is saved; the user stays on step 1",
+    "fieldsUnderTest": [
+      "step1.fullName"
+    ],
+    "dataRequirement": "Valid record with fullName empty",
+    "tags": [
+      "validation",
+      "required",
+      "step:1"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-006",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")"
+    ],
+    "title": "[Step 1: Shipping address] Street address: required field left empty",
+    "type": "negative",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/order/shipping",
+      "Fill all fields with valid data except leave \"Street address\" empty",
+      "Click the submit button"
+    ],
+    "expectedResult": "A required-field error is shown for \"Street address\" and nothing is saved; the user stays on step 1",
+    "fieldsUnderTest": [
+      "step1.address"
+    ],
+    "dataRequirement": "Valid record with address empty",
+    "tags": [
+      "validation",
+      "required",
+      "step:1"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-007",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")"
+    ],
+    "title": "[Step 1: Shipping address] City: required field left empty",
+    "type": "negative",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/order/shipping",
+      "Fill all fields with valid data except leave \"City\" empty",
+      "Click the submit button"
+    ],
+    "expectedResult": "A required-field error is shown for \"City\" and nothing is saved; the user stays on step 1",
+    "fieldsUnderTest": [
+      "step1.city"
+    ],
+    "dataRequirement": "Valid record with city empty",
+    "tags": [
+      "validation",
+      "required",
+      "step:1"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-008",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")"
+    ],
+    "title": "[Step 1: Shipping address] ZIP code: required field left empty",
+    "type": "negative",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/order/shipping",
+      "Fill all fields with valid data except leave \"ZIP code\" empty",
+      "Click the submit button"
+    ],
+    "expectedResult": "A required-field error is shown for \"ZIP code\" and nothing is saved; the user stays on step 1",
+    "fieldsUnderTest": [
+      "step1.zip"
+    ],
+    "dataRequirement": "Valid record with zip empty",
+    "tags": [
+      "validation",
+      "required",
+      "step:1"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-009",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")"
+    ],
+    "title": "[Step 1: Shipping address] Country: required field left empty",
+    "type": "negative",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/order/shipping",
+      "Fill all fields with valid data except leave \"Country\" empty",
+      "Click the submit button"
+    ],
+    "expectedResult": "A required-field error is shown for \"Country\" and nothing is saved; the user stays on step 1",
+    "fieldsUnderTest": [
+      "step1.country"
+    ],
+    "dataRequirement": "Valid record with country empty",
+    "tags": [
+      "validation",
+      "required",
+      "step:1"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-010",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")"
+    ],
+    "title": "[Step 1: Shipping address] Full name: length boundaries around maximum 40",
+    "type": "boundary",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/order/shipping",
+      "Enter exactly 40 characters in \"Full name\" and submit",
+      "Try to enter 41 characters"
+    ],
+    "expectedResult": "40 characters is accepted end-to-end (UI and API); input beyond 40 is prevented or rejected",
+    "fieldsUnderTest": [
+      "step1.fullName"
+    ],
+    "dataRequirement": "fullName at max and max+1 length",
+    "tags": [
+      "boundary",
+      "step:1"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-011",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")"
+    ],
+    "title": "[Step 1: Shipping address] Street address: length boundaries around maximum 80",
+    "type": "boundary",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/order/shipping",
+      "Enter exactly 80 characters in \"Street address\" and submit",
+      "Try to enter 81 characters"
+    ],
+    "expectedResult": "80 characters is accepted end-to-end (UI and API); input beyond 80 is prevented or rejected",
+    "fieldsUnderTest": [
+      "step1.address"
+    ],
+    "dataRequirement": "address at max and max+1 length",
+    "tags": [
+      "boundary",
+      "step:1"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-012",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")"
+    ],
+    "title": "[Step 1: Shipping address] City: length boundaries around maximum 40",
+    "type": "boundary",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/order/shipping",
+      "Enter exactly 40 characters in \"City\" and submit",
+      "Try to enter 41 characters"
+    ],
+    "expectedResult": "40 characters is accepted end-to-end (UI and API); input beyond 40 is prevented or rejected",
+    "fieldsUnderTest": [
+      "step1.city"
+    ],
+    "dataRequirement": "city at max and max+1 length",
+    "tags": [
+      "boundary",
+      "step:1"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-013",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")"
+    ],
+    "title": "[Step 1: Shipping address] ZIP code: invalid format is rejected",
+    "type": "negative",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/order/shipping",
+      "Enter an invalid postal code in \"ZIP code\"",
+      "Fill other fields validly",
+      "Click the submit button"
+    ],
+    "expectedResult": "A clear format error is shown for \"ZIP code\" (Must match /[0-9]{5}/; ZIP code must be 5 digits; ZIP code</label><input id=); the user stays on step 1",
+    "fieldsUnderTest": [
+      "step1.zip"
+    ],
+    "dataRequirement": "Invalid postal_code value for zip",
+    "tags": [
+      "validation",
+      "format",
+      "step:1"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-014",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")"
+    ],
+    "title": "[Step 1: Shipping address] Each allowed option can be submitted",
+    "type": "functional",
+    "priority": "P3",
+    "steps": [
+      "Open http://localhost:4000/order/shipping",
+      "Submit once for each option of \"Country\": US, CA, UK, BD, IN"
+    ],
+    "expectedResult": "Every option is accepted and stored correctly",
+    "fieldsUnderTest": [
+      "step1.country"
+    ],
+    "dataRequirement": "One valid record per country option",
+    "tags": [
+      "options",
+      "step:1"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-015",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")"
+    ],
+    "title": "[Step 1: Shipping address] Script and SQL injection payloads are handled safely",
+    "type": "security",
+    "priority": "P1",
+    "steps": [
+      "Open http://localhost:4000/order/shipping",
+      "Enter XSS and SQL injection payloads into: Full name, Street address, City",
+      "Click the submit button",
+      "Inspect the page and any page that displays the saved data"
+    ],
+    "expectedResult": "Payloads are rejected or stored and displayed escaped; no script runs and no database error is exposed",
+    "fieldsUnderTest": [
+      "step1.fullName",
+      "step1.address",
+      "step1.city"
+    ],
+    "dataRequirement": "Adversarial payloads for text fields",
+    "tags": [
+      "security",
+      "owasp",
+      "step:1"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-016",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")"
+    ],
+    "title": "[Step 1: Shipping address] Unicode and emoji input",
+    "type": "functional",
+    "priority": "P3",
+    "steps": [
+      "Open http://localhost:4000/order/shipping",
+      "Enter names/text with accents, CJK, RTL script and emoji",
+      "Click the submit button"
+    ],
+    "expectedResult": "Input is accepted (or rejected with a clear message) and stored without corruption",
+    "fieldsUnderTest": [
+      "step1.fullName",
+      "step1.address",
+      "step1.city"
+    ],
+    "dataRequirement": "Unicode values for text fields",
+    "tags": [
+      "i18n",
+      "step:1"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-017",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")",
+      "Steps 1–1 completed with valid data"
+    ],
+    "title": "[Step 2: Delivery options] Submit with all valid data",
+    "type": "functional",
+    "priority": "P1",
+    "steps": [
+      "Open http://localhost:4000/order/shipping and complete steps 1–1 with valid data",
+      "Fill every field with valid data",
+      "Click the submit button"
+    ],
+    "expectedResult": "Submission succeeds and a success confirmation is shown",
+    "fieldsUnderTest": [
+      "step2.deliveryMethod",
+      "step2.deliveryDate",
+      "step2.giftMessage"
+    ],
+    "dataRequirement": "One fully valid record",
+    "tags": [
+      "smoke",
+      "happy-path",
+      "step:2"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-018",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")",
+      "Steps 1–1 completed with valid data"
+    ],
+    "title": "[Step 2: Delivery options] Submit with all fields empty",
+    "type": "negative",
+    "priority": "P1",
+    "steps": [
+      "Open http://localhost:4000/order/shipping and complete steps 1–1 with valid data",
+      "Leave all fields empty",
+      "Click the submit button"
+    ],
+    "expectedResult": "Submission is blocked and required messages are shown for: Delivery method, Delivery date; the user stays on step 2",
+    "fieldsUnderTest": [
+      "step2.deliveryMethod",
+      "step2.deliveryDate"
+    ],
+    "dataRequirement": "A record with every field empty",
+    "tags": [
+      "validation",
+      "step:2"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-019",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")",
+      "Steps 1–1 completed with valid data"
+    ],
+    "title": "[Step 2: Delivery options] Delivery method: required field left empty",
+    "type": "negative",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/order/shipping and complete steps 1–1 with valid data",
+      "Fill all fields with valid data except leave \"Delivery method\" empty",
+      "Click the submit button"
+    ],
+    "expectedResult": "A required-field error is shown for \"Delivery method\" and nothing is saved; the user stays on step 2",
+    "fieldsUnderTest": [
+      "step2.deliveryMethod"
+    ],
+    "dataRequirement": "Valid record with deliveryMethod empty",
+    "tags": [
+      "validation",
+      "required",
+      "step:2"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-020",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")",
+      "Steps 1–1 completed with valid data"
+    ],
+    "title": "[Step 2: Delivery options] Delivery date: required field left empty",
+    "type": "negative",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/order/shipping and complete steps 1–1 with valid data",
+      "Fill all fields with valid data except leave \"Delivery date\" empty",
+      "Click the submit button"
+    ],
+    "expectedResult": "A required-field error is shown for \"Delivery date\" and nothing is saved; the user stays on step 2",
+    "fieldsUnderTest": [
+      "step2.deliveryDate"
+    ],
+    "dataRequirement": "Valid record with deliveryDate empty",
+    "tags": [
+      "validation",
+      "required",
+      "step:2"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-021",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")",
+      "Steps 1–1 completed with valid data"
+    ],
+    "title": "[Step 2: Delivery options] Each allowed option can be submitted",
+    "type": "functional",
+    "priority": "P3",
+    "steps": [
+      "Open http://localhost:4000/order/shipping and complete steps 1–1 with valid data",
+      "Submit once for each option of \"Delivery method\": standard, express, pickup"
+    ],
+    "expectedResult": "Every option is accepted and stored correctly",
+    "fieldsUnderTest": [
+      "step2.deliveryMethod"
+    ],
+    "dataRequirement": "One valid record per deliveryMethod option",
+    "tags": [
+      "options",
+      "step:2"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-022",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")",
+      "Steps 1–1 completed with valid data"
+    ],
+    "title": "[Step 2: Delivery options] Gift message (optional): length boundaries around maximum 100",
+    "type": "boundary",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/order/shipping and complete steps 1–1 with valid data",
+      "Enter exactly 100 characters in \"Gift message (optional)\" and submit",
+      "Try to enter 101 characters"
+    ],
+    "expectedResult": "100 characters is accepted end-to-end (UI and API); input beyond 100 is prevented or rejected",
+    "fieldsUnderTest": [
+      "step2.giftMessage"
+    ],
+    "dataRequirement": "giftMessage at max and max+1 length",
+    "tags": [
+      "boundary",
+      "step:2"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-023",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")",
+      "Steps 1–1 completed with valid data"
+    ],
+    "title": "[Step 2: Delivery options] Script and SQL injection payloads are handled safely",
+    "type": "security",
+    "priority": "P1",
+    "steps": [
+      "Open http://localhost:4000/order/shipping and complete steps 1–1 with valid data",
+      "Enter XSS and SQL injection payloads into: Gift message (optional)",
+      "Click the submit button",
+      "Inspect the page and any page that displays the saved data"
+    ],
+    "expectedResult": "Payloads are rejected or stored and displayed escaped; no script runs and no database error is exposed",
+    "fieldsUnderTest": [
+      "step2.giftMessage"
+    ],
+    "dataRequirement": "Adversarial payloads for text fields",
+    "tags": [
+      "security",
+      "owasp",
+      "step:2"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-024",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")",
+      "Steps 1–1 completed with valid data"
+    ],
+    "title": "[Step 2: Delivery options] Unicode and emoji input",
+    "type": "functional",
+    "priority": "P3",
+    "steps": [
+      "Open http://localhost:4000/order/shipping and complete steps 1–1 with valid data",
+      "Enter names/text with accents, CJK, RTL script and emoji",
+      "Click the submit button"
+    ],
+    "expectedResult": "Input is accepted (or rejected with a clear message) and stored without corruption",
+    "fieldsUnderTest": [
+      "step2.giftMessage"
+    ],
+    "dataRequirement": "Unicode values for text fields",
+    "tags": [
+      "i18n",
+      "step:2"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-025",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")",
+      "Steps 1–2 completed with valid data"
+    ],
+    "title": "[Step 3: Payment] Submit with all valid data",
+    "type": "functional",
+    "priority": "P1",
+    "steps": [
+      "Open http://localhost:4000/order/shipping and complete steps 1–2 with valid data",
+      "Fill every field with valid data",
+      "Click the submit button"
+    ],
+    "expectedResult": "Submission succeeds and a success confirmation is shown",
+    "fieldsUnderTest": [
+      "step3.cardName",
+      "step3.cardNumber",
+      "step3.expiry",
+      "step3.cvv"
+    ],
+    "dataRequirement": "One fully valid record",
+    "tags": [
+      "smoke",
+      "happy-path",
+      "step:3"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-026",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")",
+      "Steps 1–2 completed with valid data"
+    ],
+    "title": "[Step 3: Payment] Submit with all fields empty",
+    "type": "negative",
+    "priority": "P1",
+    "steps": [
+      "Open http://localhost:4000/order/shipping and complete steps 1–2 with valid data",
+      "Leave all fields empty",
+      "Click the submit button"
+    ],
+    "expectedResult": "Submission is blocked and required messages are shown for: Name on card, Card number, Expiry (MM/YY), CVV; the user stays on step 3",
+    "fieldsUnderTest": [
+      "step3.cardName",
+      "step3.cardNumber",
+      "step3.expiry",
+      "step3.cvv"
+    ],
+    "dataRequirement": "A record with every field empty",
+    "tags": [
+      "validation",
+      "step:3"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-027",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")",
+      "Steps 1–2 completed with valid data"
+    ],
+    "title": "[Step 3: Payment] Name on card: required field left empty",
+    "type": "negative",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/order/shipping and complete steps 1–2 with valid data",
+      "Fill all fields with valid data except leave \"Name on card\" empty",
+      "Click the submit button"
+    ],
+    "expectedResult": "A required-field error is shown for \"Name on card\" and nothing is saved; the user stays on step 3",
+    "fieldsUnderTest": [
+      "step3.cardName"
+    ],
+    "dataRequirement": "Valid record with cardName empty",
+    "tags": [
+      "validation",
+      "required",
+      "step:3"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-028",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")",
+      "Steps 1–2 completed with valid data"
+    ],
+    "title": "[Step 3: Payment] Card number: required field left empty",
+    "type": "negative",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/order/shipping and complete steps 1–2 with valid data",
+      "Fill all fields with valid data except leave \"Card number\" empty",
+      "Click the submit button"
+    ],
+    "expectedResult": "A required-field error is shown for \"Card number\" and nothing is saved; the user stays on step 3",
+    "fieldsUnderTest": [
+      "step3.cardNumber"
+    ],
+    "dataRequirement": "Valid record with cardNumber empty",
+    "tags": [
+      "validation",
+      "required",
+      "step:3"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-029",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")",
+      "Steps 1–2 completed with valid data"
+    ],
+    "title": "[Step 3: Payment] Expiry (MM/YY): required field left empty",
+    "type": "negative",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/order/shipping and complete steps 1–2 with valid data",
+      "Fill all fields with valid data except leave \"Expiry (MM/YY)\" empty",
+      "Click the submit button"
+    ],
+    "expectedResult": "A required-field error is shown for \"Expiry (MM/YY)\" and nothing is saved; the user stays on step 3",
+    "fieldsUnderTest": [
+      "step3.expiry"
+    ],
+    "dataRequirement": "Valid record with expiry empty",
+    "tags": [
+      "validation",
+      "required",
+      "step:3"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-030",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")",
+      "Steps 1–2 completed with valid data"
+    ],
+    "title": "[Step 3: Payment] CVV: required field left empty",
+    "type": "negative",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/order/shipping and complete steps 1–2 with valid data",
+      "Fill all fields with valid data except leave \"CVV\" empty",
+      "Click the submit button"
+    ],
+    "expectedResult": "A required-field error is shown for \"CVV\" and nothing is saved; the user stays on step 3",
+    "fieldsUnderTest": [
+      "step3.cvv"
+    ],
+    "dataRequirement": "Valid record with cvv empty",
+    "tags": [
+      "validation",
+      "required",
+      "step:3"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-031",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")",
+      "Steps 1–2 completed with valid data"
+    ],
+    "title": "[Step 3: Payment] Name on card: length boundaries around maximum 40",
+    "type": "boundary",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/order/shipping and complete steps 1–2 with valid data",
+      "Enter exactly 40 characters in \"Name on card\" and submit",
+      "Try to enter 41 characters"
+    ],
+    "expectedResult": "40 characters is accepted end-to-end (UI and API); input beyond 40 is prevented or rejected",
+    "fieldsUnderTest": [
+      "step3.cardName"
+    ],
+    "dataRequirement": "cardName at max and max+1 length",
+    "tags": [
+      "boundary",
+      "step:3"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-032",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")",
+      "Steps 1–2 completed with valid data"
+    ],
+    "title": "[Step 3: Payment] Card number: invalid format is rejected",
+    "type": "negative",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/order/shipping and complete steps 1–2 with valid data",
+      "Enter an invalid card number in \"Card number\"",
+      "Fill other fields validly",
+      "Click the submit button"
+    ],
+    "expectedResult": "A clear format error is shown for \"Card number\" (Must match /[0-9]{16}/; Card number is invalid); the user stays on step 3",
+    "fieldsUnderTest": [
+      "step3.cardNumber"
+    ],
+    "dataRequirement": "Invalid card_number value for cardNumber",
+    "tags": [
+      "validation",
+      "format",
+      "step:3"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-033",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")",
+      "Steps 1–2 completed with valid data"
+    ],
+    "title": "[Step 3: Payment] Expiry (MM/YY): invalid format is rejected",
+    "type": "negative",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/order/shipping and complete steps 1–2 with valid data",
+      "Enter an invalid card expiry in \"Expiry (MM/YY)\"",
+      "Fill other fields validly",
+      "Click the submit button"
+    ],
+    "expectedResult": "A clear format error is shown for \"Expiry (MM/YY)\" (Must match /(0[1-9]|1[0-2])/[0-9]{2}/; Expiry (MM/YY)</label><input id=); the user stays on step 3",
+    "fieldsUnderTest": [
+      "step3.expiry"
+    ],
+    "dataRequirement": "Invalid card_expiry value for expiry",
+    "tags": [
+      "validation",
+      "format",
+      "step:3"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-034",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")",
+      "Steps 1–2 completed with valid data"
+    ],
+    "title": "[Step 3: Payment] CVV: length boundaries around maximum 4",
+    "type": "boundary",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/order/shipping and complete steps 1–2 with valid data",
+      "Enter exactly 4 characters in \"CVV\" and submit",
+      "Try to enter 5 characters"
+    ],
+    "expectedResult": "4 characters is accepted end-to-end (UI and API); input beyond 4 is prevented or rejected",
+    "fieldsUnderTest": [
+      "step3.cvv"
+    ],
+    "dataRequirement": "cvv at max and max+1 length",
+    "tags": [
+      "boundary",
+      "step:3"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-035",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")",
+      "Steps 1–2 completed with valid data"
+    ],
+    "title": "[Step 3: Payment] CVV: invalid format is rejected",
+    "type": "negative",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/order/shipping and complete steps 1–2 with valid data",
+      "Enter an invalid card cvv in \"CVV\"",
+      "Fill other fields validly",
+      "Click the submit button"
+    ],
+    "expectedResult": "A clear format error is shown for \"CVV\" (At most 4 characters; Must match /[0-9]{3,4}/; CVV must be 3 or 4 digits); the user stays on step 3",
+    "fieldsUnderTest": [
+      "step3.cvv"
+    ],
+    "dataRequirement": "Invalid card_cvv value for cvv",
+    "tags": [
+      "validation",
+      "format",
+      "step:3"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-036",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")",
+      "Steps 1–2 completed with valid data"
+    ],
+    "title": "[Step 3: Payment] Script and SQL injection payloads are handled safely",
+    "type": "security",
+    "priority": "P1",
+    "steps": [
+      "Open http://localhost:4000/order/shipping and complete steps 1–2 with valid data",
+      "Enter XSS and SQL injection payloads into: Name on card",
+      "Click the submit button",
+      "Inspect the page and any page that displays the saved data"
+    ],
+    "expectedResult": "Payloads are rejected or stored and displayed escaped; no script runs and no database error is exposed",
+    "fieldsUnderTest": [
+      "step3.cardName"
+    ],
+    "dataRequirement": "Adversarial payloads for text fields",
+    "tags": [
+      "security",
+      "owasp",
+      "step:3"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-037",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")",
+      "Steps 1–2 completed with valid data"
+    ],
+    "title": "[Step 3: Payment] Unicode and emoji input",
+    "type": "functional",
+    "priority": "P3",
+    "steps": [
+      "Open http://localhost:4000/order/shipping and complete steps 1–2 with valid data",
+      "Enter names/text with accents, CJK, RTL script and emoji",
+      "Click the submit button"
+    ],
+    "expectedResult": "Input is accepted (or rejected with a clear message) and stored without corruption",
+    "fieldsUnderTest": [
+      "step3.cardName"
+    ],
+    "dataRequirement": "Unicode values for text fields",
+    "tags": [
+      "i18n",
+      "step:3"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-038",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")",
+      "Steps 1–3 completed with valid data"
+    ],
+    "title": "[Step 4: Review your order] Submit with all valid data",
+    "type": "functional",
+    "priority": "P1",
+    "steps": [
+      "Open http://localhost:4000/order/shipping and complete steps 1–3 with valid data",
+      "Fill every field with valid data",
+      "Click the submit button"
+    ],
+    "expectedResult": "Submission succeeds and a success confirmation is shown",
+    "fieldsUnderTest": [
+      "step4.terms"
+    ],
+    "dataRequirement": "One fully valid record",
+    "tags": [
+      "smoke",
+      "happy-path",
+      "step:4"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-039",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")",
+      "Steps 1–3 completed with valid data"
+    ],
+    "title": "[Step 4: Review your order] Submit with all fields empty",
+    "type": "negative",
+    "priority": "P1",
+    "steps": [
+      "Open http://localhost:4000/order/shipping and complete steps 1–3 with valid data",
+      "Leave all fields empty",
+      "Click the submit button"
+    ],
+    "expectedResult": "Submission is blocked and required messages are shown for: I agree to the terms of sale; the user stays on step 4",
+    "fieldsUnderTest": [
+      "step4.terms"
+    ],
+    "dataRequirement": "A record with every field empty",
+    "tags": [
+      "validation",
+      "step:4"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-040",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")",
+      "Steps 1–3 completed with valid data"
+    ],
+    "title": "[Step 4: Review your order] I agree to the terms of sale: required field left empty",
+    "type": "negative",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/order/shipping and complete steps 1–3 with valid data",
+      "Fill all fields with valid data except leave \"I agree to the terms of sale\" empty",
+      "Click the submit button"
+    ],
+    "expectedResult": "A required-field error is shown for \"I agree to the terms of sale\" and nothing is saved; the user stays on step 4",
+    "fieldsUnderTest": [
+      "step4.terms"
+    ],
+    "dataRequirement": "Valid record with terms empty",
+    "tags": [
+      "validation",
+      "required",
+      "step:4"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-041",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")"
+    ],
+    "title": "Step guard: step 2 (Delivery options) cannot be opened before earlier steps",
+    "type": "security",
+    "priority": "P1",
+    "steps": [
+      "In a new session, open http://localhost:4000/order/delivery directly"
+    ],
+    "expectedResult": "The user is redirected to the first incomplete step; no data from other users or sessions is shown",
+    "fieldsUnderTest": [],
+    "dataRequirement": "None",
+    "tags": [
+      "navigation",
+      "guard"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-042",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")"
+    ],
+    "title": "Step guard: step 3 (Payment) cannot be opened before earlier steps",
+    "type": "security",
+    "priority": "P1",
+    "steps": [
+      "In a new session, open http://localhost:4000/order/payment directly"
+    ],
+    "expectedResult": "The user is redirected to the first incomplete step; no data from other users or sessions is shown",
+    "fieldsUnderTest": [],
+    "dataRequirement": "None",
+    "tags": [
+      "navigation",
+      "guard"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-043",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")"
+    ],
+    "title": "Step guard: step 4 (Review your order) cannot be opened before earlier steps",
+    "type": "security",
+    "priority": "P1",
+    "steps": [
+      "In a new session, open http://localhost:4000/order/review directly"
+    ],
+    "expectedResult": "The user is redirected to the first incomplete step; no data from other users or sessions is shown",
+    "fieldsUnderTest": [],
+    "dataRequirement": "None",
+    "tags": [
+      "navigation",
+      "guard"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-044",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")"
+    ],
+    "title": "Order: Back from step 2 to step 1 keeps the entered data",
+    "type": "usability",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/order/shipping",
+      "Complete step 1 with valid data",
+      "On step 2, use the browser Back button (and the app's Back link if present)"
+    ],
+    "expectedResult": "Step 1 shows the data entered before; continuing again does not create duplicates",
+    "fieldsUnderTest": [
+      "step1.fullName",
+      "step1.address",
+      "step1.city",
+      "step1.zip",
+      "step1.country"
+    ],
+    "dataRequirement": "One valid journey",
+    "tags": [
+      "navigation",
+      "state"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-045",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")"
+    ],
+    "title": "Order: refreshing a step keeps progress",
+    "type": "usability",
+    "priority": "P3",
+    "steps": [
+      "Open http://localhost:4000/order/shipping",
+      "Complete step 1 with valid data",
+      "Refresh the page on step 2"
+    ],
+    "expectedResult": "The user stays on step 2 and earlier data is kept",
+    "fieldsUnderTest": [],
+    "dataRequirement": "One valid journey",
+    "tags": [
+      "navigation",
+      "state"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-046",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")"
+    ],
+    "title": "Data carry-over: Values from step 1 (fullName, address, city, zip) are shown again on step 4",
+    "type": "integration",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/order/shipping",
+      "Step 1 – Shipping address: fill every field with valid data, then continue",
+      "Step 2 – Delivery options: fill every field with valid data, then continue",
+      "Step 3 – Payment: fill every field with valid data, then continue",
+      "Compare the summary with the data entered"
+    ],
+    "expectedResult": "Values from step 1 (fullName, address, city, zip) are shown again on step 4, exactly as entered (escaped, not truncated)",
+    "fieldsUnderTest": [],
+    "dataRequirement": "One valid journey",
+    "tags": [
+      "carry-over",
+      "e2e"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-047",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")"
+    ],
+    "title": "Data carry-over: Values from step 2 (deliveryMethod, deliveryDate) are shown again on step 4",
+    "type": "integration",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/order/shipping",
+      "Step 1 – Shipping address: fill every field with valid data, then continue",
+      "Step 2 – Delivery options: fill every field with valid data, then continue",
+      "Step 3 – Payment: fill every field with valid data, then continue",
+      "Compare the summary with the data entered"
+    ],
+    "expectedResult": "Values from step 2 (deliveryMethod, deliveryDate) are shown again on step 4, exactly as entered (escaped, not truncated)",
+    "fieldsUnderTest": [],
+    "dataRequirement": "One valid journey",
+    "tags": [
+      "carry-over",
+      "e2e"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-048",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")"
+    ],
+    "title": "Data carry-over: Values from step 1 (fullName) are shown again on final page",
+    "type": "integration",
+    "priority": "P2",
+    "steps": [
+      "Open http://localhost:4000/order/shipping",
+      "Step 1 – Shipping address: fill every field with valid data, then continue",
+      "Step 2 – Delivery options: fill every field with valid data, then continue",
+      "Step 3 – Payment: fill every field with valid data, then continue",
+      "Compare the summary with the data entered"
+    ],
+    "expectedResult": "Values from step 1 (fullName) are shown again on final page, exactly as entered (escaped, not truncated)",
+    "fieldsUnderTest": [],
+    "dataRequirement": "One valid journey",
+    "tags": [
+      "carry-over",
+      "e2e"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-049",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")"
+    ],
+    "title": "Order: editing an earlier step updates the later summary",
+    "type": "functional",
+    "priority": "P2",
+    "steps": [
+      "Complete steps 1–3 with valid data",
+      "Go back to step 1 and change a value",
+      "Continue to the last step"
+    ],
+    "expectedResult": "The summary shows the new value and nothing from the old one",
+    "fieldsUnderTest": [],
+    "dataRequirement": "Two valid journeys (original and edited values)",
+    "tags": [
+      "state",
+      "e2e"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-050",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")"
+    ],
+    "title": "Order: submitting the last step twice is handled once",
+    "type": "integration",
+    "priority": "P2",
+    "steps": [
+      "Complete steps 1–3 with valid data",
+      "On step 4 (Review your order), double-click the submit button or resubmit after Back"
+    ],
+    "expectedResult": "Only one result is created (e.g. one order); the second submit is blocked or shows the same confirmation",
+    "fieldsUnderTest": [],
+    "dataRequirement": "One valid journey",
+    "tags": [
+      "idempotency",
+      "e2e"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-051",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")"
+    ],
+    "title": "Order: abandoning and restarting the flow",
+    "type": "usability",
+    "priority": "P3",
+    "steps": [
+      "Complete step 1 of Order",
+      "Leave the flow (navigate away) and come back to the start URL"
+    ],
+    "expectedResult": "The flow resumes or restarts predictably, without broken or half-saved state",
+    "fieldsUnderTest": [],
+    "dataRequirement": "One valid journey",
+    "tags": [
+      "state"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-052",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")"
+    ],
+    "title": "Order: progress indicator and errors are accessible",
+    "type": "accessibility",
+    "priority": "P3",
+    "steps": [
+      "Go through every step with the keyboard only",
+      "Trigger a validation error on each step",
+      "Check with a screen reader"
+    ],
+    "expectedResult": "The current step is announced (e.g. aria-current), focus moves to the new step's heading or first error, and errors are linked to their fields",
+    "fieldsUnderTest": [],
+    "dataRequirement": "None",
+    "tags": [
+      "a11y",
+      "wcag"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-053",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")"
+    ],
+    "title": "Exploration finding: Step 1 (Shipping address): Server-side length check missing: the server accepted values lo",
+    "type": "integration",
+    "priority": "P1",
+    "steps": [
+      "Reproduce the behaviour seen during exploration (see expected result)"
+    ],
+    "expectedResult": "The flow behaves correctly. Observed: Step 1 (Shipping address): Server-side length check missing: the server accepted values longer than the browser's maxlength for: address, city. Anything that bypasses the browser (API calls, scripts) can store over-long data",
+    "fieldsUnderTest": [],
+    "dataRequirement": "Data reproducing the finding",
+    "tags": [
+      "finding"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-054",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")"
+    ],
+    "title": "Exploration finding: Step 2 (Delivery options): Client/server limit mismatch: the server rejected (HTTP 422) va",
+    "type": "integration",
+    "priority": "P1",
+    "steps": [
+      "Reproduce the behaviour seen during exploration (see expected result)"
+    ],
+    "expectedResult": "The flow behaves correctly. Observed: Step 2 (Delivery options): Client/server limit mismatch: the server rejected (HTTP 422) values at the client maxlength. Message: Gift message must be at most 60 characters.",
+    "fieldsUnderTest": [],
+    "dataRequirement": "Data reproducing the finding",
+    "tags": [
+      "finding"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-055",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")"
+    ],
+    "title": "Exploration finding: Step 3 (Payment): Server-side length check missing: the server accepted values longer than",
+    "type": "integration",
+    "priority": "P1",
+    "steps": [
+      "Reproduce the behaviour seen during exploration (see expected result)"
+    ],
+    "expectedResult": "The flow behaves correctly. Observed: Step 3 (Payment): Server-side length check missing: the server accepted values longer than the browser's maxlength for: cardName. Anything that bypasses the browser (API calls, scripts) can store over-long data",
+    "fieldsUnderTest": [],
+    "dataRequirement": "Data reproducing the finding",
+    "tags": [
+      "finding"
+    ]
+  },
+  {
+    "id": "TC-FLOW-ORDER-056",
+    "formId": "order",
+    "preconditions": [
+      "Start a new session (no earlier progress in \"Order\")"
+    ],
+    "title": "Exploration finding: Step guard missing: step 4 (\"Review your order\") opens directly at /order/review without c",
+    "type": "integration",
+    "priority": "P1",
+    "steps": [
+      "Reproduce the behaviour seen during exploration (see expected result)"
+    ],
+    "expectedResult": "The flow behaves correctly. Observed: Step guard missing: step 4 (\"Review your order\") opens directly at /order/review without completing the earlier steps",
+    "fieldsUnderTest": [],
+    "dataRequirement": "None",
+    "tags": [
+      "finding"
     ]
   }
 ]

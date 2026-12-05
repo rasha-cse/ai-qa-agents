@@ -3,9 +3,11 @@
  * QA agents have something real to discover:
  *   1. Signup: the client allows 50-character names, the API rejects anything over 40.
  *   2. Newsletter: the API accepts an empty email (no server-side validation).
+ *   3-4. Multi-page order wizard bugs: see orderWizard.ts.
  * Run: npm run demo   (http://localhost:4000)
  */
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
+import { handleOrderWizard } from "./orderWizard.js";
 
 const layout = (title: string, body: string) => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>${title} · ShopDemo</title>
@@ -34,7 +36,7 @@ function submitJson(form, url, validate){
   });
 }
 </script>
-<nav><a href="/">Home</a><a href="/signup">Sign up</a><a href="/checkout">Checkout</a></nav>
+<nav><a href="/">Home</a><a href="/signup">Sign up</a><a href="/checkout">Checkout</a><a href="/order/shipping">Order (multi-step)</a></nav>
 ${body}
 </body></html>`;
 
@@ -142,6 +144,7 @@ const api: Record<string, (b: Record<string, unknown>) => [number, unknown]> = {
 export function startDemoServer(port = Number(process.env.PORT ?? 4000)) {
   const server = createServer(async (req, res) => {
     const path = new URL(req.url ?? "/", "http://x").pathname;
+    if (await handleOrderWizard(req, res, path)) return;
     if (req.method === "POST" && api[path]) {
       const [status, data] = api[path](await readJson(req));
       return send(res, status, data);
