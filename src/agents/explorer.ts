@@ -1,18 +1,29 @@
-import type { Page, Response } from "playwright";
+import type { Page } from "playwright";
 import { z } from "zod";
 import { launchBrowser } from "../browser.js";
-import { heuristicFieldContract, invalidFormatValue, isFreeText, validValue } from "../heuristics.js";
+import { heuristicFieldContract } from "../heuristics.js";
 import { structuredCall, type LlmOptions } from "../llm.js";
 import {
+  buildProbePlan,
+  extractForms,
+  extractPage,
+  newIsolatedPage,
+  normalize,
+  runProbe,
+  type RawForm,
+} from "../pageTools.js";
+import {
+  FlowContractSchema,
   FormContractSchema,
   type AppKnowledge,
-  type FieldObservation,
+  type FlowContract,
+  type FlowObservation,
   type FormContract,
   type FormObservation,
-  type NetworkCall,
   type PageObservation,
   type ProbeResult,
 } from "../types.js";
+import { exploreFlow, heuristicFlowContract, type FlowSpec } from "./flowExplorer.js";
 
 export interface ExplorerOptions {
   startUrl: string;
@@ -22,18 +33,13 @@ export interface ExplorerOptions {
   useLlm: boolean;
   llm?: Partial<LlmOptions>;
   headless?: boolean;
+  /** Multi-page flows (modules) to explore, e.g. { name: "Checkout", startUrl: "/checkout/shipping" }. */
+  flows?: Array<{ name?: string; startUrl: string }>;
+  /** Detect flows while crawling: a form whose valid submit leads to another form. Default true. */
+  autoDetectFlows?: boolean;
+  /** Maximum steps per flow. Default 8. */
+  maxSteps?: number;
   log?: (msg: string) => void;
-}
-
-interface RawField extends FieldObservation {
-  selector: string;
-}
-interface RawForm {
-  index: number;
-  formId: string;
-  heading: string;
-  submitLabel: string;
-  fields: RawField[];
 }
 
 /**
@@ -52,14 +58,14 @@ export class ExplorerAgent {
 
   async run(): Promise<AppKnowledge> {
     const browser = await launchBrowser(this.opts.headless ?? true);
-    const context = await browser.newContext();
-    // tsx/esbuild wraps named functions with a `__name` helper that does not exist
-    // inside the page; define a no-op so page.evaluate callbacks run unchanged.
-    await context.addInitScript({ content: "window.__name = (fn) => fn;" });
-    const page = await context.newPage();
+    const page = await newIsolatedPage(browser);
     const pages: PageObservation[] = [];
-    const forms: FormObservation[] = [];
-    const rawForms = new Map<string, RawForm>();
+    let forms: FormObservation[] = [];
+    const seenForms = new Set<string>();
+    const flowCandidates: FlowSpec[] = (this.opts.flows ?? []).map((f) => ({
+      name: f.name, startUrl: new URL(f.startUrl, this.opts.startUrl).toString(), source: "declared" as const,
+    }));
+    const flows: FlowObservation[] = [];
 
     try {
       const origin = new URL(this.opts.startUrl).origin;
@@ -67,11 +73,16 @@ export class ExplorerAgent {
       const seen = new Set<string>(queue);
 
       while (queue.length && pages.length < this.opts.maxPages) {
-        const url = queue.shift()!;
-        this.log(`visiting ${url}`);
-        const resp = await page.goto(url, { waitUntil: "networkidle" }).catch(() => null);
+        const requested = queue.shift()!;
+        this.log(`visiting ${requested}`);
+        const resp = await page.goto(requested, { waitUntil: "networkidle" }).catch(() => null);
         if (!resp || resp.status() >= 400) {
           this.log(`  skipped (status ${resp?.status() ?? "no response"})`);
+          continue;
+        }
+        const url = normalize(page.url()); // after redirects
+        if (url !== requested && pages.some((p) => p.url === url)) {
+          this.log(`  redirected to already visited ${url}`);
           continue;
         }
         const info = await extractPage(page);
@@ -79,8 +90,8 @@ export class ExplorerAgent {
         const formIds: string[] = [];
         for (const f of pageForms) {
           const key = `${new URL(url).pathname}#${f.formId}`;
-          if (rawForms.has(key)) continue;
-          rawForms.set(key, f);
+          if (seenForms.has(key) || !f.fields.length) continue;
+          seenForms.add(key);
           formIds.push(f.formId);
           this.log(`  form "${f.formId}" with ${f.fields.length} fields`);
           const probes = this.opts.probe ? await this.probeForm(page, url, f) : [];
@@ -93,6 +104,11 @@ export class ExplorerAgent {
             fields: f.fields.map(({ selector: _s, ...rest }) => rest),
             probes,
           });
+          // A valid submit that lands on another page may be step 1 of a multi-page flow.
+          const validProbe = probes.find((p) => p.probe === "valid-guess");
+          if ((this.opts.autoDetectFlows ?? true) && validProbe && new URL(validProbe.urlAfter).pathname !== new URL(url).pathname) {
+            flowCandidates.push({ startUrl: url, source: "auto-detected" });
+          }
         }
         pages.push({ url, ...info, formIds });
 
@@ -104,14 +120,38 @@ export class ExplorerAgent {
           }
         }
       }
+
+      /* Multi-page flows (modules) */
+      const done = new Set<string>();
+      for (const spec of flowCandidates) {
+        const key = new URL(spec.startUrl).pathname;
+        if (done.has(key) || flows.some((fl) => fl.steps.some((st) => new URL(st.form.pageUrl).pathname === key))) continue;
+        done.add(key);
+        this.log(`${spec.source === "declared" ? "exploring declared" : "following possible"} multi-page flow from ${spec.startUrl}`);
+        const flow = await exploreFlow(browser, spec, { probe: this.opts.probe, maxSteps: this.opts.maxSteps ?? 8, log: this.opts.log ?? console.log });
+        if (flow) flows.push(flow);
+        else if (spec.source === "auto-detected") this.log("  not a multi-page flow (only one step)");
+      }
     } finally {
       await browser.close();
     }
 
+    // A form that is a step of a flow is tested as part of that flow, not on its own.
+    const inFlow = (f: FormObservation) =>
+      flows.some((fl) => fl.steps.some((st) => st.form.formId === f.formId && new URL(st.form.pageUrl).pathname === new URL(f.pageUrl).pathname));
+    const absorbed = forms.filter(inFlow);
+    if (absorbed.length) this.log(`${absorbed.length} form(s) are flow steps and are handled as part of their flow: ${absorbed.map((f) => f.formId).join(", ")}`);
+    forms = forms.filter((f) => !inFlow(f));
+
     let contracts = forms.map(heuristicFormContract);
+    let flowContracts = flows.map(heuristicFlowContract);
     if (this.opts.useLlm && forms.length) {
       this.log(`asking Claude to analyse ${forms.length} form(s) and refine the data contracts`);
       contracts = await this.refineWithLlm(forms, contracts);
+    }
+    if (this.opts.useLlm && flows.length) {
+      this.log(`asking Claude to analyse ${flows.length} multi-page flow(s)`);
+      flowContracts = await this.refineFlowsWithLlm(flows, flowContracts);
     }
 
     return {
@@ -120,44 +160,19 @@ export class ExplorerAgent {
       pages,
       forms,
       contracts,
+      flows,
+      flowContracts,
     };
   }
 
   /* -------------------------- probing ---------------------------- */
 
   private async probeForm(page: Page, url: string, form: RawForm): Promise<ProbeResult[]> {
-    const contracts = form.fields.map(heuristicFieldContract);
-    const valid: Record<string, string | null> = {};
-    for (const c of contracts) valid[c.field] = validValue(c, valid);
-
-    const invalid: Record<string, string | null> = { ...valid };
-    for (const c of contracts) {
-      const bad = invalidFormatValue(c);
-      if (bad) invalid[c.field] = bad.value;
-    }
-
-    const atMax: Record<string, string | null> = { ...valid };
-    let hasMax = false;
-    for (const c of contracts) {
-      // Only free-text fields: filling coded fields (CVV, coupon, ZIP...) with "AAAA"
-      // would break their format and produce a false "limit mismatch" finding.
-      if (c.maxLength != null && isFreeText(c)) {
-        hasMax = true;
-        atMax[c.field] = "A".repeat(c.maxLength);
-      }
-    }
-
-    const plan: Array<{ probe: string; description: string; values: Record<string, string | null> }> = [
-      { probe: "empty", description: "Submit with every field empty", values: Object.fromEntries(contracts.map((c) => [c.field, null])) },
-      { probe: "invalid-format", description: "Submit with format-violating values", values: invalid },
-      { probe: "valid-guess", description: "Submit with realistic values that should pass", values: valid },
-    ];
-    if (hasMax) plan.push({ probe: "at-max-length", description: "Valid values, text fields filled to exactly their maxlength", values: atMax });
-
     const results: ProbeResult[] = [];
-    for (const p of plan) {
+    for (const p of buildProbePlan(form, { includeValid: true })) {
       this.log(`    probe ${p.probe}`);
-      results.push(await runProbe(page, url, form, p.probe, p.description, p.values));
+      const goto = async () => { await page.goto(url, { waitUntil: "networkidle" }); };
+      results.push(await runProbe(page, goto, form, p.probe, p.description, p.values));
     }
     return results;
   }
@@ -185,197 +200,28 @@ export class ExplorerAgent {
     });
     return result.contracts;
   }
-}
 
-/* ======================= page-level helpers ======================= */
-
-function normalize(u: string): string {
-  const url = new URL(u);
-  url.hash = "";
-  return url.toString();
-}
-
-async function extractPage(page: Page) {
-  return page.evaluate(() => ({
-    title: document.title,
-    headings: Array.from(document.querySelectorAll("h1,h2,h3")).map((h) => (h as HTMLElement).innerText.trim()).filter(Boolean).slice(0, 20),
-    links: Array.from(document.querySelectorAll("a[href]")).map((a) => (a as HTMLAnchorElement).href).filter((h) => h.startsWith("http")),
-  }));
-}
-
-async function extractForms(page: Page): Promise<RawForm[]> {
-  return page.evaluate(() => {
-    const text = (el: Element | null | undefined) => (el ? (el as HTMLElement).innerText?.trim() ?? "" : "");
-    const num = (v: number | string | null | undefined) => {
-      if (v === null || v === undefined || v === "" || v === -1) return null;
-      const n = Number(v);
-      return Number.isFinite(n) ? n : null;
-    };
-    const cssEscape = (s: string) => (window.CSS && CSS.escape ? CSS.escape(s) : s);
-
-    return Array.from(document.querySelectorAll("form")).map((form, index) => {
-      const formSel = form.id ? `form#${cssEscape(form.id)} >>` : `form >> nth=${index} >>`;
-      const fields: any[] = [];
-      const seenRadio = new Set<string>();
-      const controls = Array.from(form.querySelectorAll("input, select, textarea")) as Array<
-        HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
-      >;
-      for (const el of controls) {
-        const type = (el.getAttribute("type") || (el.tagName === "SELECT" ? "select" : el.tagName === "TEXTAREA" ? "textarea" : "text")).toLowerCase();
-        if (["hidden", "submit", "button", "reset", "image", "file"].includes(type)) continue;
-        const name = el.getAttribute("name") || el.id;
-        if (!name) continue;
-        if (type === "radio") {
-          if (seenRadio.has(name)) continue;
-          seenRadio.add(name);
-        }
-        const label =
-          text((el as HTMLInputElement).labels?.[0]) ||
-          el.getAttribute("aria-label") ||
-          text(el.closest("label")) ||
-          text(el.closest("fieldset")?.querySelector("legend")) ||
-          "";
-        let options: string[] = [];
-        if (el.tagName === "SELECT") options = Array.from((el as HTMLSelectElement).options).map((o) => o.value);
-        if (type === "radio") options = Array.from(form.querySelectorAll(`input[type=radio][name="${name}"]`)).map((r) => (r as HTMLInputElement).value);
-        const selector = `${formSel} [name="${name}"]`; // Playwright chained selector
-        fields.push({
-          name,
-          tag: el.tagName.toLowerCase(),
-          type,
-          label: label.replace(/\s*\*\s*$/, ""),
-          placeholder: el.getAttribute("placeholder") || "",
-          required: el.hasAttribute("required") || el.getAttribute("aria-required") === "true",
-          minLength: num(el.getAttribute("minlength")),
-          maxLength: num(el.getAttribute("maxlength")),
-          min: el.getAttribute("min"),
-          max: el.getAttribute("max"),
-          pattern: el.getAttribute("pattern"),
-          options,
-          autocomplete: el.getAttribute("autocomplete") || "",
-          selector: el.getAttribute("name") ? selector : `#${cssEscape(el.id)}`,
-        });
-      }
-      let heading = text(form.querySelector("legend,h1,h2,h3"));
-      if (!heading) {
-        let prev: Element | null = form;
-        while (prev && !heading) {
-          prev = prev.previousElementSibling ?? prev.parentElement;
-          if (prev && /^H[1-3]$/.test(prev.tagName)) heading = text(prev);
-          if (prev === document.body) break;
-        }
-      }
-      const submit = form.querySelector("button[type=submit], input[type=submit], button:not([type])");
-      return {
-        index,
-        formId: form.id || form.getAttribute("name") || `form-${index + 1}`,
-        heading,
-        submitLabel: submit ? text(submit) || (submit as HTMLInputElement).value || "Submit" : "Submit",
-        fields,
-      };
+  private async refineFlowsWithLlm(flows: FlowObservation[], heuristic: FlowContract[]): Promise<FlowContract[]> {
+    const schema = z.object({ flows: z.array(FlowContractSchema) });
+    const result = await structuredCall({
+      schema,
+      options: this.opts.llm,
+      system:
+        "You are the analysis half of an Exploratory Testing Agent for a software QA team. You receive " +
+        "observations of multi-page flows (modules such as checkout or registration wizards): each step's form, " +
+        "probe submissions made in context (earlier steps replayed first), whether later steps can be opened " +
+        "directly by URL, whether going back keeps data, and which earlier values reappear on later pages. " +
+        "There is no database schema: infer each step's validation rules and the cross-step rules (step guards, " +
+        "data carried forward, totals, final outcome) from the evidence. List findings where behaviour looks " +
+        "buggy, e.g. a step reachable without its prerequisites or client/server validation mismatches. " +
+        "Keep flowId, step numbers, formId, field names and URLs exactly as given.",
+      user:
+        "Flow observations:\n```json\n" + JSON.stringify(flows, null, 1).slice(0, 120000) + "\n```\n\n" +
+        "Heuristic flow contracts to refine:\n```json\n" + JSON.stringify(heuristic, null, 1) + "\n```\n\n" +
+        "Return one refined contract per flow, in the same order.",
     });
-  });
-}
-
-async function fillField(page: Page, f: RawField, value: string | null) {
-  const loc = page.locator(f.selector).first();
-  if (f.type === "checkbox") {
-    if (value === "true") await loc.check({ force: true }).catch(() => {});
-    else await loc.uncheck({ force: true }).catch(() => {});
-    return;
+    return result.flows;
   }
-  if (f.type === "radio") {
-    if (value) await page.locator(`${f.selector}[value="${value}"]`).first().check({ force: true }).catch(() => {});
-    return;
-  }
-  if (f.tag === "select") {
-    if (value != null) await loc.selectOption(value).catch(() => {});
-    else await loc.selectOption({ index: 0 }).catch(() => {});
-    return;
-  }
-  // Set via DOM so values can deliberately exceed maxlength or break the type,
-  // then fire the events a real user would trigger.
-  await loc.evaluate((el, v) => {
-    const input = el as HTMLInputElement;
-    const proto = Object.getPrototypeOf(input);
-    const setter = Object.getOwnPropertyDescriptor(proto, "value")?.set;
-    setter ? setter.call(input, v) : (input.value = v);
-    input.dispatchEvent(new Event("input", { bubbles: true }));
-    input.dispatchEvent(new Event("change", { bubbles: true }));
-    input.dispatchEvent(new Event("blur", { bubbles: true }));
-  }, value ?? "").catch(() => {});
-}
-
-async function runProbe(
-  page: Page,
-  url: string,
-  form: RawForm,
-  probe: string,
-  description: string,
-  values: Record<string, string | null>,
-): Promise<ProbeResult> {
-  await page.goto(url, { waitUntil: "networkidle" });
-  const network: NetworkCall[] = [];
-  const pending: Promise<void>[] = [];
-  const onResponse = (r: Response) => {
-    const req = r.request();
-    if (!["xhr", "fetch", "document"].includes(req.resourceType())) return;
-    if (req.resourceType() === "document" && req.method() === "GET") return;
-    pending.push(
-      (async () => {
-        let body: string | null = null;
-        try {
-          body = (await r.text()).slice(0, 2000);
-        } catch { /* body unavailable */ }
-        network.push({ method: req.method(), url: req.url(), status: r.status(), requestBody: req.postData()?.slice(0, 2000) ?? null, responseBody: body });
-      })(),
-    );
-  };
-
-  for (const f of form.fields) await fillField(page, f, values[f.name] ?? null);
-
-  const html5Messages = await page.locator("form").nth(form.index).evaluate((formEl) => {
-    const out: Array<{ field: string; message: string }> = [];
-    for (const el of Array.from((formEl as HTMLFormElement).elements) as HTMLInputElement[]) {
-      if (el.willValidate && !el.checkValidity()) out.push({ field: el.name || el.id, message: el.validationMessage });
-    }
-    return out;
-  });
-
-  page.on("response", onResponse);
-  const urlBefore = page.url();
-  await page.locator("form").nth(form.index).evaluate((formEl) => {
-    const f = formEl as HTMLFormElement;
-    f.noValidate = true; // bypass browser validation so JS + server rules are exercised too
-    const btn = f.querySelector("button[type=submit], input[type=submit], button:not([type])") as HTMLElement | null;
-    if (btn) btn.click();
-    else f.requestSubmit();
-  });
-  await page.waitForLoadState("networkidle").catch(() => {});
-  await page.waitForTimeout(300);
-  await Promise.all(pending);
-  page.off("response", onResponse);
-
-  const visibleMessages = await page
-    .evaluate(() => {
-      const sel = '[role=alert],[aria-live],.error,.errors,.invalid-feedback,.field-error,.success,.message,[class*="error"],[class*="success"],[id*="error"],[id*="message"]';
-      const texts = Array.from(document.querySelectorAll(sel))
-        .filter((el) => (el as HTMLElement).offsetParent !== null)
-        .map((el) => (el as HTMLElement).innerText.trim())
-        .filter((t) => t && t.length < 300);
-      return Array.from(new Set(texts));
-    })
-    .catch(() => [] as string[]);
-
-  return {
-    probe,
-    description,
-    inputs: form.fields.map((f) => ({ field: f.name, value: values[f.name] ?? "" })),
-    html5Messages,
-    visibleMessages,
-    network,
-    urlAfter: page.url() !== urlBefore ? page.url() : urlBefore,
-  };
 }
 
 /* ================= heuristic contract (offline mode) =============== */
@@ -409,11 +255,26 @@ export function heuristicFormContract(form: FormObservation): FormContract {
   const validStatus = status("valid-guess");
   const maxStatus = status("at-max-length");
   const emptyStatus = status("empty");
-  if (validStatus && validStatus < 300 && maxStatus && maxStatus >= 400) {
-    const body = form.probes.find((x) => x.probe === "at-max-length")?.network.find((n) => n.method !== "GET")?.responseBody;
+  if (validStatus && validStatus < 400 && maxStatus && maxStatus >= 400) {
+    const probe = form.probes.find((x) => x.probe === "at-max-length");
+    const body = probe?.network.find((n) => n.method !== "GET")?.responseBody ?? "";
+    // Prefer the message shown on screen; fall back to a JSON body, never raw HTML.
+    const shown = probe?.visibleMessages.join(" ") || (body.trim().startsWith("<") ? "" : body.slice(0, 200));
     findings.push(
-      `Client/server limit mismatch: the server rejected (HTTP ${maxStatus}) values at the client maxlength. Response: ${body?.slice(0, 200) ?? "n/a"}`,
+      `Client/server limit mismatch: the server rejected (HTTP ${maxStatus}) values at the client maxlength.${shown ? ` Message: ${shown}` : ""}`,
     );
+  }
+  const acceptedTooLong = form.probes
+    .filter((p) => p.probe.startsWith("over-max-length:"))
+    .filter((p) => { const st = p.network.find((n) => n.method !== "GET")?.status; return st != null && st < 400; })
+    .map((p) => p.probe.split(":")[1]!);
+  if (validStatus && validStatus < 400 && acceptedTooLong.length) {
+    findings.push(
+      `Server-side length check missing: the server accepted values longer than the browser's maxlength for: ${acceptedTooLong.join(", ")}. Anything that bypasses the browser (API calls, scripts) can store over-long data`,
+    );
+    for (const f of fields.filter((x) => acceptedTooLong.includes(x.field))) {
+      f.evidence.push("over-max-length probe: server accepted maxlength+1");
+    }
   }
   if (emptyStatus && emptyStatus < 300) {
     findings.push(`Server accepted an empty submission (HTTP ${emptyStatus}): server-side required checks may be missing`);

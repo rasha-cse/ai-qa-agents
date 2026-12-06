@@ -133,7 +133,7 @@
       },
       {
         "field": "dob",
-        "value": "1966-02-26"
+        "value": "1966-02-27"
       },
       {
         "field": "terms",
@@ -219,7 +219,7 @@
       },
       {
         "field": "dob",
-        "value": "1999-06-19"
+        "value": "1999-06-20"
       },
       {
         "field": "terms",
@@ -264,7 +264,7 @@
       },
       {
         "field": "dob",
-        "value": "1985-12-29"
+        "value": "1985-12-30"
       },
       {
         "field": "terms",
@@ -309,7 +309,7 @@
       },
       {
         "field": "dob",
-        "value": "1979-11-29"
+        "value": "1979-11-30"
       },
       {
         "field": "terms",
@@ -354,7 +354,7 @@
       },
       {
         "field": "dob",
-        "value": "1972-07-09"
+        "value": "1972-07-10"
       },
       {
         "field": "terms",
@@ -399,7 +399,7 @@
       },
       {
         "field": "dob",
-        "value": "1977-06-09"
+        "value": "1977-06-10"
       },
       {
         "field": "terms",
@@ -444,7 +444,7 @@
       },
       {
         "field": "dob",
-        "value": "1996-04-18"
+        "value": "1996-04-19"
       },
       {
         "field": "terms",
@@ -580,7 +580,7 @@
       },
       {
         "field": "dob",
-        "value": "1988-06-11"
+        "value": "1988-06-12"
       },
       {
         "field": "terms",
@@ -626,7 +626,7 @@
       },
       {
         "field": "dob",
-        "value": "1981-04-14"
+        "value": "1981-04-15"
       },
       {
         "field": "terms",
@@ -671,7 +671,7 @@
       },
       {
         "field": "dob",
-        "value": "1979-01-02"
+        "value": "1979-01-03"
       },
       {
         "field": "terms",
@@ -716,7 +716,7 @@
       },
       {
         "field": "dob",
-        "value": "1986-08-23"
+        "value": "1986-08-24"
       },
       {
         "field": "terms",
@@ -761,7 +761,7 @@
       },
       {
         "field": "dob",
-        "value": "1971-10-16"
+        "value": "1971-10-17"
       },
       {
         "field": "terms",
@@ -806,7 +806,7 @@
       },
       {
         "field": "dob",
-        "value": "1968-03-27"
+        "value": "1968-03-28"
       },
       {
         "field": "terms",
@@ -896,7 +896,7 @@
       },
       {
         "field": "dob",
-        "value": "2001-06-07"
+        "value": "2001-06-08"
       },
       {
         "field": "terms",
@@ -941,7 +941,7 @@
       },
       {
         "field": "dob",
-        "value": "2005-01-15"
+        "value": "2005-01-16"
       },
       {
         "field": "terms",
@@ -986,7 +986,7 @@
       },
       {
         "field": "dob",
-        "value": "1983-11-12"
+        "value": "1983-11-13"
       },
       {
         "field": "terms",
@@ -1121,7 +1121,7 @@
       },
       {
         "field": "dob",
-        "value": "2027-01-03"
+        "value": "2027-01-04"
       },
       {
         "field": "terms",
@@ -1166,7 +1166,7 @@
       },
       {
         "field": "dob",
-        "value": "2006-03-15"
+        "value": "2006-03-16"
       },
       {
         "field": "terms",
@@ -1211,7 +1211,7 @@
       },
       {
         "field": "dob",
-        "value": "1979-09-23"
+        "value": "1979-09-24"
       },
       {
         "field": "terms",
@@ -1301,7 +1301,7 @@
       },
       {
         "field": "dob",
-        "value": "1987-10-19"
+        "value": "1987-10-20"
       },
       {
         "field": "terms",
@@ -1346,7 +1346,7 @@
       },
       {
         "field": "dob",
-        "value": "1973-05-16"
+        "value": "1973-05-17"
       },
       {
         "field": "terms",
@@ -1391,7 +1391,7 @@
       },
       {
         "field": "dob",
-        "value": "2000-04-27"
+        "value": "2000-04-28"
       },
       {
         "field": "terms",
@@ -1506,7 +1506,7 @@
       },
       {
         "field": "expiry",
-        "value": "11/28"
+        "value": "12/28"
       },
       {
         "field": "cvv",
@@ -1588,7 +1588,7 @@
       },
       {
         "field": "expiry",
-        "value": "03/28"
+        "value": "04/28"
       },
       {
         "field": "cvv",
@@ -2014,7 +2014,8 @@
   {
     "id": "TD-CHECKOUT-016",
     "testCaseIds": [
-      "TC-CHECKOUT-011"
+      "TC-CHECKOUT-011",
+      "TC-CHECKOUT-020"
     ],
     "category": "boundary",
     "description": "Name on card at max (40 chars)",
@@ -2037,7 +2038,7 @@
       },
       {
         "field": "expiry",
-        "value": "05/28"
+        "value": "06/28"
       },
       {
         "field": "cvv",
@@ -2055,7 +2056,8 @@
   {
     "id": "TD-CHECKOUT-017",
     "testCaseIds": [
-      "TC-CHECKOUT-011"
+      "TC-CHECKOUT-011",
+      "TC-CHECKOUT-020"
     ],
     "category": "boundary",
     "description": "Name on card at max+1 (41 chars)",
@@ -2301,7 +2303,8 @@
   {
     "id": "TD-CHECKOUT-023",
     "testCaseIds": [
-      "TC-CHECKOUT-014"
+      "TC-CHECKOUT-014",
+      "TC-CHECKOUT-020"
     ],
     "category": "boundary",
     "description": "CVV at max (4 chars)",
@@ -2342,7 +2345,8 @@
   {
     "id": "TD-CHECKOUT-024",
     "testCaseIds": [
-      "TC-CHECKOUT-014"
+      "TC-CHECKOUT-014",
+      "TC-CHECKOUT-020"
     ],
     "category": "boundary",
     "description": "CVV at max+1 (5 chars)",
@@ -2424,7 +2428,8 @@
   {
     "id": "TD-CHECKOUT-026",
     "testCaseIds": [
-      "TC-CHECKOUT-016"
+      "TC-CHECKOUT-016",
+      "TC-CHECKOUT-020"
     ],
     "category": "boundary",
     "description": "Coupon code at max+1 (13 chars)",
@@ -2447,7 +2452,7 @@
       },
       {
         "field": "expiry",
-        "value": "09/28"
+        "value": "10/28"
       },
       {
         "field": "cvv",
@@ -2529,7 +2534,7 @@
       },
       {
         "field": "expiry",
-        "value": "08/28"
+        "value": "09/28"
       },
       {
         "field": "cvv",
@@ -2625,5 +2630,3921 @@
     "expectedOutcome": "reject",
     "expectedMessage": null,
     "formId": "checkout-form"
+  },
+  {
+    "id": "TD-FLOW-ORDER-001",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-001",
+      "TC-FLOW-ORDER-044",
+      "TC-FLOW-ORDER-045",
+      "TC-FLOW-ORDER-046",
+      "TC-FLOW-ORDER-047",
+      "TC-FLOW-ORDER-048",
+      "TC-FLOW-ORDER-049",
+      "TC-FLOW-ORDER-050",
+      "TC-FLOW-ORDER-051"
+    ],
+    "category": "valid",
+    "description": "Complete valid journey through every step",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Dr. Sigurd Oberbrunner"
+      },
+      {
+        "field": "step1.address",
+        "value": "866 Thompson Track"
+      },
+      {
+        "field": "step1.city",
+        "value": "Port Mollieville"
+      },
+      {
+        "field": "step1.zip",
+        "value": "88502"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": "standard"
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": "2026-12-23"
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": "Ratione caveo reiciendis harum termes amissio."
+      },
+      {
+        "field": "step3.cardName",
+        "value": "Dr. Sigurd Oberbrunner"
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "step3.expiry",
+        "value": "09/29"
+      },
+      {
+        "field": "step3.cvv",
+        "value": "603"
+      },
+      {
+        "field": "step4.terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null
+  },
+  {
+    "id": "TD-FLOW-ORDER-002",
+    "formId": "order",
+    "testCaseIds": [],
+    "category": "valid",
+    "description": "Additional valid journey for seeding",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Karl Mraz"
+      },
+      {
+        "field": "step1.address",
+        "value": "997 Albert Glen"
+      },
+      {
+        "field": "step1.city",
+        "value": "Hilbertboro"
+      },
+      {
+        "field": "step1.zip",
+        "value": "94417"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": "standard"
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": "2026-12-26"
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": "Agnitio sponte solium."
+      },
+      {
+        "field": "step3.cardName",
+        "value": "Karl Mraz"
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "step3.expiry",
+        "value": "11/28"
+      },
+      {
+        "field": "step3.cvv",
+        "value": "329"
+      },
+      {
+        "field": "step4.terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null
+  },
+  {
+    "id": "TD-FLOW-ORDER-003",
+    "formId": "order",
+    "testCaseIds": [],
+    "category": "valid",
+    "description": "Additional valid journey for seeding",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Dannie Bartell"
+      },
+      {
+        "field": "step1.address",
+        "value": "8491 State Street"
+      },
+      {
+        "field": "step1.city",
+        "value": "Murazikville"
+      },
+      {
+        "field": "step1.zip",
+        "value": "09674"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": "standard"
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": "2026-12-08"
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": "Stillicidium curtus averto."
+      },
+      {
+        "field": "step3.cardName",
+        "value": "Dannie Bartell"
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "step3.expiry",
+        "value": "04/28"
+      },
+      {
+        "field": "step3.cvv",
+        "value": "003"
+      },
+      {
+        "field": "step4.terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null
+  },
+  {
+    "id": "TD-FLOW-ORDER-004",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-002"
+    ],
+    "category": "valid",
+    "description": "Journey with required fields only",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Mrs. Ellen Stokes"
+      },
+      {
+        "field": "step1.address",
+        "value": "39146 Nelson Road"
+      },
+      {
+        "field": "step1.city",
+        "value": "West Faviantown"
+      },
+      {
+        "field": "step1.zip",
+        "value": "03156"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": "standard"
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": "2026-12-29"
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": null
+      },
+      {
+        "field": "step3.cardName",
+        "value": "Mrs. Ellen Stokes"
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "step3.expiry",
+        "value": "09/29"
+      },
+      {
+        "field": "step3.cvv",
+        "value": "057"
+      },
+      {
+        "field": "step4.terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null
+  },
+  {
+    "id": "TD-FLOW-ORDER-005",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-003"
+    ],
+    "category": "valid",
+    "description": "[Step 1: Shipping address] Fully valid record (happy path)",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Rashawn Schultz"
+      },
+      {
+        "field": "step1.address",
+        "value": "584 Bode Cape"
+      },
+      {
+        "field": "step1.city",
+        "value": "East Wiley"
+      },
+      {
+        "field": "step1.zip",
+        "value": "31764"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": "standard"
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": "2026-12-14"
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": "Strenuus uterque repellat temptatio artificiose."
+      },
+      {
+        "field": "step3.cardName",
+        "value": "Tom Roob"
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "step3.expiry",
+        "value": "02/28"
+      },
+      {
+        "field": "step3.cvv",
+        "value": "825"
+      },
+      {
+        "field": "step4.terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null
+  },
+  {
+    "id": "TD-FLOW-ORDER-006",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-014"
+    ],
+    "category": "valid",
+    "description": "[Step 1: Shipping address] Country = \"US\"",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Dave Wolf-O'Hara"
+      },
+      {
+        "field": "step1.address",
+        "value": "102 Roberts Junctions"
+      },
+      {
+        "field": "step1.city",
+        "value": "West Sean"
+      },
+      {
+        "field": "step1.zip",
+        "value": "54748"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": "standard"
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": "2026-12-17"
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": "Abduco quaerat constans thalassinus aliquam."
+      },
+      {
+        "field": "step3.cardName",
+        "value": "Constantin Sawayn"
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "step3.expiry",
+        "value": "08/28"
+      },
+      {
+        "field": "step3.cvv",
+        "value": "668"
+      },
+      {
+        "field": "step4.terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null
+  },
+  {
+    "id": "TD-FLOW-ORDER-007",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-014"
+    ],
+    "category": "valid",
+    "description": "[Step 1: Shipping address] Country = \"CA\"",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Doug Veum"
+      },
+      {
+        "field": "step1.address",
+        "value": "6717 Commercial Road"
+      },
+      {
+        "field": "step1.city",
+        "value": "Fort Kaia"
+      },
+      {
+        "field": "step1.zip",
+        "value": "28453"
+      },
+      {
+        "field": "step1.country",
+        "value": "CA"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": "standard"
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": "2026-12-17"
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": "Credo mollitia odio audacia conturbo conculco."
+      },
+      {
+        "field": "step3.cardName",
+        "value": "Kallie Beer"
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "step3.expiry",
+        "value": "10/29"
+      },
+      {
+        "field": "step3.cvv",
+        "value": "248"
+      },
+      {
+        "field": "step4.terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null
+  },
+  {
+    "id": "TD-FLOW-ORDER-008",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-014"
+    ],
+    "category": "valid",
+    "description": "[Step 1: Shipping address] Country = \"UK\"",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Gennaro Gerlach-O'Reilly"
+      },
+      {
+        "field": "step1.address",
+        "value": "294 Katlynn Green"
+      },
+      {
+        "field": "step1.city",
+        "value": "Johns Creek"
+      },
+      {
+        "field": "step1.zip",
+        "value": "26711"
+      },
+      {
+        "field": "step1.country",
+        "value": "UK"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": "standard"
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": "2026-12-12"
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": "Tempore defaeco tergeo aedificium."
+      },
+      {
+        "field": "step3.cardName",
+        "value": "Rasheed Kub"
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "step3.expiry",
+        "value": "02/28"
+      },
+      {
+        "field": "step3.cvv",
+        "value": "380"
+      },
+      {
+        "field": "step4.terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null
+  },
+  {
+    "id": "TD-FLOW-ORDER-009",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-014"
+    ],
+    "category": "valid",
+    "description": "[Step 1: Shipping address] Country = \"BD\"",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Ms. Malika Sporer"
+      },
+      {
+        "field": "step1.address",
+        "value": "22059 Tia Gardens"
+      },
+      {
+        "field": "step1.city",
+        "value": "Yazminworth"
+      },
+      {
+        "field": "step1.zip",
+        "value": "09684"
+      },
+      {
+        "field": "step1.country",
+        "value": "BD"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": "standard"
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": "2026-12-21"
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": "Defungo deorsum asperiores."
+      },
+      {
+        "field": "step3.cardName",
+        "value": "Lavern Bechtelar"
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "step3.expiry",
+        "value": "07/28"
+      },
+      {
+        "field": "step3.cvv",
+        "value": "058"
+      },
+      {
+        "field": "step4.terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null
+  },
+  {
+    "id": "TD-FLOW-ORDER-010",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-014"
+    ],
+    "category": "valid",
+    "description": "[Step 1: Shipping address] Country = \"IN\"",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Marcel Bartell"
+      },
+      {
+        "field": "step1.address",
+        "value": "269 Sebastian Dale"
+      },
+      {
+        "field": "step1.city",
+        "value": "Paucekmouth"
+      },
+      {
+        "field": "step1.zip",
+        "value": "68509"
+      },
+      {
+        "field": "step1.country",
+        "value": "IN"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": "standard"
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": "2026-12-25"
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": "Creator terga vobis barba eos cito."
+      },
+      {
+        "field": "step3.cardName",
+        "value": "Ona Gerlach"
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "step3.expiry",
+        "value": "05/27"
+      },
+      {
+        "field": "step3.cvv",
+        "value": "673"
+      },
+      {
+        "field": "step4.terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null
+  },
+  {
+    "id": "TD-FLOW-ORDER-011",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-004"
+    ],
+    "category": "invalid",
+    "description": "[Step 1: Shipping address] All fields empty",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": null
+      },
+      {
+        "field": "step1.address",
+        "value": null
+      },
+      {
+        "field": "step1.city",
+        "value": null
+      },
+      {
+        "field": "step1.zip",
+        "value": null
+      },
+      {
+        "field": "step1.country",
+        "value": null
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": null
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": null
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": null
+      },
+      {
+        "field": "step3.cardName",
+        "value": null
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": null
+      },
+      {
+        "field": "step3.expiry",
+        "value": null
+      },
+      {
+        "field": "step3.cvv",
+        "value": null
+      },
+      {
+        "field": "step4.terms",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "Required-field messages (user stays on step 1)"
+  },
+  {
+    "id": "TD-FLOW-ORDER-012",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-005"
+    ],
+    "category": "invalid",
+    "description": "[Step 1: Shipping address] Full name missing",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": null
+      },
+      {
+        "field": "step1.address",
+        "value": "69094 Sycamore Close"
+      },
+      {
+        "field": "step1.city",
+        "value": "Ginoborough"
+      },
+      {
+        "field": "step1.zip",
+        "value": "68774"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": null
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": null
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": null
+      },
+      {
+        "field": "step3.cardName",
+        "value": null
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": null
+      },
+      {
+        "field": "step3.expiry",
+        "value": null
+      },
+      {
+        "field": "step3.cvv",
+        "value": null
+      },
+      {
+        "field": "step4.terms",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "Full name is required (user stays on step 1)"
+  },
+  {
+    "id": "TD-FLOW-ORDER-013",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-010",
+      "TC-FLOW-ORDER-053"
+    ],
+    "category": "boundary",
+    "description": "[Step 1: Shipping address] Full name at max (40 chars)",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      {
+        "field": "step1.address",
+        "value": "7342 Mitchell Point"
+      },
+      {
+        "field": "step1.city",
+        "value": "Strackemouth"
+      },
+      {
+        "field": "step1.zip",
+        "value": "40333"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": "standard"
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": "2026-12-30"
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": "Uter amplexus succedo hic."
+      },
+      {
+        "field": "step3.cardName",
+        "value": "Jovanny King"
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "step3.expiry",
+        "value": "10/27"
+      },
+      {
+        "field": "step3.cvv",
+        "value": "270"
+      },
+      {
+        "field": "step4.terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null
+  },
+  {
+    "id": "TD-FLOW-ORDER-014",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-010",
+      "TC-FLOW-ORDER-053"
+    ],
+    "category": "boundary",
+    "description": "[Step 1: Shipping address] Full name at max+1 (41 chars)",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      {
+        "field": "step1.address",
+        "value": "110 Walter Cape"
+      },
+      {
+        "field": "step1.city",
+        "value": "Glendale"
+      },
+      {
+        "field": "step1.zip",
+        "value": "14223"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": null
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": null
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": null
+      },
+      {
+        "field": "step3.cardName",
+        "value": null
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": null
+      },
+      {
+        "field": "step3.expiry",
+        "value": null
+      },
+      {
+        "field": "step3.cvv",
+        "value": null
+      },
+      {
+        "field": "step4.terms",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "At most 40 characters (user stays on step 1)"
+  },
+  {
+    "id": "TD-FLOW-ORDER-015",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-006"
+    ],
+    "category": "invalid",
+    "description": "[Step 1: Shipping address] Street address missing",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Elmer Rau"
+      },
+      {
+        "field": "step1.address",
+        "value": null
+      },
+      {
+        "field": "step1.city",
+        "value": "Lawton"
+      },
+      {
+        "field": "step1.zip",
+        "value": "85069"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": null
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": null
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": null
+      },
+      {
+        "field": "step3.cardName",
+        "value": null
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": null
+      },
+      {
+        "field": "step3.expiry",
+        "value": null
+      },
+      {
+        "field": "step3.cvv",
+        "value": null
+      },
+      {
+        "field": "step4.terms",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "Street address is required (user stays on step 1)"
+  },
+  {
+    "id": "TD-FLOW-ORDER-016",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-011",
+      "TC-FLOW-ORDER-053"
+    ],
+    "category": "boundary",
+    "description": "[Step 1: Shipping address] Street address at max (80 chars)",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Spencer Effertz"
+      },
+      {
+        "field": "step1.address",
+        "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      {
+        "field": "step1.city",
+        "value": "Irving"
+      },
+      {
+        "field": "step1.zip",
+        "value": "60645"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": "standard"
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": "2026-12-25"
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": "Conturbo paens abstergo repellat vereor."
+      },
+      {
+        "field": "step3.cardName",
+        "value": "Hortense Ratke"
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "step3.expiry",
+        "value": "07/28"
+      },
+      {
+        "field": "step3.cvv",
+        "value": "104"
+      },
+      {
+        "field": "step4.terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null
+  },
+  {
+    "id": "TD-FLOW-ORDER-017",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-011",
+      "TC-FLOW-ORDER-053"
+    ],
+    "category": "boundary",
+    "description": "[Step 1: Shipping address] Street address at max+1 (81 chars)",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Samanta Boyer"
+      },
+      {
+        "field": "step1.address",
+        "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      {
+        "field": "step1.city",
+        "value": "Xanderland"
+      },
+      {
+        "field": "step1.zip",
+        "value": "17520"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": null
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": null
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": null
+      },
+      {
+        "field": "step3.cardName",
+        "value": null
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": null
+      },
+      {
+        "field": "step3.expiry",
+        "value": null
+      },
+      {
+        "field": "step3.cvv",
+        "value": null
+      },
+      {
+        "field": "step4.terms",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "At most 80 characters (user stays on step 1)"
+  },
+  {
+    "id": "TD-FLOW-ORDER-018",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-007"
+    ],
+    "category": "invalid",
+    "description": "[Step 1: Shipping address] City missing",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Clair Farrell"
+      },
+      {
+        "field": "step1.address",
+        "value": "50825 Richmond Close"
+      },
+      {
+        "field": "step1.city",
+        "value": null
+      },
+      {
+        "field": "step1.zip",
+        "value": "65740"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": null
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": null
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": null
+      },
+      {
+        "field": "step3.cardName",
+        "value": null
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": null
+      },
+      {
+        "field": "step3.expiry",
+        "value": null
+      },
+      {
+        "field": "step3.cvv",
+        "value": null
+      },
+      {
+        "field": "step4.terms",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "City is required (user stays on step 1)"
+  },
+  {
+    "id": "TD-FLOW-ORDER-019",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-012",
+      "TC-FLOW-ORDER-053"
+    ],
+    "category": "boundary",
+    "description": "[Step 1: Shipping address] City at max (40 chars)",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Casey Douglas"
+      },
+      {
+        "field": "step1.address",
+        "value": "57367 E Broad Street"
+      },
+      {
+        "field": "step1.city",
+        "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      {
+        "field": "step1.zip",
+        "value": "85607"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": "standard"
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": "2026-12-27"
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": "Usus aperte texo ante thalassinus."
+      },
+      {
+        "field": "step3.cardName",
+        "value": "Victoria Heidenreich"
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "step3.expiry",
+        "value": "07/29"
+      },
+      {
+        "field": "step3.cvv",
+        "value": "532"
+      },
+      {
+        "field": "step4.terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null
+  },
+  {
+    "id": "TD-FLOW-ORDER-020",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-012",
+      "TC-FLOW-ORDER-053"
+    ],
+    "category": "boundary",
+    "description": "[Step 1: Shipping address] City at max+1 (41 chars)",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Ofelia Bashirian"
+      },
+      {
+        "field": "step1.address",
+        "value": "40953 Larkin Valleys"
+      },
+      {
+        "field": "step1.city",
+        "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      {
+        "field": "step1.zip",
+        "value": "18388"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": null
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": null
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": null
+      },
+      {
+        "field": "step3.cardName",
+        "value": null
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": null
+      },
+      {
+        "field": "step3.expiry",
+        "value": null
+      },
+      {
+        "field": "step3.cvv",
+        "value": null
+      },
+      {
+        "field": "step4.terms",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "At most 40 characters (user stays on step 1)"
+  },
+  {
+    "id": "TD-FLOW-ORDER-021",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-008"
+    ],
+    "category": "invalid",
+    "description": "[Step 1: Shipping address] ZIP code missing",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Eli Jacobson"
+      },
+      {
+        "field": "step1.address",
+        "value": "496 Chapel Hill"
+      },
+      {
+        "field": "step1.city",
+        "value": "Union City"
+      },
+      {
+        "field": "step1.zip",
+        "value": null
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": null
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": null
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": null
+      },
+      {
+        "field": "step3.cardName",
+        "value": null
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": null
+      },
+      {
+        "field": "step3.expiry",
+        "value": null
+      },
+      {
+        "field": "step3.cvv",
+        "value": null
+      },
+      {
+        "field": "step4.terms",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "ZIP code is required (user stays on step 1)"
+  },
+  {
+    "id": "TD-FLOW-ORDER-022",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-013"
+    ],
+    "category": "invalid",
+    "description": "[Step 1: Shipping address] ZIP code: letters instead of digits",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Gerda Balistreri"
+      },
+      {
+        "field": "step1.address",
+        "value": "594 Brannon Pine"
+      },
+      {
+        "field": "step1.city",
+        "value": "New Arno"
+      },
+      {
+        "field": "step1.zip",
+        "value": "ABC"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": null
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": null
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": null
+      },
+      {
+        "field": "step3.cardName",
+        "value": null
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": null
+      },
+      {
+        "field": "step3.expiry",
+        "value": null
+      },
+      {
+        "field": "step3.cvv",
+        "value": null
+      },
+      {
+        "field": "step4.terms",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "Invalid ZIP code (user stays on step 1)"
+  },
+  {
+    "id": "TD-FLOW-ORDER-023",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-009"
+    ],
+    "category": "invalid",
+    "description": "[Step 1: Shipping address] Country missing",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Darian Cartwright"
+      },
+      {
+        "field": "step1.address",
+        "value": "70598 Legros Key"
+      },
+      {
+        "field": "step1.city",
+        "value": "Fort Gerdaview"
+      },
+      {
+        "field": "step1.zip",
+        "value": "87704"
+      },
+      {
+        "field": "step1.country",
+        "value": null
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": null
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": null
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": null
+      },
+      {
+        "field": "step3.cardName",
+        "value": null
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": null
+      },
+      {
+        "field": "step3.expiry",
+        "value": null
+      },
+      {
+        "field": "step3.cvv",
+        "value": null
+      },
+      {
+        "field": "step4.terms",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "Country is required (user stays on step 1)"
+  },
+  {
+    "id": "TD-FLOW-ORDER-024",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-015"
+    ],
+    "category": "adversarial",
+    "description": "[Step 1: Shipping address] reflected XSS payload in Full name, Street address, City",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "<script>alert('xss')</script>"
+      },
+      {
+        "field": "step1.address",
+        "value": "<script>alert('xss')</script>"
+      },
+      {
+        "field": "step1.city",
+        "value": "<script>alert('xss')</script>"
+      },
+      {
+        "field": "step1.zip",
+        "value": "33478"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": "standard"
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": "2026-12-11"
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": "Civis corona adsum amoveo ducimus ceno."
+      },
+      {
+        "field": "step3.cardName",
+        "value": "Cleora Hills"
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "step3.expiry",
+        "value": "03/28"
+      },
+      {
+        "field": "step3.cvv",
+        "value": "445"
+      },
+      {
+        "field": "step4.terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": "Stored and rendered escaped (or rejected); no script execution or DB error"
+  },
+  {
+    "id": "TD-FLOW-ORDER-025",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-015"
+    ],
+    "category": "adversarial",
+    "description": "[Step 1: Shipping address] SQL injection payload in Full name, Street address, City",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "' OR '1'='1' --"
+      },
+      {
+        "field": "step1.address",
+        "value": "' OR '1'='1' --"
+      },
+      {
+        "field": "step1.city",
+        "value": "' OR '1'='1' --"
+      },
+      {
+        "field": "step1.zip",
+        "value": "00700"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": "standard"
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": "2027-01-03"
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": "Acervus velociter terra termes defungo cubicularis."
+      },
+      {
+        "field": "step3.cardName",
+        "value": "Ignatius Leannon-Pagac"
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "step3.expiry",
+        "value": "05/28"
+      },
+      {
+        "field": "step3.cvv",
+        "value": "099"
+      },
+      {
+        "field": "step4.terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": "Stored and rendered escaped (or rejected); no script execution or DB error"
+  },
+  {
+    "id": "TD-FLOW-ORDER-026",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-016"
+    ],
+    "category": "adversarial",
+    "description": "[Step 1: Shipping address] Unicode, RTL and emoji in Full name, Street address, City",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Zoë 李 مرحبا 😀"
+      },
+      {
+        "field": "step1.address",
+        "value": "Zoë 李 مرحبا 😀"
+      },
+      {
+        "field": "step1.city",
+        "value": "Zoë 李 مرحبا 😀"
+      },
+      {
+        "field": "step1.zip",
+        "value": "21676"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": "standard"
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": "2026-12-09"
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": "Quos dedico appono."
+      },
+      {
+        "field": "step3.cardName",
+        "value": "Kristian Blanda-Hickle"
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "step3.expiry",
+        "value": "10/27"
+      },
+      {
+        "field": "step3.cvv",
+        "value": "845"
+      },
+      {
+        "field": "step4.terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null
+  },
+  {
+    "id": "TD-FLOW-ORDER-027",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-016"
+    ],
+    "category": "adversarial",
+    "description": "[Step 1: Shipping address] whitespace only in Full name, Street address, City",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "   "
+      },
+      {
+        "field": "step1.address",
+        "value": "   "
+      },
+      {
+        "field": "step1.city",
+        "value": "   "
+      },
+      {
+        "field": "step1.zip",
+        "value": "18628"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": null
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": null
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": null
+      },
+      {
+        "field": "step3.cardName",
+        "value": null
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": null
+      },
+      {
+        "field": "step3.expiry",
+        "value": null
+      },
+      {
+        "field": "step3.cvv",
+        "value": null
+      },
+      {
+        "field": "step4.terms",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "Validation error (user stays on step 1)"
+  },
+  {
+    "id": "TD-FLOW-ORDER-028",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-017"
+    ],
+    "category": "valid",
+    "description": "[Step 2: Delivery options] Fully valid record (happy path)",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Gust Champlin"
+      },
+      {
+        "field": "step1.address",
+        "value": "45092 Abbey Ridges"
+      },
+      {
+        "field": "step1.city",
+        "value": "Daly City"
+      },
+      {
+        "field": "step1.zip",
+        "value": "67843"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": "standard"
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": "2026-12-05"
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": "Vester calco reiciendis brevis."
+      },
+      {
+        "field": "step3.cardName",
+        "value": "Gust Champlin"
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "step3.expiry",
+        "value": "07/28"
+      },
+      {
+        "field": "step3.cvv",
+        "value": "717"
+      },
+      {
+        "field": "step4.terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null
+  },
+  {
+    "id": "TD-FLOW-ORDER-029",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-021"
+    ],
+    "category": "valid",
+    "description": "[Step 2: Delivery options] Delivery method = \"standard\"",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Alvis Mills"
+      },
+      {
+        "field": "step1.address",
+        "value": "715 Shields Radial"
+      },
+      {
+        "field": "step1.city",
+        "value": "Powlowskicester"
+      },
+      {
+        "field": "step1.zip",
+        "value": "82813"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": "standard"
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": "2026-12-15"
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": "Suspendo allatus curto adamo denique somniculosus."
+      },
+      {
+        "field": "step3.cardName",
+        "value": "Alvis Mills"
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "step3.expiry",
+        "value": "06/29"
+      },
+      {
+        "field": "step3.cvv",
+        "value": "079"
+      },
+      {
+        "field": "step4.terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null
+  },
+  {
+    "id": "TD-FLOW-ORDER-030",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-021"
+    ],
+    "category": "valid",
+    "description": "[Step 2: Delivery options] Delivery method = \"express\"",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Mattie Lockman Jr."
+      },
+      {
+        "field": "step1.address",
+        "value": "7818 Streich Crest"
+      },
+      {
+        "field": "step1.city",
+        "value": "West Randall"
+      },
+      {
+        "field": "step1.zip",
+        "value": "26589"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": "express"
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": "2026-12-08"
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": "Cubicularis verto vulgo adinventitias."
+      },
+      {
+        "field": "step3.cardName",
+        "value": "Mattie Lockman Jr."
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "step3.expiry",
+        "value": "03/28"
+      },
+      {
+        "field": "step3.cvv",
+        "value": "630"
+      },
+      {
+        "field": "step4.terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null
+  },
+  {
+    "id": "TD-FLOW-ORDER-031",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-021"
+    ],
+    "category": "valid",
+    "description": "[Step 2: Delivery options] Delivery method = \"pickup\"",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Maximillia Nader"
+      },
+      {
+        "field": "step1.address",
+        "value": "7122 Leannon Dale"
+      },
+      {
+        "field": "step1.city",
+        "value": "Brookline"
+      },
+      {
+        "field": "step1.zip",
+        "value": "47743"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": "pickup"
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": "2026-12-28"
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": "Crudelis tego versus virga."
+      },
+      {
+        "field": "step3.cardName",
+        "value": "Maximillia Nader"
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "step3.expiry",
+        "value": "03/27"
+      },
+      {
+        "field": "step3.cvv",
+        "value": "566"
+      },
+      {
+        "field": "step4.terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null
+  },
+  {
+    "id": "TD-FLOW-ORDER-032",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-018"
+    ],
+    "category": "invalid",
+    "description": "[Step 2: Delivery options] All fields empty",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Vickie Padberg"
+      },
+      {
+        "field": "step1.address",
+        "value": "3258 Buckingham Road"
+      },
+      {
+        "field": "step1.city",
+        "value": "Fort Cleostead"
+      },
+      {
+        "field": "step1.zip",
+        "value": "76405"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": null
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": null
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": null
+      },
+      {
+        "field": "step3.cardName",
+        "value": null
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": null
+      },
+      {
+        "field": "step3.expiry",
+        "value": null
+      },
+      {
+        "field": "step3.cvv",
+        "value": null
+      },
+      {
+        "field": "step4.terms",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "Required-field messages (user stays on step 2)"
+  },
+  {
+    "id": "TD-FLOW-ORDER-033",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-019"
+    ],
+    "category": "invalid",
+    "description": "[Step 2: Delivery options] Delivery method missing",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Adele Morar"
+      },
+      {
+        "field": "step1.address",
+        "value": "70187 Ebony Fields"
+      },
+      {
+        "field": "step1.city",
+        "value": "South Marioton"
+      },
+      {
+        "field": "step1.zip",
+        "value": "98889"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": null
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": "2026-12-22"
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": "Tersus casso magni contego."
+      },
+      {
+        "field": "step3.cardName",
+        "value": null
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": null
+      },
+      {
+        "field": "step3.expiry",
+        "value": null
+      },
+      {
+        "field": "step3.cvv",
+        "value": null
+      },
+      {
+        "field": "step4.terms",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "Delivery method is required (user stays on step 2)"
+  },
+  {
+    "id": "TD-FLOW-ORDER-034",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-020"
+    ],
+    "category": "invalid",
+    "description": "[Step 2: Delivery options] Delivery date missing",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Lenny Purdy"
+      },
+      {
+        "field": "step1.address",
+        "value": "6908 Elvie Loop"
+      },
+      {
+        "field": "step1.city",
+        "value": "South Osborneview"
+      },
+      {
+        "field": "step1.zip",
+        "value": "62110"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": "standard"
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": null
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": "Aureus versus ambitus."
+      },
+      {
+        "field": "step3.cardName",
+        "value": null
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": null
+      },
+      {
+        "field": "step3.expiry",
+        "value": null
+      },
+      {
+        "field": "step3.cvv",
+        "value": null
+      },
+      {
+        "field": "step4.terms",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "Delivery date is required (user stays on step 2)"
+  },
+  {
+    "id": "TD-FLOW-ORDER-035",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-022",
+      "TC-FLOW-ORDER-054"
+    ],
+    "category": "boundary",
+    "description": "[Step 2: Delivery options] Gift message (optional) at max (100 chars)",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Fernando Weissnat Sr."
+      },
+      {
+        "field": "step1.address",
+        "value": "5518 The Woodlands"
+      },
+      {
+        "field": "step1.city",
+        "value": "Riverton"
+      },
+      {
+        "field": "step1.zip",
+        "value": "46161"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": "standard"
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": "2026-12-20"
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      {
+        "field": "step3.cardName",
+        "value": "Fernando Weissnat Sr."
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "step3.expiry",
+        "value": "06/27"
+      },
+      {
+        "field": "step3.cvv",
+        "value": "823"
+      },
+      {
+        "field": "step4.terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null
+  },
+  {
+    "id": "TD-FLOW-ORDER-036",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-022",
+      "TC-FLOW-ORDER-054"
+    ],
+    "category": "boundary",
+    "description": "[Step 2: Delivery options] Gift message (optional) at max+1 (101 chars)",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Katlyn Franecki"
+      },
+      {
+        "field": "step1.address",
+        "value": "3296 Lindgren Radial"
+      },
+      {
+        "field": "step1.city",
+        "value": "Jenkinsside"
+      },
+      {
+        "field": "step1.zip",
+        "value": "65161"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": "standard"
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": "2026-12-31"
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      {
+        "field": "step3.cardName",
+        "value": null
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": null
+      },
+      {
+        "field": "step3.expiry",
+        "value": null
+      },
+      {
+        "field": "step3.cvv",
+        "value": null
+      },
+      {
+        "field": "step4.terms",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "At most 100 characters (user stays on step 2)"
+  },
+  {
+    "id": "TD-FLOW-ORDER-037",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-023"
+    ],
+    "category": "adversarial",
+    "description": "[Step 2: Delivery options] reflected XSS payload in Gift message (optional)",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Dr. Melinda Smith"
+      },
+      {
+        "field": "step1.address",
+        "value": "4741 W 9th Street"
+      },
+      {
+        "field": "step1.city",
+        "value": "Peggyside"
+      },
+      {
+        "field": "step1.zip",
+        "value": "20835"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": "standard"
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": "2026-12-20"
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": "<script>alert('xss')</script>"
+      },
+      {
+        "field": "step3.cardName",
+        "value": "Dr. Melinda Smith"
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "step3.expiry",
+        "value": "12/27"
+      },
+      {
+        "field": "step3.cvv",
+        "value": "303"
+      },
+      {
+        "field": "step4.terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": "Stored and rendered escaped (or rejected); no script execution or DB error"
+  },
+  {
+    "id": "TD-FLOW-ORDER-038",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-023"
+    ],
+    "category": "adversarial",
+    "description": "[Step 2: Delivery options] SQL injection payload in Gift message (optional)",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Magali Adams"
+      },
+      {
+        "field": "step1.address",
+        "value": "5087 McDermott Shore"
+      },
+      {
+        "field": "step1.city",
+        "value": "Connellychester"
+      },
+      {
+        "field": "step1.zip",
+        "value": "67118"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": "standard"
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": "2026-12-28"
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": "' OR '1'='1' --"
+      },
+      {
+        "field": "step3.cardName",
+        "value": "Magali Adams"
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "step3.expiry",
+        "value": "08/27"
+      },
+      {
+        "field": "step3.cvv",
+        "value": "249"
+      },
+      {
+        "field": "step4.terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": "Stored and rendered escaped (or rejected); no script execution or DB error"
+  },
+  {
+    "id": "TD-FLOW-ORDER-039",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-024"
+    ],
+    "category": "adversarial",
+    "description": "[Step 2: Delivery options] Unicode, RTL and emoji in Gift message (optional)",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Mr. Bartholome Hoppe"
+      },
+      {
+        "field": "step1.address",
+        "value": "362 Prospect Place"
+      },
+      {
+        "field": "step1.city",
+        "value": "West Cortney"
+      },
+      {
+        "field": "step1.zip",
+        "value": "52687"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": "standard"
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": "2026-12-15"
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": "Zoë 李 مرحبا 😀"
+      },
+      {
+        "field": "step3.cardName",
+        "value": "Mr. Bartholome Hoppe"
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "step3.expiry",
+        "value": "08/28"
+      },
+      {
+        "field": "step3.cvv",
+        "value": "063"
+      },
+      {
+        "field": "step4.terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null
+  },
+  {
+    "id": "TD-FLOW-ORDER-040",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-024"
+    ],
+    "category": "adversarial",
+    "description": "[Step 2: Delivery options] whitespace only in Gift message (optional)",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Dr. Frankie Zieme"
+      },
+      {
+        "field": "step1.address",
+        "value": "60093 The Green"
+      },
+      {
+        "field": "step1.city",
+        "value": "Yuba City"
+      },
+      {
+        "field": "step1.zip",
+        "value": "20410"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": "standard"
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": "2026-12-29"
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": "   "
+      },
+      {
+        "field": "step3.cardName",
+        "value": null
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": null
+      },
+      {
+        "field": "step3.expiry",
+        "value": null
+      },
+      {
+        "field": "step3.cvv",
+        "value": null
+      },
+      {
+        "field": "step4.terms",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "Validation error (user stays on step 2)"
+  },
+  {
+    "id": "TD-FLOW-ORDER-041",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-025"
+    ],
+    "category": "valid",
+    "description": "[Step 3: Payment] Fully valid record (happy path)",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Breanne Denesik"
+      },
+      {
+        "field": "step1.address",
+        "value": "28299 Schmeler Haven"
+      },
+      {
+        "field": "step1.city",
+        "value": "New Clovischester"
+      },
+      {
+        "field": "step1.zip",
+        "value": "22822"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": "standard"
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": "2026-12-05"
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": "Textor quis tandem argentum defungo consequatur."
+      },
+      {
+        "field": "step3.cardName",
+        "value": "Herman Hudson"
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "step3.expiry",
+        "value": "09/28"
+      },
+      {
+        "field": "step3.cvv",
+        "value": "993"
+      },
+      {
+        "field": "step4.terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null
+  },
+  {
+    "id": "TD-FLOW-ORDER-042",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-026"
+    ],
+    "category": "invalid",
+    "description": "[Step 3: Payment] All fields empty",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Dr. Jalen Metz III"
+      },
+      {
+        "field": "step1.address",
+        "value": "202 Vandervort Mall"
+      },
+      {
+        "field": "step1.city",
+        "value": "Krystelport"
+      },
+      {
+        "field": "step1.zip",
+        "value": "81042"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": "standard"
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": "2026-12-06"
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": "Amoveo pecus cicuta atavus crastinus."
+      },
+      {
+        "field": "step3.cardName",
+        "value": null
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": null
+      },
+      {
+        "field": "step3.expiry",
+        "value": null
+      },
+      {
+        "field": "step3.cvv",
+        "value": null
+      },
+      {
+        "field": "step4.terms",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "Required-field messages (user stays on step 3)"
+  },
+  {
+    "id": "TD-FLOW-ORDER-043",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-027"
+    ],
+    "category": "invalid",
+    "description": "[Step 3: Payment] Name on card missing",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Reta Ryan"
+      },
+      {
+        "field": "step1.address",
+        "value": "1969 Elwyn Streets"
+      },
+      {
+        "field": "step1.city",
+        "value": "Taylor"
+      },
+      {
+        "field": "step1.zip",
+        "value": "72290"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": "standard"
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": "2026-12-26"
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": "Qui vulariter color conforto aeternus."
+      },
+      {
+        "field": "step3.cardName",
+        "value": null
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "step3.expiry",
+        "value": "09/28"
+      },
+      {
+        "field": "step3.cvv",
+        "value": "046"
+      },
+      {
+        "field": "step4.terms",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "Name on card is required (user stays on step 3)"
+  },
+  {
+    "id": "TD-FLOW-ORDER-044",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-031",
+      "TC-FLOW-ORDER-055"
+    ],
+    "category": "boundary",
+    "description": "[Step 3: Payment] Name on card at max (40 chars)",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Brooke King-Kuvalis"
+      },
+      {
+        "field": "step1.address",
+        "value": "6775 The Mews"
+      },
+      {
+        "field": "step1.city",
+        "value": "Effertzchester"
+      },
+      {
+        "field": "step1.zip",
+        "value": "44889"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": "standard"
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": "2026-12-14"
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": "Cernuus aufero audacia congregatio curtus."
+      },
+      {
+        "field": "step3.cardName",
+        "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "step3.expiry",
+        "value": "01/29"
+      },
+      {
+        "field": "step3.cvv",
+        "value": "621"
+      },
+      {
+        "field": "step4.terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null
+  },
+  {
+    "id": "TD-FLOW-ORDER-045",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-031",
+      "TC-FLOW-ORDER-055"
+    ],
+    "category": "boundary",
+    "description": "[Step 3: Payment] Name on card at max+1 (41 chars)",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Sophia Reynolds"
+      },
+      {
+        "field": "step1.address",
+        "value": "856 Lake Drive"
+      },
+      {
+        "field": "step1.city",
+        "value": "North Brandyn"
+      },
+      {
+        "field": "step1.zip",
+        "value": "54192"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": "standard"
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": "2026-12-07"
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": "Tactus adduco soluta exercitationem amet."
+      },
+      {
+        "field": "step3.cardName",
+        "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "step3.expiry",
+        "value": "06/29"
+      },
+      {
+        "field": "step3.cvv",
+        "value": "107"
+      },
+      {
+        "field": "step4.terms",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "At most 40 characters (user stays on step 3)"
+  },
+  {
+    "id": "TD-FLOW-ORDER-046",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-028"
+    ],
+    "category": "invalid",
+    "description": "[Step 3: Payment] Card number missing",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Jenifer Morar"
+      },
+      {
+        "field": "step1.address",
+        "value": "4884 Harber Estates"
+      },
+      {
+        "field": "step1.city",
+        "value": "South Cristinabury"
+      },
+      {
+        "field": "step1.zip",
+        "value": "88343"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": "standard"
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": "2027-01-02"
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": "Victoria stella exercitationem."
+      },
+      {
+        "field": "step3.cardName",
+        "value": "Ronald Willms"
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": null
+      },
+      {
+        "field": "step3.expiry",
+        "value": "05/28"
+      },
+      {
+        "field": "step3.cvv",
+        "value": "415"
+      },
+      {
+        "field": "step4.terms",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "Card number is required (user stays on step 3)"
+  },
+  {
+    "id": "TD-FLOW-ORDER-047",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-032"
+    ],
+    "category": "invalid",
+    "description": "[Step 3: Payment] Card number: fails Luhn check",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Michale Hermann"
+      },
+      {
+        "field": "step1.address",
+        "value": "8863 Ida Points"
+      },
+      {
+        "field": "step1.city",
+        "value": "Davisville"
+      },
+      {
+        "field": "step1.zip",
+        "value": "80418"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": "standard"
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": "2026-12-22"
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": "Desipio suus vitae."
+      },
+      {
+        "field": "step3.cardName",
+        "value": "Linnie Hermann"
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": "1234567890123456"
+      },
+      {
+        "field": "step3.expiry",
+        "value": "01/27"
+      },
+      {
+        "field": "step3.cvv",
+        "value": "406"
+      },
+      {
+        "field": "step4.terms",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "Invalid Card number (user stays on step 3)"
+  },
+  {
+    "id": "TD-FLOW-ORDER-048",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-029"
+    ],
+    "category": "invalid",
+    "description": "[Step 3: Payment] Expiry (MM/YY) missing",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Regina Sipes"
+      },
+      {
+        "field": "step1.address",
+        "value": "439 Jedediah Garden"
+      },
+      {
+        "field": "step1.city",
+        "value": "Edithtown"
+      },
+      {
+        "field": "step1.zip",
+        "value": "99373"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": "standard"
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": "2026-12-25"
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": "Vindico cubo terra cena vulariter acies."
+      },
+      {
+        "field": "step3.cardName",
+        "value": "Merritt Stracke I"
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "step3.expiry",
+        "value": null
+      },
+      {
+        "field": "step3.cvv",
+        "value": "289"
+      },
+      {
+        "field": "step4.terms",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "Expiry (MM/YY) is required (user stays on step 3)"
+  },
+  {
+    "id": "TD-FLOW-ORDER-049",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-033"
+    ],
+    "category": "invalid",
+    "description": "[Step 3: Payment] Expiry (MM/YY): invalid month and past year",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Caroline Rosenbaum Jr."
+      },
+      {
+        "field": "step1.address",
+        "value": "1066 Rochelle Wall"
+      },
+      {
+        "field": "step1.city",
+        "value": "East Jammieton"
+      },
+      {
+        "field": "step1.zip",
+        "value": "05305"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": "standard"
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": "2026-12-05"
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": "Cohibeo adhaero odio cubicularis voluptate illum."
+      },
+      {
+        "field": "step3.cardName",
+        "value": "Marion Kohler-Stamm"
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "step3.expiry",
+        "value": "13/20"
+      },
+      {
+        "field": "step3.cvv",
+        "value": "098"
+      },
+      {
+        "field": "step4.terms",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "Invalid Expiry (MM/YY) (user stays on step 3)"
+  },
+  {
+    "id": "TD-FLOW-ORDER-050",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-030"
+    ],
+    "category": "invalid",
+    "description": "[Step 3: Payment] CVV missing",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Ramona Boyer"
+      },
+      {
+        "field": "step1.address",
+        "value": "8027 Eva Hollow"
+      },
+      {
+        "field": "step1.city",
+        "value": "Petrafort"
+      },
+      {
+        "field": "step1.zip",
+        "value": "11234"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": "standard"
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": "2026-12-25"
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": "Adeo cruciamentum subiungo."
+      },
+      {
+        "field": "step3.cardName",
+        "value": "Asa Bernier"
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "step3.expiry",
+        "value": "08/27"
+      },
+      {
+        "field": "step3.cvv",
+        "value": null
+      },
+      {
+        "field": "step4.terms",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "CVV is required (user stays on step 3)"
+  },
+  {
+    "id": "TD-FLOW-ORDER-051",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-034",
+      "TC-FLOW-ORDER-055"
+    ],
+    "category": "boundary",
+    "description": "[Step 3: Payment] CVV at max (4 chars)",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Robert Crist"
+      },
+      {
+        "field": "step1.address",
+        "value": "7209 Pink Plains"
+      },
+      {
+        "field": "step1.city",
+        "value": "Irwinfurt"
+      },
+      {
+        "field": "step1.zip",
+        "value": "44358"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": "standard"
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": "2026-12-11"
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": "Strenuus trans iure tergum acceptus toties."
+      },
+      {
+        "field": "step3.cardName",
+        "value": "Vita Wisoky"
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "step3.expiry",
+        "value": "10/27"
+      },
+      {
+        "field": "step3.cvv",
+        "value": "9999"
+      },
+      {
+        "field": "step4.terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null
+  },
+  {
+    "id": "TD-FLOW-ORDER-052",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-034",
+      "TC-FLOW-ORDER-055"
+    ],
+    "category": "boundary",
+    "description": "[Step 3: Payment] CVV at max+1 (5 chars)",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Rudolph Padberg"
+      },
+      {
+        "field": "step1.address",
+        "value": "7542 E 6th Avenue"
+      },
+      {
+        "field": "step1.city",
+        "value": "Rogahnburgh"
+      },
+      {
+        "field": "step1.zip",
+        "value": "01680"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": "standard"
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": "2026-12-27"
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": "Demum vestrum conatus delego."
+      },
+      {
+        "field": "step3.cardName",
+        "value": "Dianne Pacocha"
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "step3.expiry",
+        "value": "07/27"
+      },
+      {
+        "field": "step3.cvv",
+        "value": "99999"
+      },
+      {
+        "field": "step4.terms",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "At most 4 characters (user stays on step 3)"
+  },
+  {
+    "id": "TD-FLOW-ORDER-053",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-035"
+    ],
+    "category": "invalid",
+    "description": "[Step 3: Payment] CVV: too few digits",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Sterling Maggio"
+      },
+      {
+        "field": "step1.address",
+        "value": "16394 Jermain Ramp"
+      },
+      {
+        "field": "step1.city",
+        "value": "San Mateo"
+      },
+      {
+        "field": "step1.zip",
+        "value": "66920"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": "standard"
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": "2026-12-13"
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": "Somniculosus reiciendis optio."
+      },
+      {
+        "field": "step3.cardName",
+        "value": "Benny Gutmann"
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "step3.expiry",
+        "value": "05/29"
+      },
+      {
+        "field": "step3.cvv",
+        "value": "12"
+      },
+      {
+        "field": "step4.terms",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "Invalid CVV (user stays on step 3)"
+  },
+  {
+    "id": "TD-FLOW-ORDER-054",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-036"
+    ],
+    "category": "adversarial",
+    "description": "[Step 3: Payment] reflected XSS payload in Name on card",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Gilbert Satterfield"
+      },
+      {
+        "field": "step1.address",
+        "value": "73205 West Street"
+      },
+      {
+        "field": "step1.city",
+        "value": "Jonatanbury"
+      },
+      {
+        "field": "step1.zip",
+        "value": "63203"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": "standard"
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": "2026-12-08"
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": "Votum decor exercitationem."
+      },
+      {
+        "field": "step3.cardName",
+        "value": "<script>alert('xss')</script>"
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "step3.expiry",
+        "value": "11/27"
+      },
+      {
+        "field": "step3.cvv",
+        "value": "804"
+      },
+      {
+        "field": "step4.terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": "Stored and rendered escaped (or rejected); no script execution or DB error"
+  },
+  {
+    "id": "TD-FLOW-ORDER-055",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-036"
+    ],
+    "category": "adversarial",
+    "description": "[Step 3: Payment] SQL injection payload in Name on card",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Bethany Pouros"
+      },
+      {
+        "field": "step1.address",
+        "value": "847 Graham Knolls"
+      },
+      {
+        "field": "step1.city",
+        "value": "Cassinworth"
+      },
+      {
+        "field": "step1.zip",
+        "value": "14550"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": "standard"
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": "2026-12-07"
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": "Occaecati illum canis."
+      },
+      {
+        "field": "step3.cardName",
+        "value": "' OR '1'='1' --"
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "step3.expiry",
+        "value": "06/29"
+      },
+      {
+        "field": "step3.cvv",
+        "value": "983"
+      },
+      {
+        "field": "step4.terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": "Stored and rendered escaped (or rejected); no script execution or DB error"
+  },
+  {
+    "id": "TD-FLOW-ORDER-056",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-037"
+    ],
+    "category": "adversarial",
+    "description": "[Step 3: Payment] Unicode, RTL and emoji in Name on card",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Francisco Konopelski"
+      },
+      {
+        "field": "step1.address",
+        "value": "639 Nettie Ramp"
+      },
+      {
+        "field": "step1.city",
+        "value": "Lake Jeanette"
+      },
+      {
+        "field": "step1.zip",
+        "value": "49215"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": "standard"
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": "2027-01-03"
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": "Aduro confido dicta arx."
+      },
+      {
+        "field": "step3.cardName",
+        "value": "Zoë 李 مرحبا 😀"
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "step3.expiry",
+        "value": "02/28"
+      },
+      {
+        "field": "step3.cvv",
+        "value": "347"
+      },
+      {
+        "field": "step4.terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null
+  },
+  {
+    "id": "TD-FLOW-ORDER-057",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-037"
+    ],
+    "category": "adversarial",
+    "description": "[Step 3: Payment] whitespace only in Name on card",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Amira Weimann"
+      },
+      {
+        "field": "step1.address",
+        "value": "246 Cassin Hollow"
+      },
+      {
+        "field": "step1.city",
+        "value": "Lake Kylastead"
+      },
+      {
+        "field": "step1.zip",
+        "value": "85385"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": "standard"
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": "2026-12-07"
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": "Ver crustulum clibanus arbitro argentum."
+      },
+      {
+        "field": "step3.cardName",
+        "value": "   "
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "step3.expiry",
+        "value": "05/28"
+      },
+      {
+        "field": "step3.cvv",
+        "value": "625"
+      },
+      {
+        "field": "step4.terms",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "Validation error (user stays on step 3)"
+  },
+  {
+    "id": "TD-FLOW-ORDER-058",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-038"
+    ],
+    "category": "valid",
+    "description": "[Step 4: Review your order] Fully valid record (happy path)",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Doug Casper DVM"
+      },
+      {
+        "field": "step1.address",
+        "value": "70455 S 2nd Street"
+      },
+      {
+        "field": "step1.city",
+        "value": "Alexisworth"
+      },
+      {
+        "field": "step1.zip",
+        "value": "08214"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": "standard"
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": "2026-12-24"
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": "Adopto patruus veniam crebro."
+      },
+      {
+        "field": "step3.cardName",
+        "value": "Doug Casper DVM"
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "step3.expiry",
+        "value": "12/27"
+      },
+      {
+        "field": "step3.cvv",
+        "value": "758"
+      },
+      {
+        "field": "step4.terms",
+        "value": "true"
+      }
+    ],
+    "expectedOutcome": "accept",
+    "expectedMessage": null
+  },
+  {
+    "id": "TD-FLOW-ORDER-059",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-039"
+    ],
+    "category": "invalid",
+    "description": "[Step 4: Review your order] All fields empty",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Kevin Williamson"
+      },
+      {
+        "field": "step1.address",
+        "value": "2651 Jeremie Fall"
+      },
+      {
+        "field": "step1.city",
+        "value": "Cruickshankberg"
+      },
+      {
+        "field": "step1.zip",
+        "value": "23035"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": "standard"
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": "2026-12-19"
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": "Tumultus arbustum dicta aduro."
+      },
+      {
+        "field": "step3.cardName",
+        "value": "Kevin Williamson"
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "step3.expiry",
+        "value": "03/27"
+      },
+      {
+        "field": "step3.cvv",
+        "value": "015"
+      },
+      {
+        "field": "step4.terms",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "Required-field messages (user stays on step 4)"
+  },
+  {
+    "id": "TD-FLOW-ORDER-060",
+    "formId": "order",
+    "testCaseIds": [
+      "TC-FLOW-ORDER-040"
+    ],
+    "category": "invalid",
+    "description": "[Step 4: Review your order] I agree to the terms of sale missing",
+    "values": [
+      {
+        "field": "step1.fullName",
+        "value": "Uriah Gulgowski"
+      },
+      {
+        "field": "step1.address",
+        "value": "21523 S Broad Street"
+      },
+      {
+        "field": "step1.city",
+        "value": "Carson"
+      },
+      {
+        "field": "step1.zip",
+        "value": "35006"
+      },
+      {
+        "field": "step1.country",
+        "value": "US"
+      },
+      {
+        "field": "step2.deliveryMethod",
+        "value": "standard"
+      },
+      {
+        "field": "step2.deliveryDate",
+        "value": "2026-12-24"
+      },
+      {
+        "field": "step2.giftMessage",
+        "value": "Depraedor cupressus acervus condico."
+      },
+      {
+        "field": "step3.cardName",
+        "value": "Uriah Gulgowski"
+      },
+      {
+        "field": "step3.cardNumber",
+        "value": "4111111111111111"
+      },
+      {
+        "field": "step3.expiry",
+        "value": "02/28"
+      },
+      {
+        "field": "step3.cvv",
+        "value": "201"
+      },
+      {
+        "field": "step4.terms",
+        "value": null
+      }
+    ],
+    "expectedOutcome": "reject",
+    "expectedMessage": "I agree to the terms of sale is required (user stays on step 4)"
   }
 ]

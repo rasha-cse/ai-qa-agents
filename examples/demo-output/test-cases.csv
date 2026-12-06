@@ -89,7 +89,7 @@ TC-SIGNUP-020,signup-form,Create your account: form is usable with keyboard and 
 4. Check labels and error announcements with a screen reader","Every field has a visible label, focus order is logical, and errors are announced and linked to their fields",fullName | email | password | confirmPassword | country | zip | dob | terms,None,,a11y | wcag
 TC-SIGNUP-021,signup-form,Exploration finding: Client/server limit mismatch: the server rejected (HTTP 422) values at the client maxlengt,integration,P1,Create your account page is reachable,"1. Open http://localhost:4000/signup
 2. Reproduce the behaviour seen during exploration (see expected result)
-3. Compare UI validation with the API response","Client and server rules agree. Observed: Client/server limit mismatch: the server rejected (HTTP 422) values at the client maxlength. Response: {""errors"":[""Full name must be at most 40 characters.""]}",,Data reproducing the finding,TD-SIGNUP-011 | TD-SIGNUP-012,finding | client-server-mismatch
+3. Compare UI validation with the API response",Client and server rules agree. Observed: Client/server limit mismatch: the server rejected (HTTP 422) values at the client maxlength. Message: Full name must be at most 40 characters.,,Data reproducing the finding,TD-SIGNUP-011 | TD-SIGNUP-012,finding | client-server-mismatch
 TC-CHECKOUT-001,checkout-form,Checkout: submit with all valid data,functional,P1,Checkout page is reachable,"1. Open http://localhost:4000/checkout
 2. Fill every field with valid data
 3. Click the submit button",Submission succeeds and a success confirmation is shown,product | quantity | cardName | cardNumber | expiry | cvv | coupon,One fully valid record,TD-CHECKOUT-001,smoke | happy-path
@@ -151,3 +151,173 @@ TC-CHECKOUT-019,checkout-form,Checkout: form is usable with keyboard and screen 
 2. Tab through every field and the submit button
 3. Trigger a validation error
 4. Check labels and error announcements with a screen reader","Every field has a visible label, focus order is logical, and errors are announced and linked to their fields",product | quantity | cardName | cardNumber | expiry | cvv | coupon,None,,a11y | wcag
+TC-CHECKOUT-020,checkout-form,Exploration finding: Server-side length check missing: the server accepted values longer than the browser's max,integration,P1,Checkout page is reachable,"1. Open http://localhost:4000/checkout
+2. Reproduce the behaviour seen during exploration (see expected result)
+3. Compare UI validation with the API response","Client and server rules agree. Observed: Server-side length check missing: the server accepted values longer than the browser's maxlength for: cardName. Anything that bypasses the browser (API calls, scripts) can store over-long data",,Data reproducing the finding,TD-CHECKOUT-016 | TD-CHECKOUT-017 | TD-CHECKOUT-023 | TD-CHECKOUT-024 | TD-CHECKOUT-026,finding | client-server-mismatch
+TC-FLOW-ORDER-001,order,Order: complete the whole flow with valid data,functional,P1,"Start a new session (no earlier progress in ""Order"")","1. Open http://localhost:4000/order/shipping
+2. Step 1 – Shipping address: fill every field with valid data, then continue
+3. Step 2 – Delivery options: fill every field with valid data, then continue
+4. Step 3 – Payment: fill every field with valid data, then continue
+5. Step 4 – Review your order: fill every field with valid data, then continue",Each step moves to the next and the flow ends on: Thank you for your order! (/order/review),step1.fullName | step1.address | step1.city | step1.zip | step1.country | step2.deliveryMethod | step2.deliveryDate | step2.giftMessage | step3.cardName | step3.cardNumber | step3.expiry | step3.cvv | step4.terms,One valid journey covering every step,TD-FLOW-ORDER-001,e2e | happy-path | smoke
+TC-FLOW-ORDER-002,order,Order: complete the flow with required fields only,functional,P2,"Start a new session (no earlier progress in ""Order"")","1. Open http://localhost:4000/order/shipping
+2. Step 1 – Shipping address: fill only the required fields, then continue
+3. Step 2 – Delivery options: fill only the required fields, then continue
+4. Step 3 – Payment: fill only the required fields, then continue
+5. Step 4 – Review your order: fill only the required fields, then continue",The flow completes without optional data and ends on: Thank you for your order! (/order/review),step1.fullName | step1.address | step1.city | step1.zip | step1.country | step2.deliveryMethod | step2.deliveryDate | step3.cardName | step3.cardNumber | step3.expiry | step3.cvv | step4.terms,One journey with only required fields,TD-FLOW-ORDER-004,e2e | minimal
+TC-FLOW-ORDER-003,order,[Step 1: Shipping address] Submit with all valid data,functional,P1,"Start a new session (no earlier progress in ""Order"")","1. Open http://localhost:4000/order/shipping
+2. Fill every field with valid data
+3. Click the submit button",Submission succeeds and a success confirmation is shown,step1.fullName | step1.address | step1.city | step1.zip | step1.country,One fully valid record,TD-FLOW-ORDER-005,smoke | happy-path | step:1
+TC-FLOW-ORDER-004,order,[Step 1: Shipping address] Submit with all fields empty,negative,P1,"Start a new session (no earlier progress in ""Order"")","1. Open http://localhost:4000/order/shipping
+2. Leave all fields empty
+3. Click the submit button","Submission is blocked and required messages are shown for: Full name, Street address, City, ZIP code, Country; the user stays on step 1",step1.fullName | step1.address | step1.city | step1.zip | step1.country,A record with every field empty,TD-FLOW-ORDER-011,validation | step:1
+TC-FLOW-ORDER-005,order,[Step 1: Shipping address] Full name: required field left empty,negative,P2,"Start a new session (no earlier progress in ""Order"")","1. Open http://localhost:4000/order/shipping
+2. Fill all fields with valid data except leave ""Full name"" empty
+3. Click the submit button","A required-field error is shown for ""Full name"" and nothing is saved; the user stays on step 1",step1.fullName,Valid record with fullName empty,TD-FLOW-ORDER-012,validation | required | step:1
+TC-FLOW-ORDER-006,order,[Step 1: Shipping address] Street address: required field left empty,negative,P2,"Start a new session (no earlier progress in ""Order"")","1. Open http://localhost:4000/order/shipping
+2. Fill all fields with valid data except leave ""Street address"" empty
+3. Click the submit button","A required-field error is shown for ""Street address"" and nothing is saved; the user stays on step 1",step1.address,Valid record with address empty,TD-FLOW-ORDER-015,validation | required | step:1
+TC-FLOW-ORDER-007,order,[Step 1: Shipping address] City: required field left empty,negative,P2,"Start a new session (no earlier progress in ""Order"")","1. Open http://localhost:4000/order/shipping
+2. Fill all fields with valid data except leave ""City"" empty
+3. Click the submit button","A required-field error is shown for ""City"" and nothing is saved; the user stays on step 1",step1.city,Valid record with city empty,TD-FLOW-ORDER-018,validation | required | step:1
+TC-FLOW-ORDER-008,order,[Step 1: Shipping address] ZIP code: required field left empty,negative,P2,"Start a new session (no earlier progress in ""Order"")","1. Open http://localhost:4000/order/shipping
+2. Fill all fields with valid data except leave ""ZIP code"" empty
+3. Click the submit button","A required-field error is shown for ""ZIP code"" and nothing is saved; the user stays on step 1",step1.zip,Valid record with zip empty,TD-FLOW-ORDER-021,validation | required | step:1
+TC-FLOW-ORDER-009,order,[Step 1: Shipping address] Country: required field left empty,negative,P2,"Start a new session (no earlier progress in ""Order"")","1. Open http://localhost:4000/order/shipping
+2. Fill all fields with valid data except leave ""Country"" empty
+3. Click the submit button","A required-field error is shown for ""Country"" and nothing is saved; the user stays on step 1",step1.country,Valid record with country empty,TD-FLOW-ORDER-023,validation | required | step:1
+TC-FLOW-ORDER-010,order,[Step 1: Shipping address] Full name: length boundaries around maximum 40,boundary,P2,"Start a new session (no earlier progress in ""Order"")","1. Open http://localhost:4000/order/shipping
+2. Enter exactly 40 characters in ""Full name"" and submit
+3. Try to enter 41 characters",40 characters is accepted end-to-end (UI and API); input beyond 40 is prevented or rejected,step1.fullName,fullName at max and max+1 length,TD-FLOW-ORDER-013 | TD-FLOW-ORDER-014,boundary | step:1
+TC-FLOW-ORDER-011,order,[Step 1: Shipping address] Street address: length boundaries around maximum 80,boundary,P2,"Start a new session (no earlier progress in ""Order"")","1. Open http://localhost:4000/order/shipping
+2. Enter exactly 80 characters in ""Street address"" and submit
+3. Try to enter 81 characters",80 characters is accepted end-to-end (UI and API); input beyond 80 is prevented or rejected,step1.address,address at max and max+1 length,TD-FLOW-ORDER-016 | TD-FLOW-ORDER-017,boundary | step:1
+TC-FLOW-ORDER-012,order,[Step 1: Shipping address] City: length boundaries around maximum 40,boundary,P2,"Start a new session (no earlier progress in ""Order"")","1. Open http://localhost:4000/order/shipping
+2. Enter exactly 40 characters in ""City"" and submit
+3. Try to enter 41 characters",40 characters is accepted end-to-end (UI and API); input beyond 40 is prevented or rejected,step1.city,city at max and max+1 length,TD-FLOW-ORDER-019 | TD-FLOW-ORDER-020,boundary | step:1
+TC-FLOW-ORDER-013,order,[Step 1: Shipping address] ZIP code: invalid format is rejected,negative,P2,"Start a new session (no earlier progress in ""Order"")","1. Open http://localhost:4000/order/shipping
+2. Enter an invalid postal code in ""ZIP code""
+3. Fill other fields validly
+4. Click the submit button","A clear format error is shown for ""ZIP code"" (Must match /[0-9]{5}/; ZIP code must be 5 digits; ZIP code</label><input id=); the user stays on step 1",step1.zip,Invalid postal_code value for zip,TD-FLOW-ORDER-022,validation | format | step:1
+TC-FLOW-ORDER-014,order,[Step 1: Shipping address] Each allowed option can be submitted,functional,P3,"Start a new session (no earlier progress in ""Order"")","1. Open http://localhost:4000/order/shipping
+2. Submit once for each option of ""Country"": US, CA, UK, BD, IN",Every option is accepted and stored correctly,step1.country,One valid record per country option,TD-FLOW-ORDER-006 | TD-FLOW-ORDER-007 | TD-FLOW-ORDER-008 | TD-FLOW-ORDER-009 | TD-FLOW-ORDER-010,options | step:1
+TC-FLOW-ORDER-015,order,[Step 1: Shipping address] Script and SQL injection payloads are handled safely,security,P1,"Start a new session (no earlier progress in ""Order"")","1. Open http://localhost:4000/order/shipping
+2. Enter XSS and SQL injection payloads into: Full name, Street address, City
+3. Click the submit button
+4. Inspect the page and any page that displays the saved data",Payloads are rejected or stored and displayed escaped; no script runs and no database error is exposed,step1.fullName | step1.address | step1.city,Adversarial payloads for text fields,TD-FLOW-ORDER-024 | TD-FLOW-ORDER-025,security | owasp | step:1
+TC-FLOW-ORDER-016,order,[Step 1: Shipping address] Unicode and emoji input,functional,P3,"Start a new session (no earlier progress in ""Order"")","1. Open http://localhost:4000/order/shipping
+2. Enter names/text with accents, CJK, RTL script and emoji
+3. Click the submit button",Input is accepted (or rejected with a clear message) and stored without corruption,step1.fullName | step1.address | step1.city,Unicode values for text fields,TD-FLOW-ORDER-026 | TD-FLOW-ORDER-027,i18n | step:1
+TC-FLOW-ORDER-017,order,[Step 2: Delivery options] Submit with all valid data,functional,P1,"Start a new session (no earlier progress in ""Order"") | Steps 1–1 completed with valid data","1. Open http://localhost:4000/order/shipping and complete steps 1–1 with valid data
+2. Fill every field with valid data
+3. Click the submit button",Submission succeeds and a success confirmation is shown,step2.deliveryMethod | step2.deliveryDate | step2.giftMessage,One fully valid record,TD-FLOW-ORDER-028,smoke | happy-path | step:2
+TC-FLOW-ORDER-018,order,[Step 2: Delivery options] Submit with all fields empty,negative,P1,"Start a new session (no earlier progress in ""Order"") | Steps 1–1 completed with valid data","1. Open http://localhost:4000/order/shipping and complete steps 1–1 with valid data
+2. Leave all fields empty
+3. Click the submit button","Submission is blocked and required messages are shown for: Delivery method, Delivery date; the user stays on step 2",step2.deliveryMethod | step2.deliveryDate,A record with every field empty,TD-FLOW-ORDER-032,validation | step:2
+TC-FLOW-ORDER-019,order,[Step 2: Delivery options] Delivery method: required field left empty,negative,P2,"Start a new session (no earlier progress in ""Order"") | Steps 1–1 completed with valid data","1. Open http://localhost:4000/order/shipping and complete steps 1–1 with valid data
+2. Fill all fields with valid data except leave ""Delivery method"" empty
+3. Click the submit button","A required-field error is shown for ""Delivery method"" and nothing is saved; the user stays on step 2",step2.deliveryMethod,Valid record with deliveryMethod empty,TD-FLOW-ORDER-033,validation | required | step:2
+TC-FLOW-ORDER-020,order,[Step 2: Delivery options] Delivery date: required field left empty,negative,P2,"Start a new session (no earlier progress in ""Order"") | Steps 1–1 completed with valid data","1. Open http://localhost:4000/order/shipping and complete steps 1–1 with valid data
+2. Fill all fields with valid data except leave ""Delivery date"" empty
+3. Click the submit button","A required-field error is shown for ""Delivery date"" and nothing is saved; the user stays on step 2",step2.deliveryDate,Valid record with deliveryDate empty,TD-FLOW-ORDER-034,validation | required | step:2
+TC-FLOW-ORDER-021,order,[Step 2: Delivery options] Each allowed option can be submitted,functional,P3,"Start a new session (no earlier progress in ""Order"") | Steps 1–1 completed with valid data","1. Open http://localhost:4000/order/shipping and complete steps 1–1 with valid data
+2. Submit once for each option of ""Delivery method"": standard, express, pickup",Every option is accepted and stored correctly,step2.deliveryMethod,One valid record per deliveryMethod option,TD-FLOW-ORDER-029 | TD-FLOW-ORDER-030 | TD-FLOW-ORDER-031,options | step:2
+TC-FLOW-ORDER-022,order,[Step 2: Delivery options] Gift message (optional): length boundaries around maximum 100,boundary,P2,"Start a new session (no earlier progress in ""Order"") | Steps 1–1 completed with valid data","1. Open http://localhost:4000/order/shipping and complete steps 1–1 with valid data
+2. Enter exactly 100 characters in ""Gift message (optional)"" and submit
+3. Try to enter 101 characters",100 characters is accepted end-to-end (UI and API); input beyond 100 is prevented or rejected,step2.giftMessage,giftMessage at max and max+1 length,TD-FLOW-ORDER-035 | TD-FLOW-ORDER-036,boundary | step:2
+TC-FLOW-ORDER-023,order,[Step 2: Delivery options] Script and SQL injection payloads are handled safely,security,P1,"Start a new session (no earlier progress in ""Order"") | Steps 1–1 completed with valid data","1. Open http://localhost:4000/order/shipping and complete steps 1–1 with valid data
+2. Enter XSS and SQL injection payloads into: Gift message (optional)
+3. Click the submit button
+4. Inspect the page and any page that displays the saved data",Payloads are rejected or stored and displayed escaped; no script runs and no database error is exposed,step2.giftMessage,Adversarial payloads for text fields,TD-FLOW-ORDER-037 | TD-FLOW-ORDER-038,security | owasp | step:2
+TC-FLOW-ORDER-024,order,[Step 2: Delivery options] Unicode and emoji input,functional,P3,"Start a new session (no earlier progress in ""Order"") | Steps 1–1 completed with valid data","1. Open http://localhost:4000/order/shipping and complete steps 1–1 with valid data
+2. Enter names/text with accents, CJK, RTL script and emoji
+3. Click the submit button",Input is accepted (or rejected with a clear message) and stored without corruption,step2.giftMessage,Unicode values for text fields,TD-FLOW-ORDER-039 | TD-FLOW-ORDER-040,i18n | step:2
+TC-FLOW-ORDER-025,order,[Step 3: Payment] Submit with all valid data,functional,P1,"Start a new session (no earlier progress in ""Order"") | Steps 1–2 completed with valid data","1. Open http://localhost:4000/order/shipping and complete steps 1–2 with valid data
+2. Fill every field with valid data
+3. Click the submit button",Submission succeeds and a success confirmation is shown,step3.cardName | step3.cardNumber | step3.expiry | step3.cvv,One fully valid record,TD-FLOW-ORDER-041,smoke | happy-path | step:3
+TC-FLOW-ORDER-026,order,[Step 3: Payment] Submit with all fields empty,negative,P1,"Start a new session (no earlier progress in ""Order"") | Steps 1–2 completed with valid data","1. Open http://localhost:4000/order/shipping and complete steps 1–2 with valid data
+2. Leave all fields empty
+3. Click the submit button","Submission is blocked and required messages are shown for: Name on card, Card number, Expiry (MM/YY), CVV; the user stays on step 3",step3.cardName | step3.cardNumber | step3.expiry | step3.cvv,A record with every field empty,TD-FLOW-ORDER-042,validation | step:3
+TC-FLOW-ORDER-027,order,[Step 3: Payment] Name on card: required field left empty,negative,P2,"Start a new session (no earlier progress in ""Order"") | Steps 1–2 completed with valid data","1. Open http://localhost:4000/order/shipping and complete steps 1–2 with valid data
+2. Fill all fields with valid data except leave ""Name on card"" empty
+3. Click the submit button","A required-field error is shown for ""Name on card"" and nothing is saved; the user stays on step 3",step3.cardName,Valid record with cardName empty,TD-FLOW-ORDER-043,validation | required | step:3
+TC-FLOW-ORDER-028,order,[Step 3: Payment] Card number: required field left empty,negative,P2,"Start a new session (no earlier progress in ""Order"") | Steps 1–2 completed with valid data","1. Open http://localhost:4000/order/shipping and complete steps 1–2 with valid data
+2. Fill all fields with valid data except leave ""Card number"" empty
+3. Click the submit button","A required-field error is shown for ""Card number"" and nothing is saved; the user stays on step 3",step3.cardNumber,Valid record with cardNumber empty,TD-FLOW-ORDER-046,validation | required | step:3
+TC-FLOW-ORDER-029,order,[Step 3: Payment] Expiry (MM/YY): required field left empty,negative,P2,"Start a new session (no earlier progress in ""Order"") | Steps 1–2 completed with valid data","1. Open http://localhost:4000/order/shipping and complete steps 1–2 with valid data
+2. Fill all fields with valid data except leave ""Expiry (MM/YY)"" empty
+3. Click the submit button","A required-field error is shown for ""Expiry (MM/YY)"" and nothing is saved; the user stays on step 3",step3.expiry,Valid record with expiry empty,TD-FLOW-ORDER-048,validation | required | step:3
+TC-FLOW-ORDER-030,order,[Step 3: Payment] CVV: required field left empty,negative,P2,"Start a new session (no earlier progress in ""Order"") | Steps 1–2 completed with valid data","1. Open http://localhost:4000/order/shipping and complete steps 1–2 with valid data
+2. Fill all fields with valid data except leave ""CVV"" empty
+3. Click the submit button","A required-field error is shown for ""CVV"" and nothing is saved; the user stays on step 3",step3.cvv,Valid record with cvv empty,TD-FLOW-ORDER-050,validation | required | step:3
+TC-FLOW-ORDER-031,order,[Step 3: Payment] Name on card: length boundaries around maximum 40,boundary,P2,"Start a new session (no earlier progress in ""Order"") | Steps 1–2 completed with valid data","1. Open http://localhost:4000/order/shipping and complete steps 1–2 with valid data
+2. Enter exactly 40 characters in ""Name on card"" and submit
+3. Try to enter 41 characters",40 characters is accepted end-to-end (UI and API); input beyond 40 is prevented or rejected,step3.cardName,cardName at max and max+1 length,TD-FLOW-ORDER-044 | TD-FLOW-ORDER-045,boundary | step:3
+TC-FLOW-ORDER-032,order,[Step 3: Payment] Card number: invalid format is rejected,negative,P2,"Start a new session (no earlier progress in ""Order"") | Steps 1–2 completed with valid data","1. Open http://localhost:4000/order/shipping and complete steps 1–2 with valid data
+2. Enter an invalid card number in ""Card number""
+3. Fill other fields validly
+4. Click the submit button","A clear format error is shown for ""Card number"" (Must match /[0-9]{16}/; Card number is invalid); the user stays on step 3",step3.cardNumber,Invalid card_number value for cardNumber,TD-FLOW-ORDER-047,validation | format | step:3
+TC-FLOW-ORDER-033,order,[Step 3: Payment] Expiry (MM/YY): invalid format is rejected,negative,P2,"Start a new session (no earlier progress in ""Order"") | Steps 1–2 completed with valid data","1. Open http://localhost:4000/order/shipping and complete steps 1–2 with valid data
+2. Enter an invalid card expiry in ""Expiry (MM/YY)""
+3. Fill other fields validly
+4. Click the submit button","A clear format error is shown for ""Expiry (MM/YY)"" (Must match /(0[1-9]|1[0-2])/[0-9]{2}/; Expiry (MM/YY)</label><input id=); the user stays on step 3",step3.expiry,Invalid card_expiry value for expiry,TD-FLOW-ORDER-049,validation | format | step:3
+TC-FLOW-ORDER-034,order,[Step 3: Payment] CVV: length boundaries around maximum 4,boundary,P2,"Start a new session (no earlier progress in ""Order"") | Steps 1–2 completed with valid data","1. Open http://localhost:4000/order/shipping and complete steps 1–2 with valid data
+2. Enter exactly 4 characters in ""CVV"" and submit
+3. Try to enter 5 characters",4 characters is accepted end-to-end (UI and API); input beyond 4 is prevented or rejected,step3.cvv,cvv at max and max+1 length,TD-FLOW-ORDER-051 | TD-FLOW-ORDER-052,boundary | step:3
+TC-FLOW-ORDER-035,order,[Step 3: Payment] CVV: invalid format is rejected,negative,P2,"Start a new session (no earlier progress in ""Order"") | Steps 1–2 completed with valid data","1. Open http://localhost:4000/order/shipping and complete steps 1–2 with valid data
+2. Enter an invalid card cvv in ""CVV""
+3. Fill other fields validly
+4. Click the submit button","A clear format error is shown for ""CVV"" (At most 4 characters; Must match /[0-9]{3,4}/; CVV must be 3 or 4 digits); the user stays on step 3",step3.cvv,Invalid card_cvv value for cvv,TD-FLOW-ORDER-053,validation | format | step:3
+TC-FLOW-ORDER-036,order,[Step 3: Payment] Script and SQL injection payloads are handled safely,security,P1,"Start a new session (no earlier progress in ""Order"") | Steps 1–2 completed with valid data","1. Open http://localhost:4000/order/shipping and complete steps 1–2 with valid data
+2. Enter XSS and SQL injection payloads into: Name on card
+3. Click the submit button
+4. Inspect the page and any page that displays the saved data",Payloads are rejected or stored and displayed escaped; no script runs and no database error is exposed,step3.cardName,Adversarial payloads for text fields,TD-FLOW-ORDER-054 | TD-FLOW-ORDER-055,security | owasp | step:3
+TC-FLOW-ORDER-037,order,[Step 3: Payment] Unicode and emoji input,functional,P3,"Start a new session (no earlier progress in ""Order"") | Steps 1–2 completed with valid data","1. Open http://localhost:4000/order/shipping and complete steps 1–2 with valid data
+2. Enter names/text with accents, CJK, RTL script and emoji
+3. Click the submit button",Input is accepted (or rejected with a clear message) and stored without corruption,step3.cardName,Unicode values for text fields,TD-FLOW-ORDER-056 | TD-FLOW-ORDER-057,i18n | step:3
+TC-FLOW-ORDER-038,order,[Step 4: Review your order] Submit with all valid data,functional,P1,"Start a new session (no earlier progress in ""Order"") | Steps 1–3 completed with valid data","1. Open http://localhost:4000/order/shipping and complete steps 1–3 with valid data
+2. Fill every field with valid data
+3. Click the submit button",Submission succeeds and a success confirmation is shown,step4.terms,One fully valid record,TD-FLOW-ORDER-058,smoke | happy-path | step:4
+TC-FLOW-ORDER-039,order,[Step 4: Review your order] Submit with all fields empty,negative,P1,"Start a new session (no earlier progress in ""Order"") | Steps 1–3 completed with valid data","1. Open http://localhost:4000/order/shipping and complete steps 1–3 with valid data
+2. Leave all fields empty
+3. Click the submit button",Submission is blocked and required messages are shown for: I agree to the terms of sale; the user stays on step 4,step4.terms,A record with every field empty,TD-FLOW-ORDER-059,validation | step:4
+TC-FLOW-ORDER-040,order,[Step 4: Review your order] I agree to the terms of sale: required field left empty,negative,P2,"Start a new session (no earlier progress in ""Order"") | Steps 1–3 completed with valid data","1. Open http://localhost:4000/order/shipping and complete steps 1–3 with valid data
+2. Fill all fields with valid data except leave ""I agree to the terms of sale"" empty
+3. Click the submit button","A required-field error is shown for ""I agree to the terms of sale"" and nothing is saved; the user stays on step 4",step4.terms,Valid record with terms empty,TD-FLOW-ORDER-060,validation | required | step:4
+TC-FLOW-ORDER-041,order,Step guard: step 2 (Delivery options) cannot be opened before earlier steps,security,P1,"Start a new session (no earlier progress in ""Order"")","1. In a new session, open http://localhost:4000/order/delivery directly",The user is redirected to the first incomplete step; no data from other users or sessions is shown,,None,,navigation | guard
+TC-FLOW-ORDER-042,order,Step guard: step 3 (Payment) cannot be opened before earlier steps,security,P1,"Start a new session (no earlier progress in ""Order"")","1. In a new session, open http://localhost:4000/order/payment directly",The user is redirected to the first incomplete step; no data from other users or sessions is shown,,None,,navigation | guard
+TC-FLOW-ORDER-043,order,Step guard: step 4 (Review your order) cannot be opened before earlier steps,security,P1,"Start a new session (no earlier progress in ""Order"")","1. In a new session, open http://localhost:4000/order/review directly",The user is redirected to the first incomplete step; no data from other users or sessions is shown,,None,,navigation | guard
+TC-FLOW-ORDER-044,order,Order: Back from step 2 to step 1 keeps the entered data,usability,P2,"Start a new session (no earlier progress in ""Order"")","1. Open http://localhost:4000/order/shipping
+2. Complete step 1 with valid data
+3. On step 2, use the browser Back button (and the app's Back link if present)",Step 1 shows the data entered before; continuing again does not create duplicates,step1.fullName | step1.address | step1.city | step1.zip | step1.country,One valid journey,TD-FLOW-ORDER-001,navigation | state
+TC-FLOW-ORDER-045,order,Order: refreshing a step keeps progress,usability,P3,"Start a new session (no earlier progress in ""Order"")","1. Open http://localhost:4000/order/shipping
+2. Complete step 1 with valid data
+3. Refresh the page on step 2",The user stays on step 2 and earlier data is kept,,One valid journey,TD-FLOW-ORDER-001,navigation | state
+TC-FLOW-ORDER-046,order,"Data carry-over: Values from step 1 (fullName, address, city, zip) are shown again on step 4",integration,P2,"Start a new session (no earlier progress in ""Order"")","1. Open http://localhost:4000/order/shipping
+2. Step 1 – Shipping address: fill every field with valid data, then continue
+3. Step 2 – Delivery options: fill every field with valid data, then continue
+4. Step 3 – Payment: fill every field with valid data, then continue
+5. Compare the summary with the data entered","Values from step 1 (fullName, address, city, zip) are shown again on step 4, exactly as entered (escaped, not truncated)",,One valid journey,TD-FLOW-ORDER-001,carry-over | e2e
+TC-FLOW-ORDER-047,order,"Data carry-over: Values from step 2 (deliveryMethod, deliveryDate) are shown again on step 4",integration,P2,"Start a new session (no earlier progress in ""Order"")","1. Open http://localhost:4000/order/shipping
+2. Step 1 – Shipping address: fill every field with valid data, then continue
+3. Step 2 – Delivery options: fill every field with valid data, then continue
+4. Step 3 – Payment: fill every field with valid data, then continue
+5. Compare the summary with the data entered","Values from step 2 (deliveryMethod, deliveryDate) are shown again on step 4, exactly as entered (escaped, not truncated)",,One valid journey,TD-FLOW-ORDER-001,carry-over | e2e
+TC-FLOW-ORDER-048,order,Data carry-over: Values from step 1 (fullName) are shown again on final page,integration,P2,"Start a new session (no earlier progress in ""Order"")","1. Open http://localhost:4000/order/shipping
+2. Step 1 – Shipping address: fill every field with valid data, then continue
+3. Step 2 – Delivery options: fill every field with valid data, then continue
+4. Step 3 – Payment: fill every field with valid data, then continue
+5. Compare the summary with the data entered","Values from step 1 (fullName) are shown again on final page, exactly as entered (escaped, not truncated)",,One valid journey,TD-FLOW-ORDER-001,carry-over | e2e
+TC-FLOW-ORDER-049,order,Order: editing an earlier step updates the later summary,functional,P2,"Start a new session (no earlier progress in ""Order"")","1. Complete steps 1–3 with valid data
+2. Go back to step 1 and change a value
+3. Continue to the last step",The summary shows the new value and nothing from the old one,,Two valid journeys (original and edited values),TD-FLOW-ORDER-001,state | e2e
+TC-FLOW-ORDER-050,order,Order: submitting the last step twice is handled once,integration,P2,"Start a new session (no earlier progress in ""Order"")","1. Complete steps 1–3 with valid data
+2. On step 4 (Review your order), double-click the submit button or resubmit after Back",Only one result is created (e.g. one order); the second submit is blocked or shows the same confirmation,,One valid journey,TD-FLOW-ORDER-001,idempotency | e2e
+TC-FLOW-ORDER-051,order,Order: abandoning and restarting the flow,usability,P3,"Start a new session (no earlier progress in ""Order"")","1. Complete step 1 of Order
+2. Leave the flow (navigate away) and come back to the start URL","The flow resumes or restarts predictably, without broken or half-saved state",,One valid journey,TD-FLOW-ORDER-001,state
+TC-FLOW-ORDER-052,order,Order: progress indicator and errors are accessible,accessibility,P3,"Start a new session (no earlier progress in ""Order"")","1. Go through every step with the keyboard only
+2. Trigger a validation error on each step
+3. Check with a screen reader","The current step is announced (e.g. aria-current), focus moves to the new step's heading or first error, and errors are linked to their fields",,None,,a11y | wcag
+TC-FLOW-ORDER-053,order,Exploration finding: Step 1 (Shipping address): Server-side length check missing: the server accepted values lo,integration,P1,"Start a new session (no earlier progress in ""Order"")",1. Reproduce the behaviour seen during exploration (see expected result),"The flow behaves correctly. Observed: Step 1 (Shipping address): Server-side length check missing: the server accepted values longer than the browser's maxlength for: address, city. Anything that bypasses the browser (API calls, scripts) can store over-long data",,Data reproducing the finding,TD-FLOW-ORDER-013 | TD-FLOW-ORDER-014 | TD-FLOW-ORDER-016 | TD-FLOW-ORDER-017 | TD-FLOW-ORDER-019 | TD-FLOW-ORDER-020,finding
+TC-FLOW-ORDER-054,order,Exploration finding: Step 2 (Delivery options): Client/server limit mismatch: the server rejected (HTTP 422) va,integration,P1,"Start a new session (no earlier progress in ""Order"")",1. Reproduce the behaviour seen during exploration (see expected result),The flow behaves correctly. Observed: Step 2 (Delivery options): Client/server limit mismatch: the server rejected (HTTP 422) values at the client maxlength. Message: Gift message must be at most 60 characters.,,Data reproducing the finding,TD-FLOW-ORDER-035 | TD-FLOW-ORDER-036,finding
+TC-FLOW-ORDER-055,order,Exploration finding: Step 3 (Payment): Server-side length check missing: the server accepted values longer than,integration,P1,"Start a new session (no earlier progress in ""Order"")",1. Reproduce the behaviour seen during exploration (see expected result),"The flow behaves correctly. Observed: Step 3 (Payment): Server-side length check missing: the server accepted values longer than the browser's maxlength for: cardName. Anything that bypasses the browser (API calls, scripts) can store over-long data",,Data reproducing the finding,TD-FLOW-ORDER-044 | TD-FLOW-ORDER-045 | TD-FLOW-ORDER-051 | TD-FLOW-ORDER-052,finding
+TC-FLOW-ORDER-056,order,"Exploration finding: Step guard missing: step 4 (""Review your order"") opens directly at /order/review without c",integration,P1,"Start a new session (no earlier progress in ""Order"")",1. Reproduce the behaviour seen during exploration (see expected result),"The flow behaves correctly. Observed: Step guard missing: step 4 (""Review your order"") opens directly at /order/review without completing the earlier steps",,None,,finding
